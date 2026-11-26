@@ -45,7 +45,6 @@ export const styles = {
     color: colors.foreground,
     fontFamily: fonts.sans,
     margin: 0,
-    padding: '32px 0',
   },
   button: {
     backgroundColor: colors.primary,
@@ -77,6 +76,8 @@ export const styles = {
     borderLeft: dashed,
     borderRight: dashed,
     maxWidth: '600px',
+    // Padding sits inside the frame so the dashed rails run the full height
+    padding: '32px 0',
   },
   heading: {
     color: colors.foreground,
