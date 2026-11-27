@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "dictionaries": ["software-terms", "npm", "fullstack"],
   "files": ["**", ".vscode/**", ".github/**"],
-  "ignorePaths": ["bun.lock", "plans/reviews/**"],
+  "ignorePaths": ["bun.lock", "skills-lock.json", "plans/reviews/**"],
   "ignoreRegExpList": [
     "'[A-Za-z0-9+/]{24,}={0,2}'",
     "#[0-9a-fA-F]{3,8}(?![0-9a-fA-F])"
