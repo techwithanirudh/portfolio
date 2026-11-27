@@ -1,0 +1,51 @@
+---
+title: Shadcn Portfolio
+description: A Next.js portfolio template with a blog and shadcn/ui.
+date: 2026-01-12
+order: 5
+website: https://shadcn-portfoliox.vercel.app
+status: Template
+platform: Web
+github: https://github.com/techwithanirudh/shadcn-portfolio
+image: /images/projects/shadcn_portfolio/cover.png
+tags: ['Next.js', 'TurboRepo', 'MDX', 'shadcn/ui', 'Framer Motion']
+---
+
+A good-looking portfolio template built on shadcn/ui. It's a GitHub template under MIT, and the live demo runs as John Doe, a made-up developer, so you can see the whole thing before making it yours.
+
+## Pick a block per section
+
+Instead of one fixed site, every section comes as a few blocks: cozy, modern, compact and minimal. The hero, about, experience, projects, testimonials, contact and more each have their own folder of variants, so you mix and match a layout per section and swap in your details.
+
+<Screens>
+  <Screen frame='wide' height={900} src='/images/projects/shadcn_portfolio/hero-light.webp' width={1600} alt='The demo homepage in light mode with the headline A developer who loves to code above a portrait photo' />
+  <Screen frame='wide' height={900} src='/images/projects/shadcn_portfolio/projects-carousel.webp' width={1600} alt='A carousel of three project cards, each with an image, a title, a short description and tech tags' />
+</Screens>
+
+## The little extras
+
+There's an animated blob in the background, a custom cursor, a full-screen menu with a theme toggle, and testimonials that scroll sideways in rows. The cozy layout can also show a preloader that counts from 1 to 100 (it's optional, because it's kind of a distraction).
+
+<Screens>
+  <Screen frame='wide' height={900} src='/images/projects/shadcn_portfolio/menu-open.webp' width={1600} alt='The full-screen menu with Home, About, Projects and Blog links, a user button and a theme toggle' />
+  <Screen frame='wide' height={900} src='/images/projects/shadcn_portfolio/testimonials-rows.webp' width={1600} alt='Two rows of testimonial cards scrolling sideways under the heading My Testimonials' />
+</Screens>
+
+## Blog and comments
+
+The blog runs on [Fumadocs](https://fumadocs.dev/) MDX with a table of contents. Under each post there's [Fuma Comment](https://github.com/fuma-nama/fuma-comment): readers sign in with Google or GitHub through [Better Auth](https://www.better-auth.com/) and leave comments, saved to Postgres with [Drizzle](https://orm.drizzle.team/).
+
+<Screens>
+  <Screen frame='wide' height={787} src='/images/projects/shadcn_portfolio/blog-comments.webp' width={1400} alt='The end of the Hello World blog post followed by a comment box and one comment with a reply' />
+  <Screen frame='wide' height={675} src='/images/projects/shadcn_portfolio/sign-in-card.webp' width={1200} alt='A Sign In card with buttons for Google and GitHub' />
+</Screens>
+
+## How it works
+
+It's a [Turborepo](https://turbo.build/repo) (yeah, I kinda over-engineered this one): the site lives in one app, and auth, comments, the database, emails, validators and the UI kit are their own packages. If you want something simpler, the `tailwind-v4` branch has a single-app version.
+
+You start a copy with `create-next-app` pointed at the repo, and each section reads its text from its own config file. The contact form sends through [Resend](https://resend.com/) and checks a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) token on the server. Styling is Tailwind v4.
+
+## What's next
+
+A few things are still on the list: making Turnstile optional, a sitemap, Open Graph images for each post and project, and different loader and transition styles to match the blocks.

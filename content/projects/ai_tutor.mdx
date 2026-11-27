@@ -1,0 +1,34 @@
+---
+title: AI Tutor
+description: A study app for chat, quizzes, flashcards, and voice sessions.
+date: 2023-11-20
+order: 8
+website: https://tutor.techwithanirudh.com
+status: Live
+platform: Web
+image: /images/projects/ai_tutor/cover.png
+tags: ['Next.js', 'AI', 'Drizzle', 'NextAuth', 'LiveKit']
+---
+A study app that teaches you by asking questions, then turns the same topic into a quiz, flashcards or a voice session. It's live (you just need to sign in), though honestly it's on life support right now.
+
+It's a spin-off of [AnirudhGPT](/projects/anirudh_gpt), my own ChatGPT clone, because a lot of students used that one to ask study questions. So I turned it into a tutor.
+
+## What it does
+
+First it asks what you want to learn, your level and what you already know. Then it explains things with examples, gives you a hint when you're stuck and ends each reply with a question. You can also attach a JPEG, PNG or PDF (up to 5MB) and get help with it, which is the <Term>RAG</Term>-ish dream behind the whole thing.
+
+<Screens>
+  <Screen frame='wide' height={888} src='/images/projects/ai_tutor/landing-hero.webp' width={1600} alt='The AI Tutor landing page with the heading The Future of Learning Starts Here and a Sign up button' />
+</Screens>
+
+Fun fact: I built this landing page with [Shadcn SaaS Landing](/projects/shadcn_saas_landing), which I made because I wanted a reusable way to put it together, and then turned into a template for anyone to use.
+
+Right from the chat, it can make a quiz or flashcards on the same topic. Voice sessions run on [LiveKit](https://livekit.io/agents), and the transcript lands in the same chat.
+
+<Screens>
+  <Screen fit='contain' height={1000} src='/images/projects/ai_tutor/app-login-light.webp' width={1040} alt='The AI Tutor sign-in form in the light theme, with an email field and buttons for Google and Keycloak' />
+</Screens>
+
+## How it works
+
+It's built on [Vercel's AI chatbot template](https://vercel.com/templates/next.js/nextjs-ai-chatbot), with the tutor prompt, quizzes, flashcards, uploads, sign-in and voice added on top. Quiz answers stay on the server until you submit, so no peeking. All the model calls go through the [Hack Club AI](https://ai.hackclub.com/) proxy.

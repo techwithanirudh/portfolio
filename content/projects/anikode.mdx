@@ -1,0 +1,44 @@
+---
+title: AniKode Website Builder
+description: A drag-and-drop website builder with HTML and JavaScript blocks.
+date: 2023-06-15
+order: 15
+website: https://anikode.techwithanirudh.com/
+status: Deprecated
+platform: Web
+image: /images/projects/anikode/cover.png
+tags: ['Next.js', 'GrapesJS', 'Drizzle ORM', 'NextAuth', 'TailwindCSS']
+---
+AniKode is a drag-and-drop website builder, and it's also my first ever real HTML, CSS and JavaScript project. It's deprecated now, but AniKode Studio is still online behind a sign-in.
+
+## What it does
+
+The idea is the same one that makes builders like Wix and Builder.io fun: you grab a block, drop it on the page, and it just works. Under the hood it runs on [GrapesJS](https://grapesjs.com/), an awesome framework for building website builders.
+
+AniKode Studio is built in Next.js with [shadcn/ui](https://ui.shadcn.com/) on the T3 stack (shout-out to Theo, the goat), with [Drizzle](https://orm.drizzle.team/) and [Zod](https://zod.dev/).
+
+<Screens>
+  <Screen frame='wide' height={1133} src='/images/projects/anikode/studio-landing-dark.webp' width={1600} alt='The AniKode Studio landing page in dark mode, with the headline Build stunning websites with ease above a screenshot of the editor' />
+</Screens>
+
+You make a project, add some pages and open one in the editor. Blocks sit on the left, and styles, settings, layers and pages are on the right. The panels are React components, so the editor follows the app's light and dark theme instead of looking like a GrapesJS demo.
+
+## The older editor
+
+There's also an older React version of AniKode with its own Express and MongoDB server, so your projects live on a server instead of in one browser. It has a page list, a block panel, a toolbar on every selected component, and its own landing page.
+
+<Screens>
+  <Screen frame='wide' height={817} src='/images/projects/anikode/editor-2022.webp' width={1695} alt='The AniKode editor with a page list and block panel on the left, a row of tool icons along the top, and a page with a photo of a dog on the canvas' />
+  <Screen frame='wide' height={475} src='/images/projects/anikode/component-toolbar.webp' width={760} alt='A selected heading on the editor canvas, outlined in blue, with a row of round toolbar buttons in its corner' />
+  <Screen frame='wide' height={1000} src='/images/projects/anikode/landing-2022.webp' width={1600} alt='The older AniKode landing page with the headline Simplify the way you build websites next to a photo of two people at their desks' />
+</Screens>
+
+## How it works
+
+After every change, the editor posts the page's GrapesJS project JSON to that page's API route. The route checks your session, makes sure you own the page, and stores the JSON in a Postgres column through Drizzle. If a save fails, the editor tells you, so you don't lose an afternoon of work without knowing.
+
+Sign-in goes through [NextAuth](https://next-auth.js.org/), with a magic link sent by [Resend](https://resend.com/) or a GitHub account.
+
+<Screens>
+  <Screen frame='wide' height={733} src='/images/projects/anikode/studio-login.webp' width={1100} alt='The AniKode Studio sign-in form in dark mode, with an email field, a Sign In with Email button and a GitHub button' />
+</Screens>
