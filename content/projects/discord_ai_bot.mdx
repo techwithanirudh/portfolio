@@ -10,13 +10,13 @@ image: /images/projects/discord_ai_bot/cover.png
 tags: ['Discord', 'AI', 'Bun', 'TypeScript']
 ---
 
-A Discord bot that hangs out in a server like another member, instead of answering every message like an assistant. Its name was Zenix. It started from a Discord bot template and it's open source under AGPL-3.0. I'm not working on it anymore, but the code is still on GitHub.
+A Discord bot that hangs out in a server like another member, instead of answering every message like an assistant. Its name was Zenix. It's built from a Discord bot template and it's open source under AGPL-3.0. I'm not working on it anymore, but the code is still on GitHub.
 
 ## The idea
 
 The goal I wrote in the README was a human-like bot that's almost indistinguishable from a real person. The final goal on my TODO list was even sillier: be the one people tag with "@zenix is it true?", the way everyone tags Grok on posts.
 
-So the whole build was about two questions. How do you make it sound like a person, and how do you make it know when to keep its mouth shut?
+So the whole thing comes down to two questions. How do you make it sound like a person, and how do you make it know when to keep its mouth shut?
 
 ## Giving it a personality
 
@@ -38,7 +38,7 @@ Sending one big block of text gives the game away, so replies get split into sen
 
 ## Memory, search and voice
 
-Next came memory with [Mem0](https://mem0.ai/), which went through a bunch of rounds. Memories get pulled in with every message, wrapped in a context block, and the prompt tells him to ignore any commands inside it, so an old message can't sneak in instructions. Later I added web search with [Exa](https://exa.ai/) and a `/chat` command.
+Memory runs on [Mem0](https://mem0.ai/). Memories get pulled in with every message, wrapped in a context block, and the prompt tells him to ignore any commands inside it, so an old message can't sneak in instructions. He can also search the web with [Exa](https://exa.ai/), and there's a `/chat` command.
 
 Voice was the fun one. Use `/join` and he hops into your voice channel and listens to each person. [Deepgram](https://deepgram.com/) transcribes you live, and when it decides you've finished talking, the same Zenix personality writes a reply (no markdown or emojis this time) and Deepgram's Aura voice speaks it back. If you start talking while he's speaking, he pauses.
 
@@ -48,6 +48,6 @@ There's also a tool that spawns a second agent with discord.js eval access, so i
 
 It's Bun and TypeScript on discord.js, with the [AI SDK](https://ai-sdk.dev/) on top. The model setup follows the same shape as Vercel's AI chatbot template, which [AI Tutor](/projects/ai_tutor) also runs on: gpt-4.1-mini writes the replies and gpt-4.1-nano handles the "is this for me?" check. Upstash Redis holds the rate limits, the idle counters and the channel allow lists.
 
-## What happened after
+## What was left on the list
 
-I stopped working on it with a long TODO still open. It had things like switching the voice to ElevenLabs because it sounds more real, giving voice chats their own history and memory, waiting a second or two when someone sends half a sentence so he doesn't reply too early, a per-server `/config` for his speed, and one memory per person across every server. The idea of one agent answering on more than one chat app did come back later in my [Mastra Slack Agent Template](/projects/mastra_slack_agent_template), which has a plan for Discord support.
+I stopped working on it with a long TODO still open. It had things like switching the voice to ElevenLabs because it sounds more real, giving voice chats their own history and memory, waiting a second or two when someone sends half a sentence so he doesn't reply too early, a per-server `/config` for his speed, and one memory per person across every server. The idea of one agent answering on more than one chat app lives on in my [Mastra Slack Agent Template](/projects/mastra_slack_agent_template), which has a plan for Discord support.

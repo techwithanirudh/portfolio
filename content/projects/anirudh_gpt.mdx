@@ -9,11 +9,11 @@ platform: Web
 image: /images/projects/anirudh_gpt/cover.jpg
 tags: ['Next.js', 'Firebase', 'OpenAI', 'ChatGPT']
 ---
-AnirudhGPT (which also went by ChatGPT4Real) was my own ChatGPT clone, built on the OpenAI API and Firebase back in spring 2023. It had Google sign-in, saved conversations, a model picker and optional web search, and it's the project that eventually turned into [AI Tutor](/projects/ai_tutor).
+AnirudhGPT (which also went by ChatGPT4Real) was my own ChatGPT clone, built on the OpenAI API and Firebase. It had Google sign-in, saved conversations, a model picker and optional web search, and it's the project that eventually turned into [AI Tutor](/projects/ai_tutor).
 
 ## Why I built it
 
-When the first OpenAI models came out, I was honestly amazed by the ChatGPT UI. So naturally my first thought was: can I build that myself? This was back when I built everything on Replit (RIP), so that's where it ran.
+I was honestly amazed by the ChatGPT UI. So naturally my first thought was: can I build that myself? It ran on Replit (RIP).
 
 <Screens>
   <Screen frame='wide' height={800} src='/images/projects/anirudh_gpt/welcome-march.webp' width={1600} alt='A light welcome screen with the OpenAI logo, the text Welcome to TechWithAnirudh ChatGPT, and green Log in and Sign up buttons' />
@@ -32,12 +32,12 @@ That last one mattered, because everyone else was running on my key. When it ran
 
 ## How it worked
 
-The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. Before each call, the server loaded the whole conversation, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code now, I was sending the bot's own old replies back as system messages instead of assistant ones. Oops. It still worked, mostly.
+The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. Before each call, the server loaded the whole conversation, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code, I was sending the bot's own old replies back as system messages instead of assistant ones. Oops. It still worked, mostly.
 
 Web search was a fun little hack. Flip the toggle and the app grabbed nine results from a little [DuckDuckGo](https://duckduckgo.com/) scraper I ran as a separate Replit app. It numbered them, glued them onto your question with an instruction to cite sources as numbered links, and sent that to the model. The chat still showed just what you typed, so it looked like the bot simply knew things.
 
-## What happened next
+## Where it lives
 
-A lot of students ended up using it to ask study questions, which gave me the idea for [AI Tutor](/projects/ai_tutor). The first version of AI Tutor was literally built on top of AnirudhGPT. The name lived on for a bit too, on a Discourse bot I called AnirudhGPT for Discourse later in 2023.
+A lot of students used it to ask study questions, which is where [AI Tutor](/projects/ai_tutor) came from (it was literally built on top of AnirudhGPT). The name also went on a Discourse bot, AnirudhGPT for Discourse.
 
-The Replit app is gone now (RIP Replit, again), but the code is still up on GitHub, archived, under the AGPL.
+The Replit app is gone (RIP Replit, again), but the code is still up on GitHub, archived, under the AGPL.

@@ -11,7 +11,7 @@ image: /images/projects/transcript_seeker/cover.png
 tags: ['React', 'Vite', 'PGLite', 'Drizzle', 'shadcn/ui', 'MeetingBaaS']
 ---
 
-Transcript Seeker is a project I did for Meeting BaaS, and I think it was my first one there. The idea was simple: one app where you can manage and look through all your Meeting BaaS meetings, read the transcripts and ask questions about them.
+Transcript Seeker is a project I did for Meeting BaaS. The idea was simple: one app where you can manage and look through all your Meeting BaaS meetings, read the transcripts and ask questions about them.
 
 ## What it does
 
@@ -27,10 +27,8 @@ Transcript Seeker is a project I did for Meeting BaaS, and I think it was my fir
   <Screen frame='wide' height={1020} src='/images/projects/transcript_seeker/upload.webp' width={1150} alt='The Upload File page with a sidebar to pick Gladia or AssemblyAI, a language, and extras such as speaker diarization and summarization' />
 </Screens>
 
-## How it went
-
-The app already existed when I picked it up in October 2024. It was a React client talking to an Express API with its own Postgres database, plus a few bits stashed in IndexedDB. I moved the data into the browser with <Term>PGLite</Term>, then split the project into a Turborepo <Term>monorepo</Term> with the web app, the proxy, a small API and a docs site built with [Fumadocs](https://fumadocs.dev/). Calendars came next, so you could see your upcoming meetings, and the last stretch was mostly fighting deployment configs. Right after this I built the [Speaking Meeting Bot](/projects/speaking_meeting_bot).
+Calendars are connected too, so you can see your upcoming meetings. I also built the [Speaking Meeting Bot](/projects/speaking_meeting_bot) for Meeting BaaS.
 
 ## How it works
 
-The fun part is the architecture. The core app is a client-side SPA with no backend of its own. Everything lives in [PGLite](https://pglite.dev/), which is Postgres running right in your browser, with [Drizzle](https://orm.drizzle.team/) on top. Your keys, meetings, notes and chats all stay on your machine. A tiny [Nitro](https://nitro.build/) proxy passes requests through to the Meeting BaaS API. The one thing that does need a server is calendar sync, so a small API with [Better Auth](https://www.better-auth.com/) sign-in keeps calendar data in a SQLite database on Turso. Recordings play in [Vidstack](https://vidstack.io/), and the transcript scrolls along with the video. The UI is built with [shadcn/ui](https://ui.shadcn.com/).
+The fun part is the architecture. It's a Turborepo <Term>monorepo</Term> with the web app, the proxy, a small API and a docs site built with [Fumadocs](https://fumadocs.dev/). The core app is a client-side SPA with no backend of its own. Everything lives in [PGLite](https://pglite.dev/), which is Postgres running right in your browser, with [Drizzle](https://orm.drizzle.team/) on top. Your keys, meetings, notes and chats all stay on your machine. A tiny [Nitro](https://nitro.build/) proxy passes requests through to the Meeting BaaS API. The one thing that does need a server is calendar sync, so a small API with [Better Auth](https://www.better-auth.com/) sign-in keeps calendar data in a SQLite database on Turso. Recordings play in [Vidstack](https://vidstack.io/), and the transcript scrolls along with the video. The UI is built with [shadcn/ui](https://ui.shadcn.com/).

@@ -11,11 +11,11 @@ tags: ['Expo', 'React Native', 'Convex', 'Firecrawl', 'HeroUI Native']
 ---
 Depensa is an expense tracker that reads your order history from the shops you buy from and puts it all in one list, with no bank account or card to link. On Android you can get it from [Google Play](https://play.google.com/store/apps/details?id=com.techwithanirudh.depensa). It's not on the [App Store](https://www.apple.com/app-store/), so on iPhone you install it with [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/).
 
-## How it started
+## The big idea
 
-The first plan looked pretty different from what shipped, but one idea survived every rewrite: AI only *learns* how to read a shop, it doesn't do the daily syncing. A model browsing on every sync costs money every time and answers a bit differently each run, so the everyday part had to be plain code.
+AI only *learns* how to read a shop, it doesn't do the daily syncing. A model browsing on every sync costs money every time and answers a bit differently each run, so the everyday part is plain code.
 
-## Building it
+## How it works
 
 Sign-in happens on your phone. The shop's own login page opens inside the app, you log in yourself, and only the session goes to the backend, where it's stored encrypted. Depensa never sees your password.
 
@@ -30,6 +30,6 @@ The first time you add a shop, an agent figures out where your orders live and s
   <Screen height={1688} src='/images/projects/depensa/insights.webp' width={780} alt='The Insights screen with a written summary of the period and cards for averages and the biggest order' />
 </Screens>
 
-## Where it is now
+## Features
 
 It works with 100 shops across ten regions. On top of the list you can move orders between categories, set a monthly limit for a category or a shop, and ask for an email with all your expenses as a CSV.
