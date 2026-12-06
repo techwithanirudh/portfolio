@@ -1,6 +1,6 @@
 ---
 title: Depensa
-description: The expense tracker that reads your orders for you.
+description: An AI-powered expense tracker that puts your orders from every shop in one place.
 date: 2026-09-15
 order: 1
 website: https://depensa.techwithanirudh.com/
@@ -9,27 +9,29 @@ platform: iOS and Android
 image: /images/projects/depensa/cover.png
 tags: ['Expo', 'React Native', 'Convex', 'Firecrawl', 'HeroUI Native']
 ---
-Depensa is an expense tracker that reads your order history from the shops you buy from and puts it all in one list, with no bank account or card to link. On Android you can get it from [Google Play](https://play.google.com/store/apps/details?id=com.techwithanirudh.depensa). It's not on the [App Store](https://www.apple.com/app-store/), so on iPhone you install it with [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/).
+Depensa is an AI-powered expense tracker. It combines all your orders from different shops into one place, so you can go through your expenses easily. On Android you can get it from [Google Play](https://play.google.com/store/apps/details?id=com.techwithanirudh.depensa). It isn't on the [App Store](https://www.apple.com/app-store/), so on iPhone you install it with [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/).
 
-## Why AI only runs once per shop
+## Why I built it
 
-AI learns how to read each shop, but it doesn't run the daily sync. A model browsing on every sync costs money each time and can return different results each run, so the daily sync is plain code.
+This was a problem I actually had. I wanted to keep track of my expenses easily, but they were scattered across different apps. I also wanted to know exactly what I bought, like how much of my money went on milk. Bank statements don't have that much detail.
 
-## How it works
+Other expense trackers make you connect your bank account or add every expense by hand.
 
-Sign-in happens on your phone. The shop's own login page opens inside the app, you log in yourself, and only the session goes to the backend, where it's stored encrypted. Depensa never sees your password.
+## What it does
+
+Depensa is built for online shoppers. You log into your account at a shop, and it pulls in your orders. If a shop isn't on the list, you can add it as a custom site and Depensa learns how to read it.
 
 <Screens>
   <Screen height={1688} src='/images/projects/depensa/add-source.webp' width={780} alt='The Add a source sheet with a search field, a region picker and a list of shops' />
   <Screen height={1688} src='/images/projects/depensa/spending.webp' width={780} alt='The Spending screen with a total for the last 28 days, a category breakdown and upcoming charges' />
 </Screens>
 
-The first time you add a shop, an agent figures out where your orders live and saves what it learned. After that, each sync replays those steps without calling a model. Each order is converted to your currency when it's saved, so totals add up across shops.
+It's not only for people who shop online a lot, though. If you don't want to connect a shop, you can scan receipts, add expenses yourself or ask the AI chat about your spending.
 
 <Screens>
   <Screen height={1688} src='/images/projects/depensa/insights.webp' width={780} alt='The Insights screen with a written summary of the period and cards for averages and the biggest order' />
 </Screens>
 
-## Features
+## Where it is now
 
-It works with 100 shops across ten regions. On top of the list you can move orders between categories, set a monthly limit for a category or a shop, and ask for an email with all your expenses as a CSV.
+I'm still working on it and adding new stuff. It's a paid app, so I'm keeping the technical details to myself.
