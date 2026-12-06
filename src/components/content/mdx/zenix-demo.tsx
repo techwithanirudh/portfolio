@@ -165,12 +165,10 @@ export function ZenixDemo({ caption }: { caption?: ReactNode }) {
     []
   )
 
-  const push = (message: Omit<ChatMessage, 'id' | 'time'>) =>
-    setMessages((current) =>
-      [...current, { ...message, id: nextId.current++, time: clock() }].slice(
-        -MAX_MESSAGES
-      )
-    )
+  const push = (message: Omit<ChatMessage, 'id' | 'time'>) => {
+    const entry = { ...message, id: nextId.current++, time: clock() }
+    setMessages((current) => [...current, entry].slice(-MAX_MESSAGES))
+  }
 
   const send = async () => {
     if (phase.kind !== 'idle') {
