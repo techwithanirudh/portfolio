@@ -11,7 +11,7 @@ image: /images/projects/portfolio/cover.png
 tags: ['Next.js', 'Fumadocs', 'Drizzle', 'MDX', 'TypeScript']
 ---
 
-This site! It's where my blog, my projects, a guestbook and an assistant named Simba all live.
+This site. It has my blog, my projects, a guestbook and an assistant named Simba.
 
 ## What's on it
 
@@ -26,18 +26,18 @@ Besides the blog and projects there's a guestbook, my GitHub activity on the Abo
 
 ## Meet Simba
 
-The assistant is named Simba, after my dog. He talks like a dog too (goofy, a bit too excited). He can search the site, open a page for you, pull up the contact form already filled in, or render pieces of the site right in the chat, like my contributions graph or a stretch of my experience timeline, built with `@json-render`. He can also read the page you're on and the text you've selected, and throw confetti, which is obviously the most important feature.
+The assistant is named Simba, after my dog. He talks like an excited dog. He can search the site, open a page for you, pull up the contact form already filled in, or render pieces of the site right in the chat, like my contributions graph or a stretch of my experience timeline, built with `@json-render`. He can also read the page you're on and the text you've selected, and throw confetti.
 
 <Screens>
   <Screen fit='contain' height={1023} src='/images/projects/portfolio/simba-panel.webp' width={743} alt='The Ask Simba panel open over the home page, with Simba the dog and a greeting saying he can answer questions about Anirudh, his work or the site' />
   <Screen frame='wide' height={824} src='/images/projects/portfolio/command-menu.webp' width={1036} alt='The search menu with the query mastra, showing the Mastra Slack Agent Template project and a matching line from its page' />
 </Screens>
 
-He's drawn with in-between frames, so he idles, naps, reads along while an answer streams and grins when you click him. Yes, I spent way too long on a dog.
+He's drawn with in-between frames, so he idles, naps, reads along while an answer streams and grins when you click him.
 
 ## The guestbook and the blog
 
-The guestbook has a signature pad (with undo and redo) and moderation: a model checks every entry before it's saved, and I can ban people who get past it. Blog comments go through the same kind of check. Posts get a few extras too. Sequence diagrams (like the ones in my Gorkie sandboxes post) render on the server with [Mermaid](https://mermaid.js.org/), so the page doesn't jump while they load. Links in posts get hover previews, and GitHub code snippets render inline.
+The guestbook has a signature pad (with undo and redo) and moderation: a model checks every entry before it's saved, and I can ban people who get past it. Blog comments go through the same kind of check. Sequence diagrams (like the ones in my Gorkie sandboxes post) render on the server with [Mermaid](https://mermaid.js.org/), so the page doesn't jump while they load. Links in posts get hover previews, and GitHub code snippets render inline.
 
 <Screens>
   <Screen frame='wide' height={942} src='/images/projects/portfolio/mermaid-diagram.webp' width={1130} alt='A sequence diagram from the Gorkie sandboxes blog post with Gorkie, Subagent, Sandbox and Slack columns' />
@@ -46,4 +46,4 @@ The guestbook has a signature pad (with undo and redo) and moderation: a model c
 
 ## How it works
 
-Fumadocs loads and searches the MDX files for the blog and projects. [Drizzle](https://orm.drizzle.team/) and [Better Auth](https://www.better-auth.com/) handle the guestbook, and comments run on [Fuma Comment](https://github.com/fuma-nama/fuma-comment). Simba's chat route runs on the [AI SDK](https://ai-sdk.dev/) and checks every request with Vercel's BotID first. The same content is served to AI tools through `/llms.txt` and a Markdown copy of each page, and Simba gets his facts from the same place, so when a page changes he knows. There's also an OIIA mode easter egg hiding somewhere. Have fun finding it.
+Fumadocs loads and searches the MDX files for the blog and projects. [Drizzle](https://orm.drizzle.team/) and [Better Auth](https://www.better-auth.com/) handle the guestbook, and comments run on [Fuma Comment](https://github.com/fuma-nama/fuma-comment). Simba's chat route runs on the [AI SDK](https://ai-sdk.dev/) and checks every request with Vercel's BotID first. The same content is served to AI tools through `/llms.txt` and a Markdown copy of each page, and Simba gets his facts from the same place, so when a page changes he knows. There's also a hidden OIIA mode easter egg.

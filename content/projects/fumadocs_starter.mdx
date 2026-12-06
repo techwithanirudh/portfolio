@@ -11,7 +11,7 @@ image: /images/projects/fumadocs_starter/cover.png
 tags: ['Next.js', 'Fumadocs', 'AI SDK', 'OpenAPI', 'TypeScript']
 ---
 
-A ready-made docs site you can copy and fill with your own pages. It's built on Create Fumadocs, it's MIT licensed, and there's a live demo you can poke around.
+A ready-made docs site you can copy and fill with your own pages. It's built on Create Fumadocs, it's MIT licensed, and there's a live demo.
 
 ## What's inside
 
@@ -26,7 +26,7 @@ Code samples use Shiki and [Twoslash](https://twoslash.netlify.app/), so they're
 
 ## AI chat
 
-The chat route streams the answer and lets the model call two tools: `searchDocs`, which queries the Fumadocs search index (optionally inside one section), and `getPageContent`, which pulls a whole page when a snippet isn't enough. The site's `llms.txt` goes into the system prompt so the model knows what exists before it searches. The panel shows each tool call as it runs, with approval states and icons, and lists the pages the answer came from.
+The chat route streams the answer and lets the model call two tools: `searchDocs`, which queries the Fumadocs search index, optionally within one section, and `getPageContent`, which pulls a whole page when a snippet isn't enough. The site's `llms.txt` goes into the system prompt so the model knows what exists before it searches. The panel shows each tool call as it runs, with approval states and icons, and lists the pages the answer came from.
 
 ## How it works
 
@@ -39,4 +39,4 @@ Every page also has a plain Markdown copy for AI tools: add `.mdx` to any docs U
 
 ## What's next
 
-My TODO list has a few big ones: custom themes through [TweakCN](https://tweakcn.com/) (like I did in [Coolify Tweaks](/projects/coolify_tweaks)), making OpenAPI and the changelog optional add-ons you install with the shadcn CLI, docs for switching Fumadocs layouts, and going Bun only.
+Still on the list: custom themes through [TweakCN](https://tweakcn.com/) (like I did in [Coolify Tweaks](/projects/coolify_tweaks)), making OpenAPI and the changelog optional add-ons you install with the shadcn CLI, docs for switching Fumadocs layouts, and going Bun only.

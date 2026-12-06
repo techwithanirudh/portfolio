@@ -13,7 +13,7 @@ AnirudhGPT (which also went by ChatGPT4Real) was my own ChatGPT clone, built on 
 
 ## Why I built it
 
-I was honestly amazed by the ChatGPT UI. So naturally my first thought was: can I build that myself? It ran on Replit (RIP).
+I liked the ChatGPT interface and wanted to see if I could build it myself. It ran on Replit.
 
 <Screens>
   <Screen frame='wide' height={800} src='/images/projects/anirudh_gpt/welcome-march.webp' width={1600} alt='A light welcome screen with the OpenAI logo, the text Welcome to TechWithAnirudh ChatGPT, and green Log in and Sign up buttons' />
@@ -22,9 +22,9 @@ I was honestly amazed by the ChatGPT UI. So naturally my first thought was: can 
 
 ## What it did
 
-You signed in with Google through [NextAuth](https://next-auth.js.org/), and from there it felt a lot like the real thing. You could pick a model (GPT-3.5 Turbo, GPT-4, or a pile of older completion models like davinci and ada), start a new chat and come back to old ones later. Typing `/` opened a library of about 150 ready-made prompts, like "act as a Linux terminal". In settings you could change the temperature, rename the bot or paste in your own OpenAI API key.
+You signed in with Google through [NextAuth](https://next-auth.js.org/). You could pick a model (GPT-3.5 Turbo, GPT-4, or one of the older completion models like davinci and ada), start a new chat and come back to old ones later. Typing `/` opened a library of about 150 ready-made prompts, like "act as a Linux terminal". In settings you could change the temperature, rename the bot or paste in your own OpenAI API key.
 
-That last one mattered, because everyone else was running on my key. When it ran out of credit, the error message politely asked people to donate an API key to keep the thing free. Peak student-project funding model.
+Everyone who didn't paste a key used mine. When it ran out of credit, the error message asked people to donate an API key to keep the app free.
 
 <Screens>
   <Screen frame='wide' height={1000} src='/images/projects/anirudh_gpt/google-sign-in.webp' width={1600} alt='A dark blue sign-in page titled TechWithAnirudh ChatGPT with a Login heading, a Sign in with Google button and an illustration of a person walking through a door' />
@@ -32,12 +32,12 @@ That last one mattered, because everyone else was running on my key. When it ran
 
 ## How it worked
 
-The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. Before each call, the server loaded the whole conversation, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code, I was sending the bot's own old replies back as system messages instead of assistant ones. Oops. It still worked, mostly.
+The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. Before each call, the server loaded the whole conversation, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code now, it sent the bot's old replies back as system messages instead of assistant messages. It still worked.
 
-Web search was a fun little hack. Flip the toggle and the app grabbed nine results from a little [DuckDuckGo](https://duckduckgo.com/) scraper I ran as a separate Replit app. It numbered them, glued them onto your question with an instruction to cite sources as numbered links, and sent that to the model. The chat still showed just what you typed, so it looked like the bot simply knew things.
+With web search on, the app took nine results from a [DuckDuckGo](https://duckduckgo.com/) scraper I ran as a separate Replit app. It numbered them, added them to your question with an instruction to cite sources as numbered links, and sent that to the model. The chat showed only what you typed, not the search results.
 
 ## Where it lives
 
-A lot of students used it to ask study questions, which is where [AI Tutor](/projects/ai_tutor) came from (it was literally built on top of AnirudhGPT). The name also went on a Discourse bot, AnirudhGPT for Discourse.
+A lot of students used it to ask study questions, which is why I built [AI Tutor](/projects/ai_tutor) on top of AnirudhGPT. The name also went on a Discourse bot, AnirudhGPT for Discourse.
 
-The Replit app is gone (RIP Replit, again), but the code is still up on GitHub, archived, under the AGPL.
+The Replit app is gone, but the code is still up on GitHub, archived, under the AGPL.

@@ -9,13 +9,13 @@ status: Offline
 platform: Web
 ---
 
-Daily Diary was a journal app I built with [React](https://react.dev/) and [Bootstrap](https://getbootstrap.com/). Every entry was its own dated page, styled like a page in a book, and instead of staring at a blank page you got little prompts, like what you're thankful for or what you learned today.
+Daily Diary was a journal app I built with [React](https://react.dev/) and [Bootstrap](https://getbootstrap.com/). Every entry was its own dated page, styled like a page in a book, and each page had a prompt to start from, like what you're thankful for or what you learned today.
 
 ## Sharing and sign-in
 
-It also had a social side. The helper on the login page sums it up: you can write your daily diary in the app and share it with your friends.
+You could also share entries with friends.
 
-Sign-in went through [FirebaseUI](https://github.com/firebase/firebaseui-web) on top of [Firebase](https://firebase.google.com/) Authentication, which hands you a ready-made sign-in flow, and I switched on Google, Facebook, GitHub, email and phone. Five ways to log in to a diary is maybe a lot, but FirebaseUI made each one pretty much a checkbox.
+Sign-in went through [FirebaseUI](https://github.com/firebase/firebaseui-web) on top of [Firebase](https://firebase.google.com/) Authentication, which hands you a ready-made sign-in flow, and I switched on Google, Facebook, GitHub, email and phone. FirebaseUI made each provider a setting, so adding five cost little.
 
 <Screens>
   <Screen frame='wide' height={1000} src='/images/projects/daily_diary/login-helper.webp' width={1600} alt='The DailyDiary login page with a Welcome to DailyDiary card, sign-in buttons for Google, Facebook, GitHub, email and phone, and a helper bubble reading You can write your daily diary in the app and share it with your friends' />
@@ -23,8 +23,8 @@ Sign-in went through [FirebaseUI](https://github.com/firebase/firebaseui-web) on
 
 ## The helper
 
-The fun bit was the helper. A button on the login page opened a five-step intro to the app, one speech bubble at a time. Next to it was a mic button, and pressing it made the browser read the current step out loud with the Web Speech API's speech synthesis, no audio files or extra services needed.
+A button on the login page opened a five-step intro to the app, one speech bubble at a time. Next to it was a mic button, and pressing it made the browser read the current step out loud with the Web Speech API's speech synthesis, with no audio files or extra services.
 
 ## Where it is
 
-It used to live at diary.techwithanirudh.com, but it's offline now. The Internet Archive only kept the login page, so sadly that's the only screen left to show here.
+It used to live at diary.techwithanirudh.com, but it's offline now. The Internet Archive only kept the login page, so that's the only screen left to show here.

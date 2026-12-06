@@ -11,9 +11,9 @@ tags: ['Expo', 'React Native', 'Convex', 'Firecrawl', 'HeroUI Native']
 ---
 Depensa is an expense tracker that reads your order history from the shops you buy from and puts it all in one list, with no bank account or card to link. On Android you can get it from [Google Play](https://play.google.com/store/apps/details?id=com.techwithanirudh.depensa). It's not on the [App Store](https://www.apple.com/app-store/), so on iPhone you install it with [SideStore](https://sidestore.io/) or [AltStore](https://altstore.io/).
 
-## The big idea
+## Why AI only runs once per shop
 
-AI only *learns* how to read a shop, it doesn't do the daily syncing. A model browsing on every sync costs money every time and answers a bit differently each run, so the everyday part is plain code.
+AI learns how to read each shop, but it doesn't run the daily sync. A model browsing on every sync costs money each time and can return different results each run, so the daily sync is plain code.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Sign-in happens on your phone. The shop's own login page opens inside the app, y
   <Screen height={1688} src='/images/projects/depensa/spending.webp' width={780} alt='The Spending screen with a total for the last 28 days, a category breakdown and upcoming charges' />
 </Screens>
 
-The first time you add a shop, an agent figures out where your orders live and saves what it learned. After that, syncing just replays it, with no model in the loop. Every order is converted to your currency when it's saved, so it all lands in one total.
+The first time you add a shop, an agent figures out where your orders live and saves what it learned. After that, each sync replays those steps without calling a model. Each order is converted to your currency when it's saved, so totals add up across shops.
 
 <Screens>
   <Screen height={1688} src='/images/projects/depensa/insights.webp' width={780} alt='The Insights screen with a written summary of the period and cards for averages and the biggest order' />
