@@ -10,11 +10,13 @@ github: https://github.com/techwithanirudh/AutonomousDrivingPaperCode/
 image: /images/projects/autonomous_driving/cover.png
 tags: ['Research', 'AI', 'Autonomous Driving', 'Privacy']
 ---
-This is a research paper about a privacy problem in self-driving data. Test cars film everyone on the street, and that footage is used for training. The paper swaps every face in the footage for a generated face that belongs to nobody. The paper is up on OSF as a preprint, and the demo code is on GitHub.
+This is a research paper I did as a collaboration project with Bosch. Self-driving cars are trained on footage of real people on the street, and this paper tries to solve that with MediaPipe and a few other techniques, by swapping every face for a generated face that belongs to nobody. The paper is up on OSF as a preprint, and the demo code is on GitHub.
 
 ## Why I wrote it
 
-I got the chance to work on this through a collaboration opportunity with Bosch Global Software, with a mentor guiding me through it. The problem goes like this. A test car carries front, side and rear cameras, plus LiDAR, radar and thermal sensors, and it drives on public roads for a long time, so it records the faces of random people walking by. Those recordings are what the driving models learn from, and a model shouldn't learn strangers' faces. Privacy rules also limit how that footage can be used, but anonymized data generally falls outside those rules, so if you can anonymize the faces, you can keep training on the footage.
+This was my first time working with a real, big company, and my first time writing a research paper. Thank you so much again to the people at Bosch Global Software who mentored me, for their time and support.
+
+The problem goes like this. A test car carries front, side and rear cameras, plus LiDAR, radar and thermal sensors, and it drives on public roads for a long time, so it records the faces of random people walking by. Those recordings are what the driving models learn from, and a model shouldn't learn strangers' faces. Privacy rules also limit how that footage can be used, but anonymized data generally falls outside those rules, so if you can anonymize the faces, you can keep training on the footage.
 
 Blurring is the obvious way to anonymize, but I wanted to try swapping in a face that isn't the real one.
 

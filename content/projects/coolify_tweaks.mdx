@@ -1,22 +1,16 @@
 ---
 title: Coolify Tweaks
-description: A userstyle that changes the spacing, type, and layout in Coolify.
+description: A userstyle that makes Coolify's dashboard look a lot prettier.
 date: 2026-01-10
 order: 4
-status: Live
+status: Deprecated
 platform: Browser
 website: https://coolify-tweaks.techwithanirudh.com
 github: https://github.com/techwithanirudh/coolify-tweaks
 image: https://raw.githubusercontent.com/techwithanirudh/coolify-tweaks/dev/apps/docs/public/banner.png
 tags: ['Coolify', 'Userstyle', 'Stylus', 'Nitro', 'TurboRepo']
 ---
-Coolify Tweaks is a [Stylus](https://github.com/openstyles/stylus) userstyle that changes the spacing, type and layout of [Coolify](https://coolify.io/)'s dashboard. It can also apply any [TweakCN](https://tweakcn.com/) theme, with no fork and no changes to Coolify's code. It isn't affiliated with Coolify.
-
-It's live and maintained.
-
-## What it does
-
-It fixes spacing and toasts, removes the sponsorship popup, puts [Phosphor](https://phosphoricons.com/) icons in the sidebar and turns the dashboard's project list into cards.
+Coolify Tweaks is a userstyle for [Coolify](https://coolify.io/) v4 that makes its UI look a lot prettier. It's deprecated right now, since Coolify redesigned their UI. It isn't affiliated with Coolify.
 
 <Compare
   label='the Coolify dashboard, stock and with Coolify Tweaks'
@@ -29,9 +23,19 @@ It fixes spacing and toasts, removes the sponsorship popup, puts [Phosphor](http
   caption='Stock Coolify (v4.0.0-beta.420.6) against the same page with the style. Every wide project row becomes a rounded card.'
 />
 
-## Themes and docs
+## Why I built it
 
-Add a TweakCN theme ID to your install link and the dashboard picks up that theme's colors and fonts, so any TweakCN theme works without a new release. There's also a docs site on [Fumadocs](https://fumadocs.dev/) with install guides, before and after screenshots and video walkthroughs.
+I was using the Coolify dashboard, and Coolify is an amazing piece of software. [Dokploy](https://dokploy.com/) has a beautiful UI, but Coolify has a lot more functionality and users. Its UI just wasn't great (no offense, Coolify), though they've redesigned it since.
+
+I always love using pretty UIs and pretty things, so this was a real problem for me. I'd seen people make userstyles for all kinds of stuff, like YouTube or Gmail. So I got thinking: what if I made a Coolify userstyle that restyles the UI so it's prettier and more accessible?
+
+## How it grew
+
+First I made a simple userstyle with [Gemini](https://gemini.google.com/), and it started working. Then I kept improving it, and boy, it was super great and people loved it. So it went from a simple userstyle to themes with [TweakCN](https://tweakcn.com/) and a whole docs website built with [Fumadocs](https://fumadocs.dev/). That docs site also turned into another project, [Fumadocs Starter](/projects/fumadocs_starter), so people could make Fumadocs projects easily.
+
+This was one of the funnest personal projects I've worked on. It had a docs site, a [Nitro](https://nitro.build/) API, custom userstyles and a bunch of AI for coding and designing it.
+
+Add a TweakCN theme ID to your install link and the dashboard picks up that theme's colors and fonts.
 
 <Screens>
   <Screen frame='wide' height={994} src='/images/projects/coolify_tweaks/theme-claude-dark.webp' width={1600} alt='The Coolify dashboard with the Claude theme from TweakCN applied in dark mode' />
@@ -40,8 +44,10 @@ Add a TweakCN theme ID to your install link and the dashboard picks up that them
 
 ## How it works
 
-It's a [Turborepo](https://turbo.build/repo) with three apps: the style, a [Nitro](https://nitro.build/) API and the docs. The style is about 2,300 lines of SCSS split into partials and built with PostCSS, aimed straight at Coolify's page structure. A small PostCSS plugin wraps the output in the `@-moz-document` block Stylus uses to decide which hosts to style, and another writes the userstyle header. Because it depends on Coolify's page structure, some Coolify updates break a few selectors, and I fix them in the next release.
+It has a bunch of loopholes and weird stuff in it. For the icons, for example, I used the CSS `::before` property to hijack Coolify's icons and swap in [Phosphor](https://phosphoricons.com/) ones.
 
-Releases go up on GitHub, and the Nitro API sits in front of them. Your install link (and the `@updateURL` in the userstyle header) points at that API instead of a fixed file, so Stylus always pulls the latest release. With a theme ID, the API fetches that theme from TweakCN's registry, turns its colors into the style's CSS variables with PostCSS, adds a Google Fonts import for its fonts and runs the result through Lightning CSS for your browsers.
+It's a [Turborepo](https://turbo.build/repo) with three apps: the style, the Nitro API and the docs. The style is about 2,300 lines of SCSS, built with PostCSS and aimed straight at Coolify's page structure. A small PostCSS plugin wraps the output in the `@-moz-document` block [Stylus](https://github.com/openstyles/stylus) uses to pick which sites to style, and another writes the userstyle header.
 
-If you don't want a browser extension, you can use Traefik's `rewrite-body` plugin, which injects the CSS into every dashboard response on the server, so it works in any browser on any device. You can also grab it from [userstyles.world](https://userstyles.world/style/22850/coolify-enhanced-ui).
+Releases go up on GitHub, with the Nitro API in front of them. Your install link points at that API, so Stylus always pulls the latest release. If the link has a theme ID, the API fetches that theme from TweakCN, turns its colors into the style's CSS variables and adds a Google Fonts import for its fonts.
+
+If you don't want a browser extension, Traefik's `rewrite-body` plugin can inject the CSS into every dashboard response on the server. It's also on [userstyles.world](https://userstyles.world/style/22850/coolify-enhanced-ui).

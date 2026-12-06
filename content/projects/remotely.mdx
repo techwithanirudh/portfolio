@@ -10,13 +10,19 @@ image: /images/projects/remotely/cover.png
 tags: ['Swift', 'SwiftUI', 'macOS', 'HDMI-CEC', 'Accessibility']
 ---
 
-Remotely lets you drive a Mac with your TV remote. I wanted to watch stuff on the TV from my chair (or my bed) without getting up for a mouse every time, and the remote was already in my hand. It's my first macOS app, a small menu bar app for macOS 15 and later, and you can grab it from the GitHub releases page.
+Remotely is an app that lets you control your Mac with your TV remote, over <Term>HDMI-CEC</Term>. It's a small menu bar app for macOS 15 and later, and you can download it from the GitHub releases page.
+
+## Why I built it
+
+I have a Samsung M7 monitor, and it comes with a remote. When I wanted to binge-watch something, I wanted to use that remote to control my Mac. There were no apps that did that, or at least no free ones, so I decided to vibe code one. It turned out quite well.
 
 ## What it does
 
 The arrows move the pointer. Tap to move it a few pixels, or hold to move it continuously, faster the longer you hold. Center clicks, twice double-clicks and holding right-clicks. Back works as back, and tapping it twice flips the arrows into scrolling, with a small label next to the pointer showing which mode you're in. You can rebind all of it, including to your own keyboard shortcuts.
 
-The onboarding takes after [Alcove](https://tryalcove.com/). It goes one step at a time, shows where your TV brand hides its <Term>HDMI-CEC</Term> setting, gets the Accessibility permission, then has you practice each gesture with the real remote, so you know it works before you're done.
+The onboarding and settings are heavily inspired by [Alcove](https://tryalcove.com/) by Henrik Ruscon, an amazing and beautiful app you should check out, and [Loop](https://github.com/MrKai77/Loop) by MrKai77, another amazing app.
+
+The onboarding goes one step at a time, shows where your TV brand hides its HDMI-CEC setting, gets the Accessibility permission, then has you practice each gesture with the real remote, so you know it works before you're done.
 
 <Screens>
   <Screen height={1010} src='/images/projects/remotely/welcome.webp' width={660} alt="The Welcome step, reading Your TV remote becomes a pointer for this Mac, with hints for Hold to move, Center to click and Back twice to scroll" />
@@ -34,7 +40,7 @@ The onboarding takes after [Alcove](https://tryalcove.com/). It goes one step at
   <Screen height={1010} src='/images/projects/remotely/finish.webp' width={660} alt="The last step, reading You're all set, with notes about the menu bar, remapping buttons and diagnostics" />
 </Screens>
 
-The settings window takes after [Loop](https://github.com/MrKai77/Loop) by MrKai. A sidebar holds General, Controls, Connection, Diagnostics and About, so you can rebind buttons or check that the Mac receives the remote's presses.
+The settings window has a sidebar with General, Controls, Connection, Diagnostics and About, so you can rebind buttons or check that the Mac receives the remote's presses.
 
 <Screens>
   <Screen height={1374} src='/images/projects/remotely/settings-general.webp' width={1370} alt="The General pane with switches for Enable Remotely, Launch at login and Show in the menu bar, Accessibility granted and a pointer speed slider at 1.0x" />

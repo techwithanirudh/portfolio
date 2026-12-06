@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-30T08:03:10.361Z",
+  "generated": "2026-12-06T20:31:55.362Z",
   "previews": {
     "03addeebaebd": {
       "generatedAt": "2026-05-13T07:45:45.265Z",
@@ -1314,14 +1314,6 @@
       "url": "https://altstore.io/",
       "width": 1200
     },
-    "ddc1c63c17b1": {
-      "generatedAt": "2026-10-20T21:24:12.006Z",
-      "height": 630,
-      "screenshotPath": "/previews/ddc1c63c17b1.jpeg",
-      "status": "success",
-      "url": "https://www.convex.dev/",
-      "width": 1200
-    },
     "9ffd1aaccfcc": {
       "generatedAt": "2026-10-20T22:51:45.111Z",
       "height": 630,
@@ -1458,14 +1450,6 @@
       "url": "https://duckduckgo.com/",
       "width": 1200
     },
-    "0f16f83f3f6e": {
-      "generatedAt": "2026-10-20T22:57:23.673Z",
-      "height": 630,
-      "screenshotPath": "/previews/0f16f83f3f6e.jpeg",
-      "status": "success",
-      "url": "https://www.fumadocs.dev/",
-      "width": 1200
-    },
     "ee62bd8b5279": {
       "generatedAt": "2026-10-20T22:57:36.296Z",
       "height": 630,
@@ -1554,28 +1538,12 @@
       "url": "https://pglite.dev/",
       "width": 1200
     },
-    "1919781c31d1": {
-      "generatedAt": "2026-10-20T23:00:16.332Z",
-      "height": 630,
-      "screenshotPath": "/previews/1919781c31d1.jpeg",
-      "status": "success",
-      "url": "https://turborepo.dev/",
-      "width": 1200
-    },
     "65242f9d51f8": {
       "generatedAt": "2026-10-20T23:00:28.230Z",
       "height": 630,
       "screenshotPath": "/previews/65242f9d51f8.jpeg",
       "status": "success",
       "url": "https://nitro.build/",
-      "width": 1200
-    },
-    "0674e1a25398": {
-      "generatedAt": "2026-10-20T23:00:39.267Z",
-      "height": 630,
-      "screenshotPath": "/previews/0674e1a25398.jpeg",
-      "status": "success",
-      "url": "https://hono.dev/",
       "width": 1200
     },
     "8dacdfa08529": {
@@ -1608,14 +1576,6 @@
       "screenshotPath": "/previews/e4b25ab8a96d.jpeg",
       "status": "success",
       "url": "https://github.com/openstyles/stylus",
-      "width": 1200
-    },
-    "ae02566fdadb": {
-      "generatedAt": "2026-10-20T23:02:02.315Z",
-      "height": 630,
-      "screenshotPath": "/previews/ae02566fdadb.jpeg",
-      "status": "success",
-      "url": "https://traefik.io/",
       "width": 1200
     },
     "eef9e1ae389f": {
@@ -1688,6 +1648,174 @@
       "screenshotPath": "/previews/ab410f092849.jpeg",
       "status": "success",
       "url": "https://play.google.com/store/apps/details?id=com.techwithanirudh.depensa",
+      "width": 1200
+    },
+    "35aeb0460d73": {
+      "generatedAt": "2026-12-06T20:23:50.590Z",
+      "height": 630,
+      "screenshotPath": "/previews/35aeb0460d73.jpeg",
+      "status": "success",
+      "url": "https://vidstack.io/",
+      "width": 1200
+    },
+    "11217e973990": {
+      "generatedAt": "2026-12-06T20:24:02.802Z",
+      "height": 630,
+      "screenshotPath": "/previews/11217e973990.jpeg",
+      "status": "success",
+      "url": "https://ui.shadcn.com/",
+      "width": 1200
+    },
+    "04d39e8bd5d5": {
+      "generatedAt": "2026-12-06T20:24:14.897Z",
+      "height": 630,
+      "screenshotPath": "/previews/04d39e8bd5d5.jpeg",
+      "status": "success",
+      "url": "https://openai.com/",
+      "width": 1200
+    },
+    "3ab904d2d95f": {
+      "generatedAt": "2026-12-06T20:24:27.520Z",
+      "height": 630,
+      "screenshotPath": "/previews/3ab904d2d95f.jpeg",
+      "status": "success",
+      "url": "https://github.com/snakers4/silero-vad",
+      "width": 1200
+    },
+    "ec872a4549c8": {
+      "generatedAt": "2026-12-06T20:25:26.191Z",
+      "height": 630,
+      "screenshotPath": "/previews/ec872a4549c8.jpeg",
+      "status": "success",
+      "url": "https://dokploy.com/",
+      "width": 1200
+    },
+    "5b7d54409f2a": {
+      "generatedAt": "2026-12-06T20:25:50.918Z",
+      "height": 630,
+      "screenshotPath": "/previews/5b7d54409f2a.jpeg",
+      "status": "success",
+      "url": "https://gemini.google.com/",
+      "width": 1200
+    },
+    "0fb48f2f7b7b": {
+      "generatedAt": "2026-12-06T20:26:16.197Z",
+      "height": 630,
+      "screenshotPath": "/previews/0fb48f2f7b7b.jpeg",
+      "status": "success",
+      "url": "https://phosphoricons.com/",
+      "width": 1200
+    },
+    "1a70a11c2ef9": {
+      "generatedAt": "2026-12-06T20:26:28.641Z",
+      "height": 630,
+      "screenshotPath": "/previews/1a70a11c2ef9.jpeg",
+      "status": "success",
+      "url": "https://userstyles.world/style/22850/coolify-enhanced-ui",
+      "width": 1200
+    },
+    "0e938a5f6a31": {
+      "generatedAt": "2026-12-06T20:26:40.963Z",
+      "height": 630,
+      "screenshotPath": "/previews/0e938a5f6a31.jpeg",
+      "status": "success",
+      "url": "https://tryalcove.com/",
+      "width": 1200
+    },
+    "ca08c01ceae9": {
+      "generatedAt": "2026-12-06T20:26:54.445Z",
+      "height": 630,
+      "screenshotPath": "/previews/ca08c01ceae9.jpeg",
+      "status": "success",
+      "url": "https://pypi.org/project/opencv-python/",
+      "width": 1200
+    },
+    "ff523fd30bb0": {
+      "generatedAt": "2026-12-06T20:27:06.235Z",
+      "height": 630,
+      "screenshotPath": "/previews/ff523fd30bb0.jpeg",
+      "status": "success",
+      "url": "https://hackclub.com/",
+      "width": 1200
+    },
+    "b85a6f49705c": {
+      "generatedAt": "2026-12-06T20:28:05.174Z",
+      "height": 630,
+      "screenshotPath": "/previews/b85a6f49705c.jpeg",
+      "status": "success",
+      "url": "https://poke.com/",
+      "width": 1200
+    },
+    "6dba8b525a6d": {
+      "generatedAt": "2026-12-06T20:29:03.404Z",
+      "height": 630,
+      "screenshotPath": "/previews/6dba8b525a6d.jpeg",
+      "status": "success",
+      "url": "https://openrouter.ai/",
+      "width": 1200
+    },
+    "6fee4be0e348": {
+      "generatedAt": "2026-12-06T20:29:14.956Z",
+      "height": 630,
+      "screenshotPath": "/previews/6fee4be0e348.jpeg",
+      "status": "success",
+      "url": "https://chanhdai.com/",
+      "width": 1200
+    },
+    "b3ca4b19fc17": {
+      "generatedAt": "2026-12-06T20:29:26.960Z",
+      "height": 630,
+      "screenshotPath": "/previews/b3ca4b19fc17.jpeg",
+      "status": "success",
+      "url": "https://nelsonlai.dev/",
+      "width": 1200
+    },
+    "1c21566bcdb5": {
+      "generatedAt": "2026-12-06T20:29:39.356Z",
+      "height": 630,
+      "screenshotPath": "/previews/1c21566bcdb5.jpeg",
+      "status": "success",
+      "url": "https://braydoncoyer.dev/",
+      "width": 1200
+    },
+    "4628814d9f27": {
+      "generatedAt": "2026-12-06T20:29:51.840Z",
+      "height": 630,
+      "screenshotPath": "/previews/4628814d9f27.jpeg",
+      "status": "success",
+      "url": "https://mermaid.js.org/",
+      "width": 1200
+    },
+    "98f757747e48": {
+      "generatedAt": "2026-12-06T20:30:05.378Z",
+      "height": 630,
+      "screenshotPath": "/previews/98f757747e48.jpeg",
+      "status": "success",
+      "url": "https://github.com/fuma-nama/fuma-comment",
+      "width": 1200
+    },
+    "1037eea7bbba": {
+      "generatedAt": "2026-12-06T20:30:17.436Z",
+      "height": 630,
+      "screenshotPath": "/previews/1037eea7bbba.jpeg",
+      "status": "success",
+      "url": "https://zod.dev/",
+      "width": 1200
+    },
+    "ddc6a11b6e06": {
+      "generatedAt": "2026-12-06T20:30:28.918Z",
+      "height": 630,
+      "screenshotPath": "/previews/ddc6a11b6e06.jpeg",
+      "status": "success",
+      "url": "https://react.dev/",
+      "width": 1200
+    },
+    "d7adbe568673": {
+      "generatedAt": "2026-12-06T20:30:40.673Z",
+      "height": 630,
+      "screenshotPath": "/previews/d7adbe568673.jpeg",
+      "status": "success",
+      "url": "https://getbootstrap.com/",
       "width": 1200
     }
   }

@@ -11,7 +11,13 @@ image: /images/projects/shadcn_portfolio/cover.png
 tags: ['Next.js', 'TurboRepo', 'MDX', 'shadcn/ui', 'Framer Motion']
 ---
 
-A portfolio template built on shadcn/ui. It's a GitHub template under MIT, and the live demo runs as John Doe, a made-up developer, so you can see the whole thing before making it yours.
+Shadcn Portfolio is a simple portfolio template built with [shadcn/ui](https://ui.shadcn.com/). It's quite customizable. Every section has a few variants, and you can mix and match them to get a completely custom portfolio. It's probably my most popular project yet, and it's still my most starred repo on GitHub, at 214 stars. It's a GitHub template under MIT, and the live demo runs as John Doe, a made-up developer.
+
+## Why I built it
+
+This is another one of those projects where one project spins into another. I was remaking my portfolio website, and it had been so long since I'd made a good one. shadcn/ui was new at the time and kind of booming, so I wanted to see if I could make a portfolio with it. I'd seen a lot of cool sites with all these animations, so why not do that for my website too?
+
+As usual, I wanted to templatize it, so I built it as a template from the start. It's kind of funny, because the whole idea was to make a new portfolio, and it turned into a template instead. I know, I know, it looks kind of ugly now that I look at it again.
 
 ## Pick a block per section
 
@@ -42,10 +48,6 @@ The blog runs on [Fumadocs](https://fumadocs.dev/) MDX with a table of contents.
 
 ## How it works
 
-It's a [Turborepo](https://turbo.build/repo) (more structure than a portfolio needs): the site lives in one app, and auth, comments, the database, emails, validators and the UI kit are their own packages. If you want something simpler, the `tailwind-v4` branch has a single-app version.
+I went overkill and made it a [Turborepo](https://turbo.build/repo). The site lives in one app, and auth, comments, the database, emails, validators and the UI kit are their own packages. If you want something simpler, the `tailwind-v4` branch has a single-app version.
 
 You start a copy with `create-next-app` pointed at the repo, and each section reads its text from its own config file. The contact form sends through [Resend](https://resend.com/) and checks a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) token on the server. Styling is Tailwind v4.
-
-## What's next
-
-A few things are still on the list: making Turnstile optional, a sitemap, Open Graph images for each post and project, and different loader and transition styles to match the blocks.
