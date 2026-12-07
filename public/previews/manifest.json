@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T18:58:08.761Z",
+  "generated": "2026-12-07T19:17:54.328Z",
   "previews": {
     "03addeebaebd": {
       "generatedAt": "2026-05-13T07:45:45.265Z",
@@ -1832,6 +1832,14 @@
       "screenshotPath": "/previews/baa5b3e3c6b4.jpeg",
       "status": "success",
       "url": "https://www.wix.com/",
+      "width": 1200
+    },
+    "3938849d7842": {
+      "generatedAt": "2026-12-07T19:17:54.311Z",
+      "height": 630,
+      "screenshotPath": "/previews/3938849d7842.jpeg",
+      "status": "success",
+      "url": "https://ai-sdk.dev/elements",
       "width": 1200
     }
   }
