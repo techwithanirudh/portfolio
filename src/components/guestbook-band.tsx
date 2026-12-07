@@ -18,7 +18,7 @@ export function GuestbookBand() {
       className='flex justify-center bg-dashed px-4 py-6 text-center sm:py-8'
       sectionClassName='border-border border-b border-dashed'
     >
-      <p className='flex items-center gap-3 text-balance font-hand text-foreground/75 text-xl leading-snug sm:text-2xl'>
+      <p className='flex items-center gap-3 text-balance font-hand text-foreground/75 text-xl leading-snug md:text-2xl'>
         <Icons.pawPrint
           aria-hidden
           className='size-5 shrink-0 text-primary max-sm:hidden'
