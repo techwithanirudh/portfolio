@@ -21,7 +21,7 @@ As usual, I wanted to templatize it, so I built it as a template from the start.
 
 ## Pick a block per section
 
-Instead of one fixed site, every section comes as a few blocks: cozy, modern, compact and minimal. The hero, about, experience, projects, testimonials, contact and more each have their own folder of variants, so you mix and match a layout per section and swap in your details.
+Instead of one fixed site, most sections come in two to four variants (compact, cozy, modern, plus a minimal hero). The hero, about, experience, projects, testimonials, contact and more each have their own folder of variants, so you mix and match a layout per section and swap in your details.
 
 <Screens>
   <Screen frame='wide' height={900} src='/images/projects/shadcn_portfolio/hero-light.webp' width={1600} alt='The demo homepage in light mode with the headline A developer who loves to code above a portrait photo' />
@@ -30,7 +30,7 @@ Instead of one fixed site, every section comes as a few blocks: cozy, modern, co
 
 ## Extras
 
-There's an animated blob in the background, a custom cursor, a full-screen menu with a theme toggle, and testimonials that scroll sideways in rows. The cozy layout can also show a preloader that counts from 1 to 100 (off by default).
+There's a custom cursor, a full-screen menu with a theme toggle, and testimonials that scroll sideways in rows. A preloader counts up to 100 on first load.
 
 <Screens>
   <Screen frame='wide' height={900} src='/images/projects/shadcn_portfolio/menu-open.webp' width={1600} alt='The full-screen menu with Home, About, Projects and Blog links, a user button and a theme toggle' />
@@ -39,7 +39,7 @@ There's an animated blob in the background, a custom cursor, a full-screen menu 
 
 ## Blog and comments
 
-The blog runs on [Fumadocs](https://fumadocs.dev/) MDX with a table of contents. Under each post there's [Fuma Comment](https://github.com/fuma-nama/fuma-comment): readers sign in with Google or GitHub through [Better Auth](https://www.better-auth.com/) and leave comments, saved to Postgres with [Drizzle](https://orm.drizzle.team/).
+The blog uses [Fumadocs](https://fumadocs.dev/) with Content Collections and has a table of contents. Under each post there's [Fuma Comment](https://github.com/fuma-nama/fuma-comment): readers sign in with Google or GitHub through [Better Auth](https://www.better-auth.com/) and leave comments, saved to Postgres with [Drizzle](https://orm.drizzle.team/).
 
 <Screens>
   <Screen frame='wide' height={787} src='/images/projects/shadcn_portfolio/blog-comments.webp' width={1400} alt='The end of the Hello World blog post followed by a comment box and one comment with a reply' />

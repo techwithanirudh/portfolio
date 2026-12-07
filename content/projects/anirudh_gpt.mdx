@@ -22,7 +22,7 @@ I liked the ChatGPT interface and wanted to see if I could build it myself. It r
 
 ## What it did
 
-You signed in with Google through [NextAuth](https://next-auth.js.org/). You could pick a model (GPT-3.5 Turbo, GPT-4, or one of the older completion models like davinci and ada), start a new chat and come back to old ones later. Typing `/` opened a library of about 150 ready-made prompts, like "act as a Linux terminal". In settings you could change the temperature, rename the bot or paste in your own OpenAI API key.
+You signed in with Google through [NextAuth](https://next-auth.js.org/). You could pick a model (GPT-3.5 Turbo, GPT-4, or one of the older completion models like davinci and ada), start a new chat and come back to old ones later. Typing `/` opened a library of about 150 ready-made prompts, like "act as a Linux terminal". In settings you could change the temperature or paste in your own OpenAI API key.
 
 Everyone who didn't paste a key used mine. When it ran out of credit, the error message asked people to donate an API key to keep the app free.
 
@@ -32,7 +32,7 @@ Everyone who didn't paste a key used mine. When it ran out of credit, the error 
 
 ## How it worked
 
-The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. Before each call, the server loaded the whole conversation, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code now, it sent the bot's old replies back as system messages instead of assistant messages. It still worked.
+The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. For the chat models, the server loaded the whole conversation before each call, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code now, it sent the bot's old replies back as system messages instead of assistant messages. It still worked.
 
 With web search on, the app took nine results from a [DuckDuckGo](https://duckduckgo.com/) scraper I ran as a separate Replit app. It numbered them, added them to your question with an instruction to cite sources as numbered links, and sent that to the model. The chat showed only what you typed, not the search results.
 

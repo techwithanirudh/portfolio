@@ -31,4 +31,4 @@ Right from the chat, it can make a quiz or flashcards on the same topic. Voice s
 
 ## How it works
 
-It's built on [Vercel's AI chatbot template](https://vercel.com/templates/next.js/nextjs-ai-chatbot), with the tutor prompt, quizzes, flashcards, uploads, sign-in and voice added on top. Quiz answers stay on the server until you submit, so they aren't in the page source. All the model calls go through the [Hack Club AI](https://ai.hackclub.com/) proxy.
+It's built on [Vercel's AI chatbot template](https://vercel.com/templates/next.js/nextjs-ai-chatbot), with the tutor prompt, quizzes, flashcards, uploads, sign-in and voice added on top. Quiz answers stay on the server until you submit, so they aren't in the page source. Text model calls go through the [Hack Club AI](https://ai.hackclub.com/) proxy, and voice sessions run Gemini's realtime model through a LiveKit agent.

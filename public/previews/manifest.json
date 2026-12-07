@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T19:17:54.328Z",
+  "generated": "2026-12-07T19:25:27.192Z",
   "previews": {
     "03addeebaebd": {
       "generatedAt": "2026-05-13T07:45:45.265Z",
@@ -1778,14 +1778,6 @@
       "url": "https://braydoncoyer.dev/",
       "width": 1200
     },
-    "4628814d9f27": {
-      "generatedAt": "2026-12-06T20:29:51.840Z",
-      "height": 630,
-      "screenshotPath": "/previews/4628814d9f27.jpeg",
-      "status": "success",
-      "url": "https://mermaid.js.org/",
-      "width": 1200
-    },
     "98f757747e48": {
       "generatedAt": "2026-12-06T20:30:05.378Z",
       "height": 630,
@@ -1834,12 +1826,12 @@
       "url": "https://www.wix.com/",
       "width": 1200
     },
-    "3938849d7842": {
-      "generatedAt": "2026-12-07T19:17:54.311Z",
+    "2989af362b15": {
+      "generatedAt": "2026-12-07T19:25:27.145Z",
       "height": 630,
-      "screenshotPath": "/previews/3938849d7842.jpeg",
+      "screenshotPath": "/previews/2989af362b15.jpeg",
       "status": "success",
-      "url": "https://ai-sdk.dev/elements",
+      "url": "https://github.com/lukilabs/beautiful-mermaid",
       "width": 1200
     }
   }

@@ -28,7 +28,7 @@ ChatGPT and stuff were cool, and I'd been seeing the rise of things like [Poke](
 
 ## What it does
 
-Mention it, message it or reply in a thread and it answers in Slack. It can search the web with [Exa](https://exa.ai/), drive a browser, generate images, run code, open PRs and issues, send emails and run scheduled tasks. Every Slack thread gets its own sandbox.
+Mention it, message it or reply in a thread and it answers in Slack. It can search the web with [Exa](https://exa.ai/), drive a browser, generate images, run code, open PRs and issues and send emails (once you set up the optional GitHub and AgentMail accounts), and run scheduled tasks. Every Slack thread gets its own sandbox.
 
 <Screens>
   <Screen frame='wide' height={720} src='/images/projects/mastra_slack_agent_template/docs-messaging.webp' width={1280} alt="The Messaging guide's Steer a thread section with three example replies" />
@@ -40,7 +40,7 @@ Gorkie and the template both run on the latest version of [Mastra](https://mastr
 
 Slack talks to the agent over Socket Mode through Mastra's channels, which wrap the [Chat SDK](https://chat-sdk.dev/). One set of handlers covers mentions, DMs and replies in threads it's following, and each tool call shows up as a live task card while it runs. The models come through [OpenRouter](https://openrouter.ai/).
 
-The main agent is an orchestrator. It answers you in Slack and hands work to subagents for exploring, research and running code. A cheaper model writes thread titles and memory notes. Posting a message in some other channel waits for a human to approve it.
+The main agent is an orchestrator. It answers you in Slack and hands work to subagents for exploring, research and running code. A cheaper model writes thread titles and memory notes. Its `post_message` tool can post anywhere, so every post it makes with that tool waits for a human to approve it.
 
 Each thread gets its own E2B sandbox, and the sandbox ID is a hash of the thread ID. The next message in that thread reconnects to the same machine, with the same files still there. The image is Debian with Node.js and Python, a browser the agent can drive, the GitHub CLI, ffmpeg, ImageMagick and some Python data libraries. You can rebuild it from a recipe in the repo if you need more.
 

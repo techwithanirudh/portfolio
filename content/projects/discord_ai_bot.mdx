@@ -10,11 +10,11 @@ image: /images/projects/discord_ai_bot/cover.png
 tags: ['Discord', 'AI', 'Bun', 'TypeScript']
 ---
 
-A Discord bot that acts like another member of the server instead of answering every message like an assistant. Its name was Zenix. It's built from a Discord bot template and it's open source under AGPL-3.0. I'm not working on it anymore, but the code is still on GitHub.
+A Discord bot that acts like another member of the server instead of answering every message like an assistant. Its name was Zenix. It's built from a Discord bot template and it's open source under MIT. I'm not working on it anymore, but the code is still on GitHub.
 
 ## The idea
 
-The goal I wrote in the README was a human-like bot that's almost indistinguishable from a real person. The last goal on my TODO list was to be the bot people tag with "@zenix is it true?", the way everyone tags Grok on posts.
+The goal I wrote in the README was a human-like bot that's almost indistinguishable from a real person. The final goal on my TODO list was to be the bot people tag with "@zenix is it true?", the way everyone tags Grok on posts.
 
 That meant solving two problems: making it sound like a person, and making it stay quiet when a message isn't for it.
 
@@ -28,7 +28,7 @@ Every conversation also starts with a few made-up messages showing the texting s
 
 He always replies when you ping him, DM him or say one of his keywords (zenix, zenith, gpt, llm, ai or bot). It's a plain text match, so even "wait" counts, since it has "ai" in it. For everything else, a small model (gpt-4.1-nano) reads the last 50 messages of the channel and guesses how likely it is that the message is for him, and he only jumps in when that's above 50%.
 
-A few limits keep him from taking over the chat. After 10 messages in a row where nobody pulled him in, he stops checking until someone talks to him again or the hour runs out. An [Upstash](https://upstash.com/) rate limit stops him from flooding a server, and a `/channels` command lets admins pick which channels he's allowed in.
+A few limits keep him from taking over the chat. After 10 messages in a row that he didn't reply to, he stops checking until someone talks to him again or the hour runs out. An [Upstash](https://upstash.com/) rate limit stops him from flooding a server, and a `/channels` command lets admins pick which channels he's allowed in.
 
 ## Typing like a person
 

@@ -21,7 +21,7 @@ It's built on [Kaboom](https://kaboomjs.com/), a small JavaScript game library, 
 
 ## What it does
 
-There are 12 worlds, and you get 20 seconds to reach the portal in each one. Hit blocks from below for a coin, an apple that makes you twice as big (and jump higher) for six seconds, or the vaccine. Land on a virus to squash it, but walk into one and it's game over. Once you've got the vaccine, space fires syringes at them.
+There are 12 worlds, and you get 20 seconds to reach the portal in each one. Hit blocks from below for a coin, an apple that makes you twice as big (and jump higher) for six seconds, or the vaccine. Jump into a virus to squash it, but walk into one and it's game over. Once you've got the vaccine, space fires syringes at them.
 
 <Screens>
   <Screen frame='wide' height={631} src='/images/projects/maskio/world-2.webp' width={1600} alt='The second world, with sand ground, a wall of snow blocks on the left, a row of jump blocks and two red viruses' />
@@ -32,7 +32,7 @@ It works on phones too. The hero runs right on his own, and one tap jumps, two s
 
 ## How it works
 
-Each world is a text grid where every character is a tile: `=` is a block, `^` is a virus, `+` is the portal, and `%` and `*` are the blocks with a coin or a power-up inside. Kaboom turns the grid into a level. The viruses use a small custom patrol component that walks them sideways and flips their direction whenever they bump into something, and the apple is another small component that scales the hero up, swaps in a bigger jump and counts the six seconds down.
+Each world is a text grid where every character is a tile: `=` is a block, `^` is a virus, `+` is the portal, and `%` and `*` are the blocks with a coin or a power-up inside. Kaboom turns the grid into a level. The viruses just drift left at a fixed speed, and the apple is a small custom component that scales the hero up, swaps in a bigger jump and counts the six seconds down.
 
 <Screens>
   <Screen frame='wide' height={900} src='/images/projects/maskio/game-over.webp' width={1600} alt='The Game Over screen showing the time left, a coin count of zero and the controls' />

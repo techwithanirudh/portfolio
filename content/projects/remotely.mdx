@@ -40,7 +40,7 @@ The onboarding goes one step at a time, shows where your TV brand hides its HDMI
   <Screen height={1010} src='/images/projects/remotely/finish.webp' width={660} alt="The last step, reading You're all set, with notes about the menu bar, remapping buttons and diagnostics" />
 </Screens>
 
-The settings window has a sidebar with General, Controls, Connection, Diagnostics and About, so you can rebind buttons or check that the Mac receives the remote's presses.
+The settings window has a sidebar with General, Connection, Controls, Diagnostics and About, so you can rebind buttons or check that the Mac receives the remote's presses.
 
 <Screens>
   <Screen height={1374} src='/images/projects/remotely/settings-general.webp' width={1370} alt="The General pane with switches for Enable Remotely, Launch at login and Show in the menu bar, Accessibility granted and a pointer speed slider at 1.0x" />
@@ -62,4 +62,4 @@ TVs with HDMI-CEC already send the remote's button presses down the HDMI cable t
 
 Calling Apple's CoreRC service directly doesn't work. It stays on "Waiting for HDMI" because the daemon won't list the HDMI connection for third-party apps. That's why Remotely reads the log instead, and the log reader has tests so it stays that way.
 
-Volume, media and Home never reach the Mac at all, since the TV handles those itself and never puts them on the cable, so Remotely has no bindings for them. The extra gestures come from timing instead. Holding and double-tapping are worked out from when each press and release lands, and clicks still go out right away instead of waiting to see if a second tap is coming. It works with any HDMI-CEC display, not just my M4 Mac mini and Samsung Smart M70D.
+Volume, media and Home never reach the Mac at all, since the TV handles those itself and never puts them on the cable, so Remotely has no bindings for them. The extra gestures come from timing instead. Holding and double-tapping are worked out from when each press and release lands, and clicks still go out right away instead of waiting to see if a second tap is coming. It should work with most HDMI-CEC displays, but I've only tested it on my M4 Mac mini and Samsung Smart M70D.
