@@ -10,12 +10,19 @@ platform: Web
 image: /images/projects/fumadocs_starter/cover.png
 tags: ['Next.js', 'Fumadocs', 'AI SDK', 'OpenAPI', 'TypeScript']
 ---
+Fumadocs Starter is a template that makes it insanely easy to set up a [Fumadocs](https://fumadocs.dev/) site. It's batteries-included, so people who are new to Fumadocs can get started without setting up all the bits and bobs themselves. It's MIT licensed, and there's a live demo.
 
-A ready-made docs site you can copy and fill with your own pages. It's built on Create Fumadocs, it's MIT licensed, and there's a live demo.
+## Why I built it
+
+I first started using Fumadocs when I was at [Meeting BaaS](https://www.meetingbaas.com/), and I fell in love with the framework. After that I started using it for all my projects, like [Coolify Tweaks](/projects/coolify_tweaks) and other stuff.
+
+While I was building Coolify Tweaks, I wanted a docs site for it powered by Fumadocs, and I had a few other sites I wanted to use Fumadocs for too. So I decided to make a starter template, so it'd be easy for anyone new to get started with it.
 
 ## What's inside
 
-It's a [Fumadocs](https://fumadocs.dev/) site with Orama search, AI chat through the [AI SDK](https://ai-sdk.dev/), OpenAPI pages and `llms.txt` routes, so AI tools can read the whole site in one go. [Shadcn SaaS Landing](/projects/shadcn_saas_landing) runs on the same stack.
+It comes with an AI assistant, OpenAPI support, search, folder grouping and sidebar tabs, where each top-level folder (the docs, the API reference and the changelog) gets its own sidebar.
+
+Under the hood it's Fumadocs with Orama search, AI chat through the [AI SDK](https://ai-sdk.dev/), OpenAPI pages and `llms.txt` routes, so AI tools can read the whole site in one go. [Shadcn SaaS Landing](/projects/shadcn_saas_landing) runs on the same stack.
 
 Code samples use Shiki and [Twoslash](https://twoslash.netlify.app/), so they're type-checked with real hovers. Layout config is shared, and the OpenAPI integration turns your schema into API reference pages with a request playground.
 
@@ -36,7 +43,3 @@ Every page also has a plain Markdown copy for AI tools: add `.mdx` to any docs U
   <Screen frame='wide' height={540} src='/images/projects/fumadocs_starter/page-actions.webp' width={960} alt='The Open menu on a docs page in light mode, with Open in GitHub, View as Markdown, and Open in Scira AI, ChatGPT, Claude and Cursor' />
   <Screen frame='wide' height={630} src='/images/projects/fumadocs_starter/og-image.webp' width={1200} alt='A dark gradient Open Graph card reading Starter Kit, HOME, OpenAPI, Generate and document your OpenAPI schema' />
 </Screens>
-
-## What's next
-
-Still on the list: custom themes through [TweakCN](https://tweakcn.com/) (like I did in [Coolify Tweaks](/projects/coolify_tweaks)), making OpenAPI and the changelog optional add-ons you install with the shadcn CLI, docs for switching Fumadocs layouts, and going Bun only.

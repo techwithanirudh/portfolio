@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T20:31:55.362Z",
+  "generated": "2026-12-07T18:58:08.761Z",
   "previews": {
     "03addeebaebd": {
       "generatedAt": "2026-05-13T07:45:45.265Z",
@@ -1816,6 +1816,22 @@
       "screenshotPath": "/previews/d7adbe568673.jpeg",
       "status": "success",
       "url": "https://getbootstrap.com/",
+      "width": 1200
+    },
+    "33a73e19cefe": {
+      "generatedAt": "2026-12-07T18:56:58.594Z",
+      "height": 630,
+      "screenshotPath": "/previews/33a73e19cefe.jpeg",
+      "status": "success",
+      "url": "https://github.com/juliusmarminge",
+      "width": 1200
+    },
+    "baa5b3e3c6b4": {
+      "generatedAt": "2026-12-07T18:57:57.615Z",
+      "height": 630,
+      "screenshotPath": "/previews/baa5b3e3c6b4.jpeg",
+      "status": "success",
+      "url": "https://www.wix.com/",
       "width": 1200
     }
   }
