@@ -19,27 +19,27 @@ export const Footer = () => (
       )}
     >
       <Links />
-      <div className='grid items-center gap-6 max-sm:border-border max-sm:border-t max-sm:border-dashed max-sm:pt-8 sm:grid-cols-3 sm:gap-4'>
-        <ViewAnimation className='hidden w-min sm:flex' delay={0.1}>
+      <div className='grid items-center gap-6 max-md:border-border max-md:border-t max-md:border-dashed max-md:pt-8 md:grid-cols-[1fr_auto_1fr] md:gap-6'>
+        <ViewAnimation className='hidden w-min md:flex' delay={0.1}>
           <UserButton className='size-9' />
         </ViewAnimation>
         {/* On phones the controls row comes first and the copyright closes the footer */}
-        <div className='flex items-center justify-center max-sm:order-last'>
+        <div className='flex items-center justify-center max-md:order-last'>
           <ViewAnimation delay={0.15}>
-            <p className='text-balance text-center text-muted-foreground text-sm'>
+            <p className='text-balance text-center text-muted-foreground text-sm md:whitespace-nowrap'>
               &copy; {new Date().getFullYear()} {owner}. All rights reserved.
             </p>
           </ViewAnimation>
         </div>
         <ViewAnimation
-          className='hidden items-center gap-2 sm:flex sm:justify-end'
+          className='hidden items-center gap-2 md:flex md:justify-end'
           delay={0.2}
         >
           <Clock />
           <SoundToggle />
           <ThemeToggle mode='light-dark-system' />
         </ViewAnimation>
-        <div className='flex flex-wrap items-center justify-between gap-3 sm:hidden'>
+        <div className='flex flex-wrap items-center justify-between gap-3 md:hidden'>
           <ViewAnimation className='w-min' delay={0.1}>
             <UserButton className='size-9' />
           </ViewAnimation>
