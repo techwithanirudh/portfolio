@@ -225,12 +225,6 @@ export const software: SoftwareItem[] = [
     url: 'https://www.notion.com/product/calendar',
   },
   {
-    description: 'Coding assistant',
-    logo: themedSoftwareLogo('opencode-light.svg', 'opencode-dark.svg'),
-    name: 'OpenCode',
-    url: 'https://opencode.ai',
-  },
-  {
     description: 'Containers and Linux VMs',
     logo: softwareLogo('orbstack.png'),
     name: 'OrbStack',
@@ -280,6 +274,13 @@ export const software: SoftwareItem[] = [
     url: 'https://sindresorhus.com/supercharge',
   },
   {
+    description: 'Runs my coding agents',
+    featured: true,
+    logo: softwareLogo('t3-code.png'),
+    name: 'T3 Code',
+    url: 'https://t3.codes',
+  },
+  {
     description: 'SSH client',
     logo: softwareLogo('termius.webp'),
     name: 'Termius',
@@ -304,13 +305,6 @@ export const software: SoftwareItem[] = [
     url: 'https://vesktop.dev',
   },
   {
-    description: 'Code editor',
-    featured: true,
-    logo: softwareLogo('vscode.svg'),
-    name: 'Visual Studio Code',
-    url: 'https://code.visualstudio.com',
-  },
-  {
     description: 'Terminal',
     logo: softwareLogo('warp.png'),
     name: 'Warp',
@@ -328,8 +322,15 @@ export const software: SoftwareItem[] = [
     name: 'Yaak',
     url: 'https://yaak.app',
   },
+  {
+    description: 'Code editor',
+    featured: true,
+    logo: themedSoftwareLogo('zed-light.svg', 'zed-dark.svg'),
+    name: 'Zed',
+    url: 'https://zed.dev',
+  },
 ]
 
 /** Plain text with `[label](href)` links */
 export const codingSetup =
-  'I use [Visual Studio Code](https://code.visualstudio.com) as my main editor with the [Cursor theme](https://marketplace.visualstudio.com/items?itemName=MohdZaid.vscode-cursor-theme), [Custom UI Style](https://marketplace.visualstudio.com/items?itemName=subframe7536.custom-ui-style) tweaks, and the [JetBrains Mono](https://www.jetbrains.com/lp/mono/) font with ligatures enabled. The config is in [my dotfiles](https://github.com/techwithanirudh/dotfiles/blob/main/editors/vscode/settings.json).'
+  'I code with [Claude Code](https://www.anthropic.com/claude-code) inside [T3 Code](https://t3.codes). Every thread gets its own git worktree, so a few agents can work at once without stepping on each other. I drive it from my MacBook Air, and the threads run on whichever machine fits: my Mac mini, my old PC or a Linux server. When I open files myself, I use [Zed](https://zed.dev).'
