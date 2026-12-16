@@ -15,7 +15,8 @@ export function Prose({
           'prose prose-zinc dark:prose-invert prose-content max-w-none',
           className
         ),
-      },
+        'data-spotlight': '',
+      } as useRender.ComponentProps<'div'>,
       props
     ),
     render,

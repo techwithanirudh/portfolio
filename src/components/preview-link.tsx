@@ -50,7 +50,7 @@ const externalHrefPattern = /^https?:\/\//
 const internalHrefPattern = /^\/(?!\/)/
 
 const popupClassName =
-  'not-prose w-80 max-w-[calc(100vw-2rem)] overflow-hidden p-0'
+  'sticker-card not-prose w-80 max-w-[calc(100vw-2rem)] overflow-hidden p-0'
 
 interface PreviewLinkProps extends Omit<ComponentProps<'a'>, 'href'> {
   href: string

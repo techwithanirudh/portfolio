@@ -5,17 +5,10 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { cn } from '@/lib/utils'
 import { POSES, type Pose, type PoseName } from './constants'
 import { RIG_DEFS, SPRITES } from './rig-art'
+import { scopeIds } from './scope-ids'
 import { useLook } from './use-look'
 import { useReadingEyes } from './use-reading-eyes'
 import { useSpriteFrames } from './use-sprite-frames'
-
-// Each instance gets its own ids, so a hidden copy can't take the gradients
-// down with it
-const scopeIds = (art: string, prefix: string) =>
-  art
-    .replaceAll('id="', `id="${prefix}`)
-    .replaceAll('href="#', `href="#${prefix}`)
-    .replaceAll('url(#', `url(#${prefix}`)
 
 export interface RigView {
   height: number

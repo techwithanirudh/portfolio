@@ -7,14 +7,24 @@ type Watcher = (x: number, y: number) => void
 const watchers = new Set<Watcher>()
 let frame = 0
 let pointer: { x: number; y: number } | null = null
+let toy: { x: number; y: number } | null = null
 
 const flush = () => {
   frame = 0
-  if (!pointer) {
+  const target = toy ?? pointer
+  if (!target) {
     return
   }
   for (const watch of watchers) {
-    watch(pointer.x, pointer.y)
+    watch(target.x, target.y)
+  }
+}
+
+/** Something more interesting than the pointer, until it's set back to null */
+export const lookAtToy = (point: { x: number; y: number } | null) => {
+  toy = point
+  if (watchers.size > 0) {
+    frame ||= requestAnimationFrame(flush)
   }
 }
 
