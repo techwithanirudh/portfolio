@@ -330,7 +330,3 @@ export const software: SoftwareItem[] = [
     url: 'https://zed.dev',
   },
 ]
-
-/** Plain text with `[label](href)` links */
-export const codingSetup =
-  'I code with [Claude Code](https://www.anthropic.com/claude-code) inside [T3 Code](https://t3.codes). Every thread gets its own git worktree, so a few agents can work at once without stepping on each other. I drive it from my MacBook Air, and the threads run on whichever machine fits: my Mac mini, my old PC or a Linux server. When I open files myself, I use [Zed](https://zed.dev).'

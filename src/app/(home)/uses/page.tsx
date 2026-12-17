@@ -10,7 +10,6 @@ import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
 import { hardware, software } from '@/constants/portfolio/uses'
 import { createMetadata } from '@/lib/metadata'
-import { Coding } from './_components/coding'
 import { HardwareGrid } from './_components/hardware'
 import { Setup } from './_components/setup'
 import { SoftwareGrid } from './_components/software'
@@ -43,11 +42,6 @@ export default function UsesPage() {
       content: <SoftwareGrid items={software} />,
       id: 'software',
       title: 'Software',
-    },
-    {
-      content: <Coding />,
-      id: 'coding',
-      title: 'Coding',
     },
   ]
 

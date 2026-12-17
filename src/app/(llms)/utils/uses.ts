@@ -1,5 +1,5 @@
 import { pages } from '@/constants/pages'
-import { codingSetup, hardware, software } from '@/constants/portfolio/uses'
+import { hardware, software } from '@/constants/portfolio/uses'
 import { url } from '@/lib/url'
 
 const listItems = (
@@ -25,9 +25,5 @@ ${listItems(hardware)}
 ## Software
 
 ${listItems(software)}
-
-## Coding
-
-${codingSetup}
 `
 }
