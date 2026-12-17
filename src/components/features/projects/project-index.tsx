@@ -81,7 +81,7 @@ export const ProjectIndex = ({
   <div>
     <ViewAnimation>
       <SearchRedirectInput
-        className='h-10 min-w-full rounded-none border-0 pl-1 shadow-none ring-inset'
+        className='h-10 min-w-full rounded-none border-0 px-4 shadow-none ring-inset'
         placeholder='Search projects…'
         tag='projects'
       />
