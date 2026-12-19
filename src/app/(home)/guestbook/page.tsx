@@ -84,7 +84,7 @@ export default async function GuestbookPage() {
           <h2 className='font-medium text-xl'>Recent entries</h2>
         </ViewAnimation>
       </Section>
-      <Section fill='contain'>
+      <Section fill>
         <Suspense fallback={<GuestbookEntriesSkeleton />}>
           <GuestbookEntriesSection />
         </Suspense>

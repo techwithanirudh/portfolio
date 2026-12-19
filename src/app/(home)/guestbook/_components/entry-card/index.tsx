@@ -9,6 +9,7 @@ import { EntryCardActions } from './card-actions'
 import { ConfirmDialog } from './confirm-dialog'
 import { EntryEditForm } from './edit-form'
 import { EntryFooter } from './footer'
+import { Note } from './note'
 import { useEntryActions } from './use-entry-actions'
 
 interface GuestbookEntryCardProps {
@@ -103,10 +104,7 @@ export const GuestbookEntryCard = ({
   }
 
   return (
-    <div
-      className='relative grid grid-cols-[minmax(0,1fr)] gap-4 bg-card/50 p-6 transition-colors hover:bg-card/80'
-      ref={cardRef}
-    >
+    <Note ref={cardRef} seed={entry.id}>
       <div className='flex flex-wrap items-start justify-between gap-3'>
         <EntryByline entry={entry} />
         <EntryCardActions
@@ -130,7 +128,7 @@ export const GuestbookEntryCard = ({
           onSave={submitEdit}
         />
       ) : (
-        <p className='wrap-anywhere text-muted-foreground text-sm'>
+        <p className='wrap-anywhere whitespace-pre-line font-hand text-foreground/85 text-xl leading-snug'>
           {entry.message}
         </p>
       )}
@@ -162,6 +160,6 @@ export const GuestbookEntryCard = ({
         onOpenChange={setIsDeleteModalOpen}
         title='Delete entry?'
       />
-    </div>
+    </Note>
   )
 }
