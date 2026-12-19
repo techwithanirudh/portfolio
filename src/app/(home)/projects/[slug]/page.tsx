@@ -13,7 +13,7 @@ import {
   projectTransitionName,
   projectTransitionShare,
 } from '@/components/features/projects/transition'
-import { TOCMinimap, TOCPopover } from '@/components/features/toc'
+import { TOCPopover } from '@/components/features/toc'
 import { ProjectJsonLd } from '@/components/json-ld'
 import { Section } from '@/components/layout/sections'
 import { heroTitleClassName, TitleDot } from '@/components/layout/sections/hero'
@@ -99,7 +99,6 @@ export default async function Page(props: {
         className='grid grid-rows-[auto_1fr_auto] md:grid-cols-[minmax(0,1fr)_20rem] md:grid-rows-[auto_1fr]'
         fill
       >
-        <TOCMinimap items={toc} />
         <Header page={page} />
         {/* Phones get the story first; year and stack trail after it */}
         <aside className='border-t border-dashed px-6 py-8 max-md:order-last md:col-start-2 md:row-span-2 md:row-start-1 md:border-t-0 md:border-l md:px-7 lg:py-12'>

@@ -8,7 +8,6 @@ import type { ChatUIMessage } from '@/lib/ai/chat/types'
 import { deleteSound, error as errorSound, success } from '@/lib/audio/minimal'
 import { ChatContext } from './chat-context'
 import { MascotProvider } from './mascot'
-import { FetchBall } from './mascot/fetch-ball'
 import { AssistantPanel } from './panel'
 import { AssistantTrigger } from './trigger'
 
@@ -39,7 +38,6 @@ export function Assistant() {
       <ChatContext value={chat}>
         <AssistantPanel />
         <AssistantTrigger />
-        <FetchBall />
       </ChatContext>
     </MascotProvider>
   )

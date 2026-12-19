@@ -55,9 +55,8 @@ export function Term({ children, def, id }: TermProps) {
   return (
     <Popover>
       <PopoverTrigger
-        className='-my-1 cursor-help rounded-[3px] py-1 underline decoration-from-font decoration-muted-foreground/70 decoration-dotted underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-offset-1 data-popup-open:decoration-foreground'
+        className='cursor-help rounded-[3px] py-1 underline decoration-from-font decoration-muted-foreground/70 decoration-dotted underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-offset-1 data-popup-open:decoration-foreground'
         closeDelay={120}
-        data-term=''
         delay={150}
         nativeButton={false}
         openOnHover
@@ -66,7 +65,7 @@ export function Term({ children, def, id }: TermProps) {
         {children}
       </PopoverTrigger>
       <PopoverContent
-        className='sticker-card not-prose w-max max-w-[min(18rem,calc(100vw-2rem))] gap-1 p-3'
+        className='not-prose w-max max-w-[min(18rem,calc(100vw-2rem))] gap-1 p-3'
         sideOffset={6}
       >
         <PopoverTitle className='font-semibold text-sm'>
