@@ -16,6 +16,7 @@ import heroGradient1200 from '@/public/images/hero-gradient/1200.avif'
 import heroGradient1408 from '@/public/images/hero-gradient/1408.avif'
 import heroGradient from '@/public/images/hero-gradient.png'
 import { HeroIntro } from './hero-intro'
+import { TimeMachine } from './time-machine'
 
 const [firstName, lastName] = owner.split(' ')
 
@@ -105,6 +106,9 @@ const Hero = () => (
         >
           <Icons.github />
         </a>
+      </ViewAnimation>
+      <ViewAnimation className='flex' delay={0.25}>
+        <TimeMachine />
       </ViewAnimation>
     </div>
   </Section>
