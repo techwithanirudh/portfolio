@@ -63,6 +63,24 @@ export const expand: SoundDefinition = {
   source: { frequency: { end: 1000, start: 800 }, type: 'sine' },
 }
 
+/** A mechanical key: the click of the switch, then the cap bottoming out */
+export const keyClack: SoundDefinition = {
+  layers: [
+    {
+      envelope: { attack: 0, decay: 0.012, release: 0.004, sustain: 0 },
+      filter: { frequency: 3200, type: 'bandpass' },
+      gain: 0.22,
+      source: { color: 'white', type: 'noise' },
+    },
+    {
+      delay: 0.008,
+      envelope: { attack: 0, decay: 0.03, release: 0.01, sustain: 0 },
+      gain: 0.12,
+      source: { frequency: { end: 120, start: 210 }, type: 'sine' },
+    },
+  ],
+}
+
 export const keyPress: SoundDefinition = {
   envelope: { attack: 0, decay: 0.01, release: 0.003, sustain: 0 },
   gain: 0.06,

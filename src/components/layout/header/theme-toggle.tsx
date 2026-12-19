@@ -1,16 +1,12 @@
 'use client'
 
-import { useSound } from '@web-kits/audio/react'
 import { cva } from 'class-variance-authority'
 import { useTheme } from 'next-themes'
 import { useSyncExternalStore } from 'react'
 import { Icons } from '@/components/icons/icons'
 import type { SvgIcon } from '@/components/icons/utils'
-import { toggleOn } from '@/lib/audio/minimal'
-import { MEDIA } from '@/lib/media'
+import { type Theme, useChangeTheme } from '@/hooks/use-change-theme'
 import { cn } from '@/lib/utils'
-
-type Theme = 'light' | 'dark' | 'system'
 
 const itemVariants = cva(
   'size-6.5 rounded-sm p-1.5 text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out-strong',
@@ -52,9 +48,6 @@ const themeOptions = [
   { Icon: Icons.desktop, label: 'System theme', value: 'system' },
 ] as const satisfies readonly { Icon: SvgIcon; label: string; value: Theme }[]
 
-const shouldSkipViewTransitionForBrowserTint = () =>
-  window.matchMedia(MEDIA.coarsePointer).matches
-
 export function ThemeToggle({
   className,
   mode = 'light-dark',
@@ -65,40 +58,13 @@ export function ThemeToggle({
   /** `grid` only applies to `light-dark-system` */
   variant?: 'pill' | 'grid'
 }) {
-  const { resolvedTheme, setTheme, theme } = useTheme()
+  const { resolvedTheme, theme } = useTheme()
   const mounted = useSyncExternalStore(
     subscribeNoop,
     () => true,
     () => false
   )
-  const playToggle = useSound(toggleOn)
-
-  const handleChangeTheme = async (next: Theme) => {
-    playToggle()
-
-    function update() {
-      setTheme(next)
-    }
-
-    if (
-      document.startViewTransition &&
-      next !== resolvedTheme &&
-      !shouldSkipViewTransitionForBrowserTint()
-    ) {
-      document.documentElement.style.viewTransitionName = 'theme-transition'
-      try {
-        await document.startViewTransition(update).finished
-      } catch (error) {
-        if (!(error instanceof DOMException) || error.name !== 'AbortError') {
-          update()
-        }
-      } finally {
-        document.documentElement.style.viewTransitionName = ''
-      }
-    } else {
-      update()
-    }
-  }
+  const handleChangeTheme = useChangeTheme()
 
   const container = cn(
     'inline-flex items-center rounded-lg border bg-background p-1 transition-[scale] duration-150 ease-out-strong active:scale-96',
