@@ -8,6 +8,7 @@ import { SearchRedirectInput } from '@/components/search-redirect-input'
 import { ViewAnimation } from '@/components/view-animation'
 import { staggerDelay } from '@/lib/stagger'
 import { cn } from '@/lib/utils'
+import { CoverAct } from './acts'
 import { projectTransitionName, projectTransitionShare } from './transition'
 
 interface ProjectIndexItem {
@@ -50,6 +51,7 @@ const Cover = ({
         />
       </ViewTransition>
     )}
+    <CoverAct slug={project.slug} />
   </div>
 )
 
