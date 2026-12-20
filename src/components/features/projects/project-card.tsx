@@ -5,7 +5,6 @@ import { type ReactNode, ViewTransition } from 'react'
 import { BlurImage } from '@/components/blur-image'
 import { Icons } from '@/components/icons/icons'
 import { cn } from '@/lib/utils'
-import { CoverAct } from './acts'
 import { preloadCover } from './cover'
 import { projectTransitionName, projectTransitionShare } from './transition'
 
@@ -15,9 +14,9 @@ interface ProjectCardProps {
   /** Replaces the "View case study" line, such as the year */
   meta?: string[]
   priority?: boolean
-  /** Names the shared transitions and picks the cover's act. Left out where the card can sit beside the page's own copy, since two transitions can't share a name */
-  slug?: string
   title: string
+  /** Left out where the card can sit beside the page's own copy, since two transitions can't share a name */
+  transitionName?: string
   url: string
 }
 
@@ -42,11 +41,11 @@ export const ProjectCard = ({
   image,
   meta,
   priority = false,
-  slug,
+  transitionName,
   url,
 }: ProjectCardProps) => {
   const sharedName = (part: Parameters<typeof projectTransitionName>[1]) =>
-    slug && projectTransitionName(slug, part)
+    transitionName && projectTransitionName(transitionName, part)
 
   return (
     <Link
@@ -59,20 +58,19 @@ export const ProjectCard = ({
       transitionTypes={['project-card']}
     >
       {image && (
-        <div className='relative rounded-lg transition-transform group-hover:scale-102'>
-          <SharedTransition name={sharedName('image')}>
-            <BlurImage
-              alt={title}
-              className='relative aspect-2/1 w-full overflow-hidden rounded-lg bg-background outline outline-black/10 -outline-offset-1 sm:aspect-video dark:outline-white/10'
-              fill
-              imageClassName='object-cover'
-              loading={priority ? 'eager' : 'lazy'}
-              sizes='(min-width: 768px) 50vw, 100vw'
-              src={image}
-            />
-          </SharedTransition>
-          {slug && <CoverAct slug={slug} />}
-        </div>
+        <SharedTransition name={sharedName('image')}>
+          <BlurImage
+            alt={title}
+            className={cn(
+              'relative aspect-2/1 w-full overflow-hidden rounded-lg bg-background outline outline-black/10 -outline-offset-1 transition-transform group-hover:scale-102 sm:aspect-video dark:outline-white/10'
+            )}
+            fill
+            imageClassName='object-cover'
+            loading={priority ? 'eager' : 'lazy'}
+            sizes='(min-width: 768px) 50vw, 100vw'
+            src={image}
+          />
+        </SharedTransition>
       )}
       <div className='flex flex-1 flex-col gap-4'>
         <div className='flex flex-1 flex-col gap-2'>

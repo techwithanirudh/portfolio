@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { AboutPageJsonLd } from '@/components/json-ld'
 import { Section } from '@/components/layout/sections'
 import { HeroSection } from '@/components/layout/sections/hero'
-import { SectionDivider } from '@/components/layout/sections/separator'
 import { Wrapper } from '@/components/layout/wrapper'
 import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
@@ -23,7 +22,6 @@ export default function UsesPage() {
   return (
     <Wrapper>
       <HeroSection description={description} title={title} />
-      <SectionDivider />
       <Section>
         <ViewAnimation delay={0.1}>
           <SoftwareGrid items={software} />
