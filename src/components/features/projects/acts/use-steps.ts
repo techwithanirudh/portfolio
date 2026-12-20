@@ -9,7 +9,7 @@ export function useSteps(delays: readonly number[]) {
     if (delay === undefined) {
       return
     }
-    const timer = setTimeout(() => setStep(step + 1), delay)
+    const timer = setTimeout(() => setStep((current) => current + 1), delay)
     return () => clearTimeout(timer)
   }, [delays, step])
 
