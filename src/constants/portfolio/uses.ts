@@ -9,12 +9,6 @@ const themedSoftwareLogo = (light: string, dark: string) => ({
 
 export const hardware: HardwareItem[] = [
   {
-    description: 'M2 chip, 8GB RAM, 256GB SSD',
-    image: hardwareImage('macbook-air.png'),
-    name: 'MacBook Air 15"',
-    url: 'https://support.apple.com/en-us/111346',
-  },
-  {
     description: 'M4 chip, 16GB RAM, 256GB SSD',
     image: hardwareImage('mac-mini.png'),
     name: 'Mac mini',
@@ -55,12 +49,6 @@ export const hardware: HardwareItem[] = [
     image: hardwareImage('major-v.png'),
     name: 'Marshall Major V',
     url: 'https://www.marshall.com/us/en/product/major-v',
-  },
-  {
-    description: 'Desert Titanium, 256GB',
-    image: hardwareImage('iphone-16-pro.png'),
-    name: 'iPhone 16 Pro',
-    url: 'https://support.apple.com/en-us/111840',
   },
   {
     description:
