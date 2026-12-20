@@ -33,10 +33,11 @@ export const software: SoftwareItem[] = [
     url: 'https://antinote.io',
   },
   {
-    description: 'Menu bar organizer',
-    logo: softwareLogo('bartender.png'),
-    name: 'Bartender',
-    url: 'https://www.macbartender.com',
+    description: 'Browser that does tasks for me',
+    featured: true,
+    logo: softwareLogo('aside.webp'),
+    name: 'Aside',
+    url: 'https://aside.com',
   },
   {
     description: 'Unified messaging',
@@ -63,13 +64,8 @@ export const software: SoftwareItem[] = [
     url: 'https://www.anthropic.com/claude-code',
   },
   {
-    description: 'Runs coding agents side by side',
-    logo: softwareLogo('conductor.png'),
-    name: 'Conductor',
-    url: 'https://conductor.build',
-  },
-  {
     description: 'Notes and documents',
+    featured: true,
     logo: softwareLogo('craft.png'),
     name: 'Craft',
     url: 'https://www.craft.do',
@@ -91,12 +87,6 @@ export const software: SoftwareItem[] = [
     logo: softwareLogo('dropover.png'),
     name: 'Dropover',
     url: 'https://dropoverapp.com',
-  },
-  {
-    description: 'Terminal emulator',
-    logo: softwareLogo('ghostty.svg'),
-    name: 'Ghostty',
-    url: 'https://ghostty.org',
   },
   {
     description: 'Digital notebook',
@@ -135,13 +125,6 @@ export const software: SoftwareItem[] = [
     url: 'https://github.com/tw93/Mole',
   },
   {
-    description: 'Notes and docs',
-    featured: true,
-    logo: softwareLogo('notion.svg'),
-    name: 'Notion',
-    url: 'https://www.notion.com',
-  },
-  {
     description: 'Calendar client',
     logo: softwareLogo('notion-calendar.webp'),
     name: 'Notion Calendar',
@@ -152,6 +135,12 @@ export const software: SoftwareItem[] = [
     logo: softwareLogo('orbstack.png'),
     name: 'OrbStack',
     url: 'https://orbstack.dev',
+  },
+  {
+    description: 'Design tool',
+    logo: softwareLogo('paper.png'),
+    name: 'Paper',
+    url: 'https://paper.design',
   },
   {
     description: 'Clipboard manager',
@@ -166,6 +155,12 @@ export const software: SoftwareItem[] = [
     url: 'https://pixelsnap.com',
   },
   {
+    description: 'Video editor',
+    logo: softwareLogo('powermove.png'),
+    name: 'Powermove',
+    url: 'https://trypowermove.com',
+  },
+  {
     description: 'Bookmark manager',
     logo: softwareLogo('raindrop.svg'),
     name: 'Raindrop.io',
@@ -177,6 +172,12 @@ export const software: SoftwareItem[] = [
     logo: softwareLogo('raycast.svg'),
     name: 'Raycast',
     url: 'https://raycast.com',
+  },
+  {
+    description: 'Terminal',
+    logo: softwareLogo('rex.png'),
+    name: 'Rex',
+    url: 'https://www.superlogical.com/rex',
   },
   {
     description: 'Email client',
@@ -204,10 +205,22 @@ export const software: SoftwareItem[] = [
     url: 'https://t3.codes',
   },
   {
+    description: 'Private network for my devices',
+    logo: softwareLogo('tailscale.png'),
+    name: 'Tailscale',
+    url: 'https://tailscale.com',
+  },
+  {
     description: 'SSH client',
     logo: softwareLogo('termius.webp'),
     name: 'Termius',
     url: 'https://termius.com',
+  },
+  {
+    description: 'Menu bar organizer',
+    logo: softwareLogo('thaw.png'),
+    name: 'Thaw',
+    url: 'https://www.getthaw.app',
   },
   {
     description: 'Writing and scheduling tool',
