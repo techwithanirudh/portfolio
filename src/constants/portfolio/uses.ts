@@ -1,75 +1,10 @@
-import type { HardwareItem, SoftwareItem } from '@/types'
+import type { SoftwareItem } from '@/types'
 
-const hardwareImage = (file: string) => `/images/uses/hardware/${file}`
 const softwareLogo = (file: string) => `/images/uses/software/${file}`
 const themedSoftwareLogo = (light: string, dark: string) => ({
   dark: softwareLogo(dark),
   light: softwareLogo(light),
 })
-
-export const hardware: HardwareItem[] = [
-  {
-    description: 'M4 chip, 16GB RAM, 256GB SSD',
-    image: hardwareImage('mac-mini.png'),
-    name: 'Mac mini',
-    url: 'https://support.apple.com/en-us/121555',
-  },
-  {
-    description: 'Intel i5, 32GB RAM, 1TB SSD, Proxmox VE',
-    image: hardwareImage('lenovo-server.png'),
-    name: 'ThinkCentre M70q',
-    url: 'https://www.lenovo.com/in/en/p/desktops/thinkcentre/m-series-tiny/lenovo-thinkcentre-m70q-gen-5-tiny-intel/12tqcto1wwin1',
-  },
-  {
-    description: 'White, 32-inch, 4K UHD smart monitor',
-    image: hardwareImage('smart-monitor.png'),
-    name: 'Samsung M7 Smart Monitor',
-    url: 'https://www.samsung.com/in/monitors/smart/smart-monitor-m7-32-inch-smart-tv-apps-4k-uhd-ls32fm700uwxxl/',
-  },
-  {
-    description: 'For Mac, Pale Gray, tactile quiet switches',
-    image: hardwareImage('mx-mechanical-mini.png'),
-    name: 'Logitech MX Mechanical Mini',
-    url: 'https://www.logitech.com/products/keyboards/mx-mechanical-mini.html',
-  },
-  {
-    description: 'Off-white wireless mouse',
-    image: hardwareImage('m650-off-white.png'),
-    name: 'Logitech Signature M650',
-    url: 'https://www.logitech.com/en-us/shop/p/m650-signature-wireless-mouse',
-  },
-  {
-    description: 'Off-white USB webcam',
-    image: hardwareImage('brio-300.png'),
-    name: 'Logitech Brio 300',
-    url: 'https://www.logitech.com/products/webcams/brio-300-webcam.html',
-  },
-  {
-    description: 'Black wireless on-ear headphones',
-    image: hardwareImage('major-v.png'),
-    name: 'Marshall Major V',
-    url: 'https://www.marshall.com/us/en/product/major-v',
-  },
-  {
-    description:
-      'Silver, 128GB, Wi-Fi + Cellular, Apple Pencil, Magic Keyboard Folio',
-    image: hardwareImage('ipad.png'),
-    name: 'iPad 10th Gen',
-    url: 'https://support.apple.com/en-us/111833',
-  },
-  {
-    description: '45mm, Starlight, Sport Loop',
-    image: hardwareImage('apple-watch.png'),
-    name: 'Apple Watch Series 9',
-    url: 'https://support.apple.com/en-us/121031',
-  },
-  {
-    description: 'IKEA MITTLED, TRADFRI driver with RODRET button',
-    image: hardwareImage('mittled.png'),
-    name: 'IKEA Lighting',
-    url: 'https://www.ikea.com/us/en/p/mittled-led-kitchen-cntrtp-lighting-strip-dimmable-white-10455434/',
-  },
-]
 
 export const software: SoftwareItem[] = [
   {

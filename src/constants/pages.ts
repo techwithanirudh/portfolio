@@ -70,7 +70,7 @@ export const pages = {
     title: 'Search',
   },
   uses: {
-    description: 'The hardware and software I use every day.',
+    description: 'The software I use every day.',
     path: '/uses',
     title: 'Uses',
   },

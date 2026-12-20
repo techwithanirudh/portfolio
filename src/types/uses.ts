@@ -7,10 +7,3 @@ export interface SoftwareItem {
   name: string
   url: string
 }
-
-export interface HardwareItem {
-  description: string
-  image?: string
-  name: string
-  url?: string
-}

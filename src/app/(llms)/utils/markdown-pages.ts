@@ -47,7 +47,7 @@ export const markdownPages: MarkdownPage[] = [
     getText: getUsesText,
     name: 'uses',
     path: '/uses.md',
-    summary: 'Hardware, software and editor setup',
+    summary: 'Software I use',
     title: 'Uses',
   },
   {
