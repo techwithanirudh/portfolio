@@ -40,6 +40,12 @@ export const software: SoftwareItem[] = [
     url: 'https://aside.com',
   },
   {
+    description: 'Email client',
+    logo: softwareLogo('avec.png'),
+    name: 'Avec',
+    url: 'https://www.avec.ai',
+  },
+  {
     description: 'Unified messaging',
     logo: softwareLogo('beeper.webp'),
     name: 'Beeper',
@@ -178,12 +184,6 @@ export const software: SoftwareItem[] = [
     logo: softwareLogo('rex.png'),
     name: 'Rex',
     url: 'https://www.superlogical.com/rex',
-  },
-  {
-    description: 'Email client',
-    logo: softwareLogo('spark-mail.png'),
-    name: 'Spark Mail',
-    url: 'https://sparkmailapp.com',
   },
   {
     description: 'Music streaming',
