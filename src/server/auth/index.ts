@@ -8,7 +8,11 @@ import { env } from '@/env'
 import { db } from '@/server/db'
 
 export const auth = betterAuth({
-  baseURL: env.NEXT_PUBLIC_BASE_URL,
+  // NEXT_PUBLIC_BASE_URL falls back to production, which would send local sign-ins there
+  baseURL:
+    env.NODE_ENV === 'development'
+      ? env.BETTER_AUTH_URL
+      : env.NEXT_PUBLIC_BASE_URL,
   database: drizzleAdapter(db, {
     provider: 'pg',
     usePlural: true,
