@@ -17,7 +17,6 @@ import {
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { getActionErrorMessage } from '@/lib/safe-action/error-message'
-import { toast } from '@/lib/toast'
 import {
   CONTACT_MESSAGE_MAX_LENGTH,
   CONTACT_MESSAGE_MIN_LENGTH,
@@ -36,14 +35,6 @@ export const ContactForm = () => {
     contact,
     zodResolver(ContactSchema),
     {
-      actionProps: {
-        onError: ({ error }) => {
-          toast.error(getActionErrorMessage(error, sendFailedMessage))
-        },
-        onSuccess: ({ data }) => {
-          toast.success(data.message)
-        },
-      },
       formProps: {
         defaultValues: {
           email: '',
@@ -166,7 +157,7 @@ export const ContactForm = () => {
             </AlertTitle>
           </Alert>
         )}
-        {action.result.serverError && (
+        {action.hasErrored && (
           <Alert variant='destructive-soft'>
             <Icons.warning className='size-4' />
             <AlertTitle className='mb-0 leading-normal'>
