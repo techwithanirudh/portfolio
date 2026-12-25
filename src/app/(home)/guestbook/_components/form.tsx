@@ -59,10 +59,7 @@ export const GuestbookForm = ({
         },
         onSuccess: () => {
           toast.success('Guestbook entry posted')
-          form.reset({
-            message: '',
-            signature: undefined,
-          })
+          form.reset()
           setStep(1)
           setFormKey((current) => current + 1)
         },
