@@ -18,44 +18,15 @@ interface PushEventPayload {
 interface ActivityEventItem {
   commits?: PushCommit[]
   event: GitHubEvent
-  merged?: boolean
-}
-
-const pullRequestKey = (repoName: string, number: number) =>
-  `${repoName}#${number}`
-
-const getCachedMergedPullRequests = unstable_cache(
-  async (): Promise<string[]> => {
-    const { data } = await octokit.rest.search.issuesAndPullRequests({
-      per_page: 100,
-      q: `is:pr is:merged author:${githubUser}`,
-      sort: 'updated',
-    })
-
-    return data.items.map((item) =>
-      pullRequestKey(item.repository_url.split('/repos/')[1] ?? '', item.number)
-    )
-  },
-  ['github-merged-pull-requests', githubUser],
-  { revalidate: 5 * 60 }
-)
-
-const getMergedPullRequests = async (): Promise<Set<string>> => {
-  try {
-    return new Set(await getCachedMergedPullRequests())
-  } catch (error) {
-    console.error('GitHub merged pull requests fetch failed:', error)
-    return new Set()
-  }
 }
 
 const getPushEventCommits = async (
   event: GitHubEvent
 ): Promise<PushCommit[]> => {
   const payload = event.payload as PushEventPayload
-  const repoName = event.repo?.name
+  const repoName = event.repo.name
 
-  if (!(repoName && payload.before && payload.head)) {
+  if (!(payload.before && payload.head)) {
     return []
   }
 
@@ -110,32 +81,11 @@ const getCachedActivityItems = unstable_cache(
   { revalidate: 5 * 60 }
 )
 
-const isClosedPullRequest = ({ event }: ActivityEventItem) =>
-  event.type === 'PullRequestEvent' &&
-  (event.payload as { action?: string }).action === 'closed'
-
 export const getActivityItems = async (): Promise<ActivityEventItem[]> => {
-  let items: ActivityEventItem[]
   try {
-    items = await getCachedActivityItems()
+    return await getCachedActivityItems()
   } catch (error) {
     console.error('GitHub activity fetch failed:', error)
     return []
   }
-
-  if (!items.some(isClosedPullRequest)) {
-    return items
-  }
-
-  const merged = await getMergedPullRequests()
-
-  return items.map((item) => {
-    const number = (
-      item.event.payload as { pull_request?: { number?: number } }
-    ).pull_request?.number
-    const repoName = item.event.repo?.name
-    return isClosedPullRequest(item) && repoName && number
-      ? { ...item, merged: merged.has(pullRequestKey(repoName, number)) }
-      : item
-  })
 }

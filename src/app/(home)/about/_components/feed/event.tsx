@@ -45,7 +45,7 @@ const EventDate = ({ date }: { date: string | null }) => {
   )
 }
 
-const getRepoName = (event: GitHubEvent) => event.repo?.name ?? 'a repository'
+const getRepoName = (event: GitHubEvent) => event.repo.name
 
 const commitListFormat = new Intl.ListFormat('en', {
   style: 'long',
@@ -57,7 +57,7 @@ const EventRow = ({
   description,
   icon: EventIcon,
 }: {
-  date: string | null | undefined
+  date: string | null
   description: string
   icon: ComponentType<{ className?: string }>
 }) => (
@@ -66,7 +66,7 @@ const EventRow = ({
     <div className='min-w-0 flex-1 truncate' title={description}>
       {description}
     </div>
-    <EventDate date={date ?? null} />
+    <EventDate date={date} />
   </div>
 )
 
@@ -93,14 +93,16 @@ const describePush = (
   return { description, icon: Icons.gitCommit }
 }
 
-const pullRequestVerb = ({ action }: PullRequestPayload, merged: boolean) => {
+const pullRequestVerb = ({ action }: PullRequestPayload) => {
   switch (action) {
     case 'opened':
       return 'Opened'
     case 'reopened':
       return 'Reopened'
     case 'closed':
-      return merged ? 'Merged' : 'Closed'
+      return 'Closed'
+    case 'merged':
+      return 'Merged'
     default:
       return 'Updated'
   }
@@ -119,13 +121,10 @@ const pullRequestLabel = (payload: PullRequestPayload) => {
   return number ? `pull request #${number}` : 'a pull request'
 }
 
-const describePullRequest = (
-  event: GitHubEvent,
-  merged: boolean
-): EventDescription => {
+const describePullRequest = (event: GitHubEvent): EventDescription => {
   const payload = event.payload as PullRequestPayload
   const user = payload.pull_request?.user?.login
-  const description = `${pullRequestVerb(payload, merged)} ${pullRequestLabel(payload)}${user ? ` by ${user}` : ''} on ${getRepoName(event)}`
+  const description = `${pullRequestVerb(payload)} ${pullRequestLabel(payload)}${user ? ` by ${user}` : ''} on ${getRepoName(event)}`
 
   return { description, icon: Icons.gitPullRequest }
 }
@@ -153,11 +152,10 @@ const describeIssue = (event: GitHubEvent): EventDescription => {
 }
 
 const describeIssueComment = (event: GitHubEvent): EventDescription => {
-  const payload = event.payload as IssuesPayload
-  const issueTitle = payload.issue?.title ?? 'an issue'
-  const issueNumber = payload.issue?.number
-  const issueLabel = issueNumber
-    ? `${issueTitle} (#${issueNumber})`
+  const { issue } = event.payload as IssuesPayload
+  const issueTitle = issue?.title ?? 'an issue'
+  const issueLabel = issue?.number
+    ? `${issueTitle} (#${issue.number})`
     : issueTitle
 
   return { description: `Commented on ${issueLabel}`, icon: Icons.comment }
@@ -192,14 +190,13 @@ const describeDelete = (event: GitHubEvent): EventDescription => {
 
 const describeEvent = (
   event: GitHubEvent,
-  commits: PushCommit[] | undefined,
-  merged: boolean
+  commits: PushCommit[] | undefined
 ): EventDescription | null => {
   switch (event.type) {
     case 'PushEvent':
       return describePush(event, commits)
     case 'PullRequestEvent':
-      return describePullRequest(event, merged)
+      return describePullRequest(event)
     case 'WatchEvent':
       return {
         description: `Starred ${getRepoName(event)}`,
@@ -222,7 +219,7 @@ const describeEvent = (
       }
     case 'PullRequestReviewThreadEvent':
       return {
-        description: `Marked a pull request thread as ${event.payload?.action ?? 'resolved'} on ${getRepoName(event)}`,
+        description: `Marked a pull request thread as ${event.payload.action ?? 'resolved'} on ${getRepoName(event)}`,
         icon: Icons.gitPullRequest,
       }
     case 'PublicEvent':
@@ -246,13 +243,11 @@ const describeEvent = (
 export const GitHubEventRow = ({
   event,
   commits,
-  merged = false,
 }: {
   event: GitHubEvent
   commits?: PushCommit[]
-  merged?: boolean
 }) => {
-  const described = describeEvent(event, commits, merged)
+  const described = describeEvent(event, commits)
 
   return described ? (
     <EventRow

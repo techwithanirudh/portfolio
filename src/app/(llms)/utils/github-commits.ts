@@ -7,7 +7,7 @@ export const getCommitHistoryText = async () => {
       ? [
           {
             commits: item.commits,
-            repoName: item.event.repo?.name ?? 'unknown',
+            repoName: item.event.repo.name,
           },
         ]
       : []

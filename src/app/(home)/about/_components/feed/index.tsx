@@ -18,11 +18,7 @@ export default async function Feed(): Promise<React.ReactElement | null> {
       <div className='relative flex max-h-96 flex-col gap-2 overflow-hidden p-6 font-mono text-muted-foreground text-xs sm:text-sm'>
         {items.map((item, index) => (
           <ViewAnimation delay={0.03 * index} key={item.event.id}>
-            <GitHubEventRow
-              commits={item.commits}
-              event={item.event}
-              merged={item.merged}
-            />
+            <GitHubEventRow commits={item.commits} event={item.event} />
           </ViewAnimation>
         ))}
         <div className='pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background' />
