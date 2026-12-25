@@ -18,6 +18,7 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { PostEmpty } from '@/components/features/blog/post-empty'
+import { tagFromUrl } from '@/components/features/search/utils/tags'
 import { Icons } from '@/components/icons/icons'
 import { Section } from '@/components/layout/sections'
 import {
@@ -39,16 +40,6 @@ const ItemBadge = ({ label }: { label: string }) => (
     </span>
   </span>
 )
-
-const getItemTag = (url: string) => {
-  if (url.startsWith(pages.projects.path)) {
-    return 'projects'
-  }
-  if (url.startsWith(pages.blog.path)) {
-    return 'blog'
-  }
-  return 'page'
-}
 
 const excerptWidths = [['w-3/5'], ['w-4/5', 'w-2/5'], ['w-1/2']]
 const bar = 'bg-foreground/10'
@@ -103,7 +94,7 @@ const SearchResultItem = ({
       item={item}
       onClick={onClick}
     />
-    {item.type === 'page' ? <ItemBadge label={getItemTag(item.url)} /> : null}
+    {item.type === 'page' ? <ItemBadge label={tagFromUrl(item.url)} /> : null}
   </div>
 )
 
@@ -165,9 +156,7 @@ export function SearchClient() {
   }
 
   useEffect(() => {
-    if (queryParam) {
-      setSearch(queryParam)
-    }
+    setSearch(queryParam)
   }, [queryParam, setSearch])
 
   const hasQuery = search.trim().length > 0
