@@ -2,27 +2,15 @@
 
 import { useEffect, useRef } from 'react'
 import { owner } from '@/constants/site'
-import {
-  PORTRAIT_EYE_FILL,
-  PORTRAIT_HEIGHT,
-  PORTRAIT_WIDTH,
-} from '@/lib/portrait-eyes'
+import { PORTRAIT_CHIP_VIEW_BOX, PORTRAIT_EYE_FILL } from '@/lib/portrait-eyes'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
-import { cn } from '@/lib/utils'
 import { BlinkingEyes } from './blinking-eyes'
 import { PortraitFace } from './portrait-face'
 
 const MAX_OFFSET_SVG = 24
 const REACH_PX = 320
 
-export function Portrait({
-  className,
-  viewBox = `0 0 ${PORTRAIT_WIDTH} ${PORTRAIT_HEIGHT}`,
-}: {
-  className?: string
-  /** Crop into the artwork, e.g. just the head */
-  viewBox?: string
-}) {
+export function Portrait() {
   const eyesRef = useRef<SVGGElement>(null)
 
   useEffect(() => {
@@ -57,13 +45,13 @@ export function Portrait({
   }, [])
 
   return (
-    <span className={cn('relative block size-full select-none', className)}>
+    <span className='relative block size-full select-none'>
       <svg
         aria-label={`Portrait of ${owner}`}
         className='pointer-events-none relative size-full'
         preserveAspectRatio='xMidYMid slice'
         role='img'
-        viewBox={viewBox}
+        viewBox={PORTRAIT_CHIP_VIEW_BOX}
       >
         <PortraitFace />
         <g

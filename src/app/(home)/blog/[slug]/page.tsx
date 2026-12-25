@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ShareMenu } from '@/app/(home)/blog/[slug]/page.client'
 import { mdxComponents } from '@/components/content/mdx/components'
-import { GitHubCode } from '@/components/content/mdx/github-code'
 import { MdxContent } from '@/components/content/mdx/layout'
 import { AuthorByline } from '@/components/features/blog/author-byline'
 import { TOCMinimap, TOCPopover } from '@/components/features/toc'
@@ -76,7 +75,7 @@ export default async function Page(props: {
               proseClassName='pt-4'
               slug={params.slug}
             >
-              <Mdx components={{ ...mdxComponents, GitHubCode }} />
+              <Mdx components={mdxComponents} />
             </MdxContent>
           </div>
           <div className='lg:supports-timeline-scroll:scroll-fade-effect-y hidden flex-col gap-4 p-4 text-sm lg:sticky lg:top-14 lg:flex lg:h-[calc(100dvh-3.5rem)] lg:w-[250px] lg:self-start lg:overflow-y-auto lg:border-l lg:border-dashed'>

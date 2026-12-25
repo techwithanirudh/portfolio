@@ -25,8 +25,6 @@ export interface RigView {
 }
 
 const VIEW: RigView = { height: 200, width: 154, x: -8, y: 30 }
-/** Mirrors a sprite around the ground point at x 69 */
-const FLIP = 'matrix(-1 0 0 1 138 0)'
 
 export function SimbaRig({
   className,
@@ -54,7 +52,7 @@ export function SimbaRig({
   const hidden = !staged
   const animate = !(still || reducedMotion)
   const { pop, shown, soft } = useSpriteFrames(
-    staged && { flip: staged.flip ?? false, sprite: staged.sprite },
+    staged && { sprite: staged.sprite },
     {
       animate,
       settle: staged?.settle ?? false,
@@ -96,7 +94,6 @@ export function SimbaRig({
             className='simba-body'
             // biome-ignore lint/security/noDangerouslySetInnerHtml: static artwork bundled with the site
             dangerouslySetInnerHTML={{ __html: sprite }}
-            transform={shown.flip ? FLIP : undefined}
           />
         </g>
       </g>

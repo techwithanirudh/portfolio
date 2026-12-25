@@ -1,62 +1,19 @@
-import { cva, type VariantProps } from 'class-variance-authority'
 import type { ReactNode } from 'react'
 import { Section } from '@/components/layout/sections'
-import {
-  SectionHeader,
-  type SectionHeaderProps,
-} from '@/components/layout/sections/header'
 import { cn } from '@/lib/utils'
 
-const splitSectionVariants = cva('grid divide-y divide-dashed divide-border', {
-  defaultVariants: {
-    cols: 'two',
-  },
-  variants: {
-    cols: {
-      three: 'lg:grid-cols-3 lg:divide-x lg:divide-y-0',
-      two: 'lg:grid-cols-2 lg:divide-x lg:divide-y-0',
-    },
-  },
-})
-
-const splitSectionSidebarVariants = cva('flex flex-col gap-4', {
-  defaultVariants: {
-    background: 'default',
-    inset: true,
-  },
-  variants: {
-    background: {
-      dashed: 'bg-dashed',
-      default: '',
-    },
-    inset: {
-      false: '',
-      true: 'px-6 py-8',
-    },
-  },
-})
-
-interface SplitSectionProps extends VariantProps<typeof splitSectionVariants> {
+interface SplitSectionProps {
   children: ReactNode
-  className?: string
   /** Stretch to the bottom of the page instead of leaving a filler below */
   fill?: boolean
-  id?: string
 }
 
-export const SplitSection = ({
-  children,
-  cols,
-  className,
-  fill,
-  id,
-}: SplitSectionProps) => (
-  <Section fill={fill} id={id}>
+export const SplitSection = ({ children, fill }: SplitSectionProps) => (
+  <Section fill={fill}>
     <div
       className={cn(
-        splitSectionVariants({ cols }),
-        fill && 'flex-1',
-        className
+        'grid divide-y divide-dashed divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0',
+        fill && 'flex-1'
       )}
     >
       {children}
@@ -64,32 +21,19 @@ export const SplitSection = ({
   </Section>
 )
 
-interface SplitSectionSidebarProps
-  extends VariantProps<typeof splitSectionSidebarVariants> {
+interface SplitSectionSidebarProps {
   children: ReactNode
   className?: string
 }
 
 export const SplitSectionSidebar = ({
   children,
-  background,
-  inset,
   className,
 }: SplitSectionSidebarProps) => (
-  <div
-    className={cn(
-      splitSectionSidebarVariants({ background, inset }),
-      className
-    )}
-  >
+  <div className={cn('flex flex-col gap-4 px-6 py-8', className)}>
     {children}
   </div>
 )
-
-export const SplitSectionHeader = ({
-  align = 'left',
-  ...props
-}: SectionHeaderProps) => <SectionHeader align={align} {...props} />
 
 interface SplitSectionContentProps {
   children: ReactNode

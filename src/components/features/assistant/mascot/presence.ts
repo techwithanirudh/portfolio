@@ -36,10 +36,12 @@ export const usePageSimba = () =>
   )
 
 /**
- * The trigger steps aside for a page's own Simba while the panel is closed,
- * and for the expanded panel unless he keeps his corner (useGutterSpot)
+ * The trigger steps aside for a page's own Simba while the panel is closed, and
+ * for the expanded panel unless he keeps his corner. He does when there is room
+ * for his 88px box beside its 720px column. The trigger's min-[1000px] stacking
+ * class matches this query
  */
-export const useTriggerAway = ({
+export const useTriggerSpot = ({
   expanded,
   open,
 }: {
@@ -47,20 +49,8 @@ export const useTriggerAway = ({
   open: boolean
 }) => {
   const pageSimba = usePageSimba()
-  return (pageSimba && !open) || (open && expanded)
-}
-
-/**
- * Wide enough for his 88px box beside the expanded panel's 720px column, he keeps his
- * corner over it. The trigger's min-[1000px] stacking class matches this query
- */
-export const useGutterSpot = ({
-  expanded,
-  open,
-}: {
-  expanded: boolean
-  open: boolean
-}) => {
   const wide = useMediaQuery('(min-width: 1000px)')
-  return open && expanded && wide
+  const gutter = open && expanded && wide
+  const away = ((pageSimba && !open) || (open && expanded)) && !gutter
+  return { away, gutter }
 }

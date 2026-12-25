@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { ViewTransition } from 'react'
 import { BlurImage } from '@/components/blur-image'
 import { mdxComponents } from '@/components/content/mdx/components'
-import { GitHubCode } from '@/components/content/mdx/github-code'
 import { AdjacentNav } from '@/components/features/adjacent-nav'
 import { PROJECT_COVER_SIZES } from '@/components/features/projects/cover'
 import { ProjectFacts } from '@/components/features/projects/project-facts'
@@ -27,9 +26,6 @@ import {
   type ProjectPage,
 } from '@/lib/source'
 
-const toAdjacent = (page?: ProjectPage) =>
-  page ? { title: page.data.title, url: page.url } : undefined
-
 function Header({ page }: { page: ProjectPage }) {
   const slug = page.slugs.join('/')
   const { previous, next } = getAdjacentProjects(page)
@@ -46,11 +42,7 @@ function Header({ page }: { page: ProjectPage }) {
             <TitleDot />
           </h1>
         </ViewTransition>
-        <AdjacentNav
-          next={toAdjacent(next)}
-          noun='project'
-          previous={toAdjacent(previous)}
-        />
+        <AdjacentNav next={next} noun='project' previous={previous} />
       </div>
       <ViewTransition
         name={projectTransitionName(slug, 'description')}
@@ -109,7 +101,7 @@ export default async function Page(props: {
         <article className='flex min-w-0 flex-col border-t border-dashed md:col-start-1 md:border-t-0'>
           <TOCPopover className='md:hidden!' items={toc} />
           <Prose className='prose-h2:mt-10 prose-h2:mb-3.5 px-6 pt-6 pb-12 prose-h2:text-[1.375rem] md:pt-2'>
-            <Mdx components={{ ...mdxComponents, GitHubCode }} />
+            <Mdx components={mdxComponents} />
           </Prose>
         </article>
       </Section>

@@ -1,4 +1,4 @@
-import type { StoryChapter } from '@/types'
+import type { StoryChapter } from '@/types/story'
 
 export const story: StoryChapter[] = [
   {

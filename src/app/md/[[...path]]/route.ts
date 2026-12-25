@@ -1,5 +1,5 @@
 import { heroIntro } from '@/constants/portfolio/intro'
-import { description, title } from '@/constants/site'
+import { description, owner } from '@/constants/site'
 import { url } from '@/lib/url'
 import { getLlmsIndexText } from '../../(llms)/utils/llms-index'
 import { markdownResponse } from '../../(llms)/utils/markdown-response'
@@ -9,10 +9,7 @@ import { getPageMarkdown } from '../../(llms)/utils/site-path'
 export const dynamic = 'force-dynamic'
 
 const homeMarkdown = () =>
-  `${[`# ${title}`, `> ${description}`, heroIntro].join('\n\n')}\n\n${getLlmsIndexText()
-    .split('\n')
-    .slice(3)
-    .join('\n')}`
+  getLlmsIndexText([`# ${owner}`, `> ${description}`, heroIntro].join('\n\n'))
 
 const notFoundMarkdown = (path: string) =>
   [
@@ -22,8 +19,9 @@ const notFoundMarkdown = (path: string) =>
   ].join('\n\n')
 
 /**
- * Where proxy.ts sends requests that ask for Accept: text/markdown. The path
- * after /md is the page that was asked for.
+ * Where proxy.ts sends requests that ask for Accept: text/markdown, and
+ * next.config.ts sends /about.md and the like. The path after /md is the page
+ * that was asked for.
  */
 export async function GET(
   _request: Request,

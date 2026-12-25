@@ -3,7 +3,6 @@ import { pick } from './controller'
 import type { SpriteName } from './rig-art'
 
 export interface Shown {
-  flip: boolean
   sprite: SpriteName
 }
 
@@ -63,13 +62,10 @@ const REST_BODY: ReadonlySet<SpriteName> = new Set([
 ])
 
 const sameBody = (from: Shown, to: Shown) =>
-  from.flip === to.flip &&
-  REST_BODY.has(from.sprite) &&
-  REST_BODY.has(to.sprite)
+  REST_BODY.has(from.sprite) && REST_BODY.has(to.sprite)
 
 const hold = (sprite: SpriteName, duration: number): Step => ({
   duration,
-  flip: false,
   sprite,
 })
 
@@ -110,11 +106,8 @@ const syllable = (): Step[] =>
 const phrase = (): Beat =>
   Array.from({ length: 3 + Math.floor(Math.random() * 4) }, syllable).flat()
 
-// The in-between frames are drawn facing one way, so a mirrored target swaps straight over
-const inBetween = ({ flip, sprite }: Shown, way: keyof InBetweens): Step[] =>
-  (flip ? undefined : IN_BETWEENS[sprite])?.[way].map(([frame, ms]) =>
-    hold(frame, ms)
-  ) ?? []
+const inBetween = ({ sprite }: Shown, way: keyof InBetweens): Step[] =>
+  IN_BETWEENS[sprite]?.[way].map(([frame, ms]) => hold(frame, ms)) ?? []
 
 const tween = (from: Shown, to: Shown): Step[] => {
   if (from.sprite === 'rest') {
@@ -161,7 +154,7 @@ const rerun = (
   if (!target) {
     return run.steps.length > 0 ? { ...run, index: 0, steps: [] } : null
   }
-  if (run.target.sprite !== target.sprite || run.target.flip !== target.flip) {
+  if (run.target.sprite !== target.sprite) {
     const steps = animate ? tween(run.target, target) : []
     const pops = steps.length === 0 && !sameBody(run.target, target)
     return {
@@ -233,15 +226,7 @@ const cueFor = (
  */
 export function useSpriteFrames(
   target: Shown | null,
-  {
-    animate,
-    settle = false,
-    talking = false,
-  }: {
-    animate: boolean
-    settle?: boolean
-    talking?: boolean
-  }
+  { animate, settle, talking }: RunOptions
 ) {
   const [run, setRun] = useState<Run>({
     index: 0,
@@ -249,7 +234,7 @@ export function useSpriteFrames(
     soft: false,
     steps: [],
     talking,
-    target: target ?? { flip: false, sprite: 'rest' },
+    target: target ?? { sprite: 'rest' },
   })
 
   const next = rerun(run, target, { animate, settle, talking })

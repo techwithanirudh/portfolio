@@ -6,7 +6,7 @@ import { pages, sectionIds } from '@/constants/pages'
 import { groupTechnologies } from '@/constants/portfolio/skills'
 import { staggerDelay } from '@/lib/stagger'
 import { cn } from '@/lib/utils'
-import type { TechStackItem } from '@/types'
+import type { TechStackItem } from '@/types/skill'
 
 const iconClassName =
   'size-3.5 opacity-60 grayscale transition group-hover/tag:opacity-100 group-hover/tag:grayscale-0 group-focus-visible/tag:opacity-100 group-focus-visible/tag:grayscale-0'

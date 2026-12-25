@@ -15,7 +15,7 @@ import { ViewAnimation } from '@/components/view-animation'
 import { testimonialsIntro } from '@/constants/portfolio/testimonials'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { staggerDelay } from '@/lib/stagger'
-import type { Testimonial } from '@/types'
+import type { Testimonial } from '@/types/testimonial'
 
 interface TestimonialsProps {
   testimonials: Testimonial[]
@@ -78,6 +78,14 @@ const autoplay = (
   }
 }
 
+const scrollBy = (api: CarouselApi, step: number) => {
+  if (!api) {
+    return
+  }
+  const count = api.scrollSnapList().length
+  api.scrollTo((api.selectedScrollSnap() + step + count) % count)
+}
+
 const Testimonials = ({ testimonials }: TestimonialsProps) => {
   const [api, setApi] = useState<CarouselApi>()
   const [{ mode, hovered, focused }, dispatch] = useReducer(autoplay, {
@@ -91,23 +99,12 @@ const Testimonials = ({ testimonials }: TestimonialsProps) => {
     !(prefersReducedMotion || paused) &&
     (mode === 'resumed' || !(hovered || focused))
 
-  const scrollBy = (step: number) => {
-    if (!api) {
-      return
-    }
-    const count = api.scrollSnapList().length
-    api.scrollTo((api.selectedScrollSnap() + step + count) % count)
-  }
-
   useEffect(() => {
     if (!(api && playing)) {
       return
     }
 
-    const timer = setInterval(() => {
-      const count = api.scrollSnapList().length
-      api.scrollTo((api.selectedScrollSnap() + 1) % count)
-    }, 5000)
+    const timer = setInterval(() => scrollBy(api, 1), 5000)
 
     return () => clearInterval(timer)
   }, [api, playing])
@@ -145,7 +142,7 @@ const Testimonials = ({ testimonials }: TestimonialsProps) => {
             <Button
               aria-label='Previous testimonial'
               className='rounded-full hover:bg-secondary dark:bg-card dark:hover:bg-secondary'
-              onClick={() => scrollBy(-1)}
+              onClick={() => scrollBy(api, -1)}
               size='icon-sm'
               variant='outline'
             >
@@ -154,7 +151,7 @@ const Testimonials = ({ testimonials }: TestimonialsProps) => {
             <Button
               aria-label='Next testimonial'
               className='rounded-full hover:bg-secondary dark:bg-card dark:hover:bg-secondary'
-              onClick={() => scrollBy(1)}
+              onClick={() => scrollBy(api, 1)}
               size='icon-sm'
               variant='outline'
             >

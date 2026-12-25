@@ -22,9 +22,8 @@ const formatMonths = (total: number) => {
   return parts.join(' ') || 'under a month'
 }
 
-export const DEFAULT_EMPLOYMENT_TYPE = 'Research'
-
-export function getProfileFactsText(now = new Date()) {
+export function getProfileFactsText() {
+  const now = new Date()
   const roles = experiences.flatMap((experience) =>
     experience.positions.map(({ employmentPeriod, employmentType, title }) => ({
       company: experience.companyName,
@@ -35,7 +34,7 @@ export function getProfileFactsText(now = new Date()) {
       ),
       start: employmentPeriod.start,
       title,
-      type: employmentType ?? DEFAULT_EMPLOYMENT_TYPE,
+      type: employmentType,
     }))
   )
   const earliest = roles.reduce((first, role) =>

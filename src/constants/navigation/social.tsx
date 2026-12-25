@@ -1,7 +1,7 @@
 import { Icons } from '@/components/icons/icons'
 import { githubUrl } from '@/constants/config'
 import { email, xHandle } from '@/constants/site'
-import type { Social } from '@/types'
+import type { Social } from '@/types/social'
 
 export const socials: Social[] = [
   {

@@ -1,3 +1,3 @@
-import { owner } from '@/constants/site'
+import { firstName } from '@/constants/site'
 
-export const ownerName = (owner.split(' ')[0] ?? owner).toLowerCase()
+export const ownerName = firstName.toLowerCase()

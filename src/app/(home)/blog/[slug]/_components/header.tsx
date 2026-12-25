@@ -7,16 +7,14 @@ import { Section } from '@/components/layout/sections'
 import { ViewAnimation } from '@/components/view-animation'
 import { formatLongDate } from '@/lib/format-date'
 import type { BlogPage } from '@/lib/source'
+import type { Adjacent } from '@/lib/source/adjacent'
 import { staggerDelay } from '@/lib/stagger'
 
 interface HeaderProps {
-  next?: BlogPage
+  next?: Adjacent
   page: BlogPage
-  previous?: BlogPage
+  previous?: Adjacent
 }
-
-const toAdjacent = (post?: BlogPage) =>
-  post ? { title: post.data.title, url: post.url } : undefined
 
 export const Header = ({ next, page, previous }: HeaderProps) => {
   const { image, tags } = page.data
@@ -46,9 +44,9 @@ export const Header = ({ next, page, previous }: HeaderProps) => {
           <AdjacentNav
             // Inside the frame lines, on the same inset as the tags and title
             className='absolute top-8 right-8 z-10 md:top-16 md:right-16'
-            next={toAdjacent(next)}
+            next={next}
             noun='post'
-            previous={toAdjacent(previous)}
+            previous={previous}
           />
           <div className='relative z-5 mt-auto p-8 md:p-16'>
             {tags?.length ? (
@@ -73,11 +71,11 @@ export const Header = ({ next, page, previous }: HeaderProps) => {
             </div>
             <m.div
               animate={{ opacity: 1 }}
-              className='flex items-center gap-6 text-slate-200 text-xs dark:text-foreground/45'
+              className='text-slate-200 text-xs dark:text-foreground/45'
               initial={{ opacity: 0 }}
               transition={{ delay: 0.3, duration: 0.3 }}
             >
-              <span>{formatLongDate(page.data.date)}</span>
+              {formatLongDate(page.data.date)}
             </m.div>
           </div>
         </div>

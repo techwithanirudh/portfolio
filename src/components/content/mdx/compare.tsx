@@ -21,10 +21,8 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value))
 
 interface CompareProps {
   afterAlt: string
-  afterLabel?: string
   afterSrc: string
   beforeAlt: string
-  beforeLabel?: string
   beforeSrc: string
   caption?: ReactNode
   height: number
@@ -38,10 +36,8 @@ interface CompareProps {
 // left, still shows the before image.
 export function Compare({
   afterAlt,
-  afterLabel = 'After',
   afterSrc,
   beforeAlt,
-  beforeLabel = 'Before',
   beforeSrc,
   caption,
   height,
@@ -132,10 +128,10 @@ export function Compare({
       controls={
         <>
           <DemoCardButton active={showsBefore} onClick={() => setPosition(100)}>
-            {beforeLabel}
+            Before
           </DemoCardButton>
           <DemoCardButton active={showsAfter} onClick={() => setPosition(0)}>
-            {afterLabel}
+            After
           </DemoCardButton>
           <DemoCardButton
             aria-label='Reset the divider'
@@ -191,10 +187,10 @@ export function Compare({
         </div>
 
         <CornerLabel className='left-3' hidden={position < 18}>
-          {beforeLabel}
+          Before
         </CornerLabel>
         <CornerLabel className='right-3' hidden={position > 82}>
-          {afterLabel}
+          After
         </CornerLabel>
 
         {/* The hairline follows the cut exactly */}
@@ -213,7 +209,7 @@ export function Compare({
           aria-valuemax={100}
           aria-valuemin={0}
           aria-valuenow={rounded}
-          aria-valuetext={`${rounded}% ${beforeLabel.toLowerCase()}, ${100 - rounded}% ${afterLabel.toLowerCase()}`}
+          aria-valuetext={`${rounded}% before, ${100 - rounded}% after`}
           className='group/handle absolute inset-y-0 left-[clamp(1rem,var(--position),calc(100%-1rem))] flex w-11 -translate-x-1/2 items-center justify-center outline-none transition-[left] duration-500 ease-out-strong group-data-dragging/compare:transition-none motion-reduce:transition-none'
           onKeyDown={onKeyDown}
           role='slider'

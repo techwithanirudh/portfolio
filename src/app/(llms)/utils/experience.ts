@@ -1,12 +1,11 @@
-import { pages } from '@/constants/pages'
+import { pages, sectionIds } from '@/constants/pages'
 import { experienceIntro, experiences } from '@/constants/portfolio/experiences'
 import { formatPeriod } from '@/lib/employment-period'
 import { absoluteMarkdownLinks, url } from '@/lib/url'
-import { DEFAULT_EMPLOYMENT_TYPE } from './profile'
 
 export function getExperienceText() {
   return `# Experience
-Route: ${url(`${pages.about.path}#experience`)}
+Route: ${url(`${pages.about.path}#${sectionIds.experience}`)}
 
 ${experienceIntro}
 
@@ -14,7 +13,7 @@ ${experiences
   .flatMap((item) =>
     item.positions.map((position) => {
       const details = [
-        `- Type: ${position.employmentType ?? DEFAULT_EMPLOYMENT_TYPE}`,
+        `- Type: ${position.employmentType}`,
         `- Period: ${formatPeriod(position.employmentPeriod.start, position.employmentPeriod.end, ' to ')}`,
         item.companyWebsite && `- Company website: ${item.companyWebsite}`,
         position.skills?.length && `- Skills: ${position.skills.join(', ')}`,

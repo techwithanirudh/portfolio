@@ -12,14 +12,6 @@ import {
   toGlossaryId,
 } from '@/constants/glossary'
 
-interface TermProps {
-  children: ReactNode
-  /** Overrides the glossary, or stands in when the word isn't in it */
-  def?: string
-  /** Glossary key, worked out from the word itself when left out */
-  id?: string
-}
-
 // MDX hands us the word as a string most of the time, but `<Term>**MCP**</Term>`
 // would wrap it in an element, so dig the text out of either
 const textOf = (node: ReactNode): string =>
@@ -39,17 +31,14 @@ const textOf = (node: ReactNode): string =>
  * A dictionary-style word: dotted underline in the prose, and a small card
  * with the definition on hover (mouse) or tap (touch).
  */
-export function Term({ children, def, id }: TermProps) {
+export function Term({ children }: { children: ReactNode }) {
   const word = textOf(children)
-  const key = id ?? toGlossaryId(word)
+  const key = toGlossaryId(word)
   const entry = getGlossaryEntry(key)
-  const definition = def ?? entry?.definition
 
   // Better to break the build than ship an underline that opens nothing
-  if (!definition) {
-    throw new Error(
-      `<Term> "${word}" has no glossary entry for "${key}" and no def`
-    )
+  if (!entry) {
+    throw new Error(`<Term> "${word}" has no glossary entry for "${key}"`)
   }
 
   return (
@@ -69,11 +58,11 @@ export function Term({ children, def, id }: TermProps) {
         sideOffset={6}
       >
         <PopoverTitle className='font-semibold text-sm'>
-          {entry?.term ?? word}
+          {entry.term}
         </PopoverTitle>
         <Details entry={entry} />
         <PopoverDescription className='text-foreground/80 text-sm leading-snug'>
-          {definition}
+          {entry.definition}
         </PopoverDescription>
       </PopoverContent>
     </Popover>
@@ -81,11 +70,11 @@ export function Term({ children, def, id }: TermProps) {
 }
 
 // The small "noun · dee-mun · short for ..." line under the word
-function Details({ entry }: { entry?: GlossaryEntry }) {
+function Details({ entry }: { entry: GlossaryEntry }) {
   const parts = [
-    entry?.kind,
-    entry?.pronunciation && `/${entry.pronunciation}/`,
-    entry?.expansion && `short for ${entry.expansion}`,
+    entry.kind,
+    entry.pronunciation && `/${entry.pronunciation}/`,
+    entry.expansion && `short for ${entry.expansion}`,
   ].filter(Boolean)
 
   if (parts.length === 0) {

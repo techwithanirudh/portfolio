@@ -18,8 +18,8 @@ import { expandedColumn } from './class-names'
 import { useAssistantContext } from './context'
 import { AssistantHeader } from './header'
 import { AssistantInput } from './input'
-import { useMascot } from './mascot'
 import { useMascotPanel } from './mascot/hooks'
+import { useMascot } from './mascot/provider'
 import { MessageList } from './message-list'
 
 function PageScrollLock() {

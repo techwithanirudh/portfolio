@@ -36,7 +36,7 @@ export const ProjectGrid = ({
       >
         <ProjectCard
           description={project.data.description ?? ''}
-          image={project.data.image ?? null}
+          image={project.data.image}
           title={project.data.title}
           transitionName={project.slugs.join('/')}
           url={project.url}

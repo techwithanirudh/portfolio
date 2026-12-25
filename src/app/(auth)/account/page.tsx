@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { Footer } from '@/components/layout/footer'
 import { Section } from '@/components/layout/sections'
 import { pages } from '@/constants/pages'
+import { getSignInUrl } from '@/lib/auth-url'
 import { createMetadata } from '@/lib/metadata'
+import { getSession } from '@/server/auth'
 import { AccountLogoutButton } from './_components/account-logout-button'
 import { AccountSettings } from './_components/account-settings'
 import { ActiveSessions } from './_components/active-sessions'
-import { requireSession } from './_lib/session'
 
 export const metadata: Metadata = createMetadata({
   alternates: {
@@ -21,7 +23,11 @@ export const metadata: Metadata = createMetadata({
 })
 
 export default async function AccountPage() {
-  const session = await requireSession()
+  const session = await getSession()
+
+  if (!session) {
+    redirect(getSignInUrl(pages.account.path))
+  }
 
   return (
     <>

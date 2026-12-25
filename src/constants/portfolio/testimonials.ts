@@ -1,4 +1,4 @@
-import type { Testimonial } from '@/types'
+import type { Testimonial } from '@/types/testimonial'
 
 export const testimonialsIntro = {
   description:

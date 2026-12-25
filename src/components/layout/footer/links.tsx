@@ -1,12 +1,9 @@
-import { resolveLinkItems } from 'fumadocs-ui/layouts/shared'
 import type { ReactNode } from 'react'
 import { ActiveLink } from '@/components/layout/footer/active-link'
-import { splitLinkItems } from '@/components/layout/split-link-items'
 import { PreviewLink } from '@/components/preview-link'
 import { ViewAnimation } from '@/components/view-animation'
 import { linkItems, socials, v1Portfolio } from '@/constants/navigation'
 import { pages } from '@/constants/pages'
-import { baseOptions } from '@/constants/site'
 import { staggerDelay } from '@/lib/stagger'
 import { cn } from '@/lib/utils'
 
@@ -52,27 +49,14 @@ const FooterLink = ({ item }: { item: LinkEntry }) => {
 }
 
 export const Links = () => {
-  const links = resolveLinkItems({
-    githubUrl: baseOptions.githubUrl,
-    links: linkItems,
-  })
-  const { navItems } = splitLinkItems(links)
-
   const lists: LinkGroup[] = [
     {
       items: [
         { children: pages.home.title, href: pages.home.path },
-        ...navItems
-          .filter(
-            (item) =>
-              item.type !== 'menu' &&
-              item.type !== 'custom' &&
-              item.type !== 'icon'
-          )
-          .map((item) => ({
-            children: item.text,
-            href: item.url,
-          })),
+        ...linkItems.map((item) => ({
+          children: item.text,
+          href: item.url,
+        })),
       ],
       title: 'Navigate',
     },

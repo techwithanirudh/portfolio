@@ -19,7 +19,6 @@ export const FAQ = () => (
   <SplitSection fill>
     <SplitSectionSidebar>
       <SectionHeader
-        align='left'
         description={
           <>
             Still curious? <AskSimbaLink />, he's read everything on this site.

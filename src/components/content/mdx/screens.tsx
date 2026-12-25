@@ -15,13 +15,11 @@ export function Screens({ children }: { children: ReactNode }) {
 
 export function Screen({
   alt,
-  caption,
   height,
   src,
   width,
 }: {
   alt: string
-  caption?: string
   height: number
   src: string
   width: number
@@ -36,7 +34,6 @@ export function Screen({
     >
       <ImageZoom
         alt={alt}
-        caption={caption}
         height={height}
         src={src}
         width={width}
@@ -54,11 +51,6 @@ export function Screen({
           src={src}
         />
       </ImageZoom>
-      {caption && (
-        <figcaption className='mt-3 text-pretty text-muted-foreground text-sm'>
-          {caption}
-        </figcaption>
-      )}
     </figure>
   )
 }

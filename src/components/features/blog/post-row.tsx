@@ -5,20 +5,12 @@ import type { BlogPage } from '@/lib/source'
 import { cn } from '@/lib/utils'
 import { AuthorByline } from './author-byline'
 
-/** What a row reads, so plain data shaped like a page works too */
-type PostRowPost = Pick<BlogPage, 'url'> & {
-  data: Pick<
-    BlogPage['data'],
-    'author' | 'date' | 'description' | 'tags' | 'title'
-  >
-}
-
 interface PostRowProps {
   /** `short` drops the year ("Feb 25") for lists already grouped by year */
   date?: 'short' | 'full'
   /** Drops the author and #tags line, for short previews that only need the title and gist */
   meta?: boolean
-  post: PostRowPost
+  post: BlogPage
 }
 
 /**

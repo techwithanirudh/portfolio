@@ -1,5 +1,5 @@
 import { Feed } from 'feed'
-import { description, owner, title } from '@/constants/site'
+import { description, owner } from '@/constants/site'
 import { baseUrl, getBlogPageImage } from '@/lib/metadata'
 import { getSortedByDatePosts } from '@/lib/source'
 import { url } from '@/lib/url'
@@ -21,7 +21,7 @@ export const GET = () => {
     image: url('/banner.png'),
     language: 'en',
     link: baseUrl.href,
-    title,
+    title: owner,
     updated: latest?.lastModified ?? latest?.date,
   })
 

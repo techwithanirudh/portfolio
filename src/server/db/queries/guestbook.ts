@@ -173,7 +173,7 @@ export const updateGuestbookEntryMessage = async (
   entryId: number,
   userId: string,
   message: string,
-  isAdmin = false
+  isAdmin: boolean
 ) => {
   const updated = await db
     .update(guestbookEntries)

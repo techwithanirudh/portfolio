@@ -11,11 +11,7 @@ import { tagPath } from '@/components/features/blog/tag-path'
 import { socials } from '@/constants/navigation'
 import { pages } from '@/constants/pages'
 import { profile } from '@/constants/portfolio/profile'
-import {
-  description as homeDescription,
-  title as homeTitle,
-  owner,
-} from '@/constants/site'
+import { description as homeDescription, owner } from '@/constants/site'
 import { baseUrl, getBlogPageImage, getProjectPageImage } from '@/lib/metadata'
 import type { BlogPage } from '@/lib/source'
 import type { ProjectPage } from '@/lib/source/projects'
@@ -80,7 +76,7 @@ export const SiteJsonLd = () => (
         '@id': websiteRef['@id'],
         '@type': 'WebSite',
         description: homeDescription,
-        name: homeTitle,
+        name: owner,
         publisher: { '@id': personRef['@id'] },
         url: baseUrl.href,
       }
@@ -119,7 +115,7 @@ function ArticleJsonLd({
   }
 
   const breadcrumbs = makeBreadcrumbs([
-    { name: homeTitle, url: baseUrl.href },
+    { name: owner, url: baseUrl.href },
     { name: section.name, url: siteUrl(section.path) },
     { name: page.data.title, url },
   ])
@@ -183,7 +179,7 @@ function PageJsonLdBase({
   }
 
   const crumbs = [
-    { name: homeTitle, url: baseUrl.href },
+    { name: owner, url: baseUrl.href },
     { name: title, url },
   ]
 
@@ -229,7 +225,7 @@ export const TagJsonLd = ({ tag }: { tag: string }) => {
   }
 
   const breadcrumbs = makeBreadcrumbs([
-    { name: homeTitle, url: baseUrl.href },
+    { name: owner, url: baseUrl.href },
     { name: pages.blog.title, url: blogUrl },
     { name: `Posts tagged "${tag}"`, url: tagUrl },
   ])

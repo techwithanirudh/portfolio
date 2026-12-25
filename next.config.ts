@@ -67,14 +67,15 @@ const nextConfig: NextConfig = {
         destination: '/work.mdx/:path*',
         source: '/projects/:path*.mdx',
       },
+      {
+        destination: '/md/:page',
+        source: '/:page.md',
+      },
     ]
   },
   serverExternalPackages: [
     'ts-morph',
     'typescript',
-    'oxc-transform',
-    'twoslash',
-    'twoslash-protocol',
     'shiki',
     '@takumi-rs/image-response',
   ],

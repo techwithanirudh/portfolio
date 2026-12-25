@@ -4,7 +4,6 @@ import { staggerDelay } from '@/lib/stagger'
 import { cn } from '@/lib/utils'
 
 export interface SectionHeaderProps {
-  align?: 'left' | 'center'
   as?: 'h1' | 'h2'
   children?: ReactNode
   className?: string
@@ -18,14 +17,12 @@ export const SectionHeader = ({
   description,
   children,
   className,
-  align = 'center',
   as: Heading = 'h2',
   sticky = false,
 }: SectionHeaderProps) => (
   <div
     className={cn(
-      'flex flex-col gap-4',
-      align === 'center' ? 'items-center text-center' : 'items-start text-left',
+      'flex flex-col items-start gap-4 text-left',
       sticky ? 'sm:sticky sm:top-16' : null,
       className
     )}

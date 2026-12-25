@@ -1,7 +1,7 @@
 'use client'
 
 import { useSound } from '@web-kits/audio/react'
-import { type RefObject, useMemo, useRef, useState } from 'react'
+import { type RefObject, useRef, useState } from 'react'
 import { CopyStateIcon } from '@/components/copy-state-icon'
 import { Icons } from '@/components/icons/icons'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import type { CopyState } from '@/hooks/use-copy-to-clipboard'
 import { copy as copySound } from '@/lib/audio/minimal'
-import { cn } from '@/lib/utils'
 
 const cache = new Map<string, string>()
 
@@ -97,40 +96,37 @@ function ViewOptions({
   anchor,
   markdownUrl,
   githubUrl,
-  disabled = false,
+  disabled,
 }: {
   /** Element the menu lines up with and takes its width from */
-  anchor?: RefObject<HTMLElement | null>
+  anchor: RefObject<HTMLElement | null>
   markdownUrl: string
   githubUrl: string
-  disabled?: boolean
+  disabled: boolean
 }) {
-  const items = useMemo(() => {
-    const q = `Read ${markdownUrl}, I want to ask questions about it.`
-
-    return [
-      {
-        href: markdownUrl,
-        icon: Icons.markdown,
-        title: 'View as Markdown',
-      },
-      {
-        href: githubUrl,
-        icon: Icons.github,
-        title: 'Open in GitHub',
-      },
-      {
-        href: `https://chatgpt.com/?${new URLSearchParams({ hints: 'search', q })}`,
-        icon: Icons.openai,
-        title: 'Open in ChatGPT',
-      },
-      {
-        href: `https://claude.ai/new?${new URLSearchParams({ q })}`,
-        icon: Icons.claude,
-        title: 'Open in Claude',
-      },
-    ]
-  }, [githubUrl, markdownUrl])
+  const q = `Read ${markdownUrl}, I want to ask questions about it.`
+  const items = [
+    {
+      href: markdownUrl,
+      icon: Icons.markdown,
+      title: 'View as Markdown',
+    },
+    {
+      href: githubUrl,
+      icon: Icons.github,
+      title: 'Open in GitHub',
+    },
+    {
+      href: `https://chatgpt.com/?${new URLSearchParams({ hints: 'search', q })}`,
+      icon: Icons.openai,
+      title: 'Open in ChatGPT',
+    },
+    {
+      href: `https://claude.ai/new?${new URLSearchParams({ q })}`,
+      icon: Icons.claude,
+      title: 'Open in Claude',
+    },
+  ]
 
   return (
     <DropdownMenu>
@@ -150,10 +146,7 @@ function ViewOptions({
       <DropdownMenuContent
         align='end'
         anchor={anchor}
-        className={cn(
-          'max-w-none gap-0.5 rounded-xl p-1.5',
-          anchor && 'w-(--anchor-width)'
-        )}
+        className='w-(--anchor-width) max-w-none gap-0.5 rounded-xl p-1.5'
         // Return focus only on a keyboard close, or Escape leaves keyboard users on <body>
         finalFocus={(closeType) => closeType === 'keyboard'}
       >

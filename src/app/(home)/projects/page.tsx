@@ -3,7 +3,6 @@ import { ProjectIndex } from '@/components/features/projects/project-index'
 import { CollectionPageJsonLd } from '@/components/json-ld'
 import { Section } from '@/components/layout/sections'
 import { HeroSection } from '@/components/layout/sections/hero'
-import { Wrapper } from '@/components/layout/wrapper'
 import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
 import { getProjectYear, getSortedProjects } from '@/lib/source'
@@ -22,7 +21,7 @@ export default function Page() {
   }))
 
   return (
-    <Wrapper>
+    <>
       <HeroSection
         description={pages.projects.description}
         title={pages.projects.title}
@@ -35,7 +34,7 @@ export default function Page() {
         path={pages.projects.path}
         title={pages.projects.title}
       />
-    </Wrapper>
+    </>
   )
 }
 

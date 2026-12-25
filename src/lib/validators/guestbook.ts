@@ -2,6 +2,8 @@ import { z } from 'zod'
 
 const GUESTBOOK_MESSAGE_MAX_LENGTH = 500
 
+export const SIGNATURE_DATA_URL_PREFIX = 'data:image/png;base64,'
+
 const entryId = z.number().int().positive()
 
 export const GuestbookEntrySchema = z.object({
@@ -14,7 +16,7 @@ export const GuestbookEntrySchema = z.object({
     }),
   signature: z
     .string()
-    .startsWith('data:image/png;base64,', {
+    .startsWith(SIGNATURE_DATA_URL_PREFIX, {
       message: "Your signature couldn't be read. Clear it and sign again.",
     })
     .max(200_000, {

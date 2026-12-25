@@ -32,7 +32,6 @@ const MAX_MESSAGES = 12
 const ENDS_IN_PUNCTUATION = /[.!?]$/
 const SENTENCE_BREAK = /(?<=[.!?])\s+/
 const END_PUNCTUATION = /[.!?]+$/g
-const TRAILING_FULL_STOP = /\.$/
 const WHITESPACE = /\s+/
 
 // calculateDelay() in delay.ts: length / 180 seconds, plus half a second per
@@ -44,14 +43,12 @@ const typingMs = (text: string) => {
   return Math.max((text.length / SPEED_FACTOR) * 1000 + punctuation * 500, 100)
 }
 
-// sentences() + normalize() in tokenize-messages.ts, then the trailing full
-// stop strip in reply(): one message per sentence, end punctuation gone
+// sentences() + normalize() in tokenize-messages.ts: one message per sentence,
+// end punctuation gone
 const toMessages = (reply: string) =>
   reply
     .split(SENTENCE_BREAK)
-    .map((s) =>
-      s.replace(END_PUNCTUATION, '').trim().replace(TRAILING_FULL_STOP, '')
-    )
+    .map((s) => s.replace(END_PUNCTUATION, '').trim())
     .filter(Boolean)
 
 type Author = 'ash' | 'mika' | 'tom' | 'zenix'
@@ -279,15 +276,14 @@ function TypingChannel({
       <ChannelHeader>
         <span className='text-muted-foreground text-xs'>Sped up 5x</span>
         {/* Clearing belongs to the channel, so it lives in its header */}
-        <button
+        <DemoCardButton
           aria-label='Clear the channel'
-          className='-mr-1.5 inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,scale,opacity] duration-150 ease-out-strong hover:bg-foreground/5 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4'
+          className='-mr-1.5 rounded-lg disabled:opacity-40'
           disabled={!canReset}
           onClick={onReset}
-          type='button'
         >
           <Icons.undo />
-        </button>
+        </DemoCardButton>
       </ChannelHeader>
       <ol
         aria-label='Messages in #general'

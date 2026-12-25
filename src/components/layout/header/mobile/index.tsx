@@ -5,13 +5,12 @@ import { useSearchContext } from 'fumadocs-ui/contexts/search'
 import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { useCallback, useEffect, useState } from 'react'
-import { useAssistantContext } from '@/components/features/assistant'
+import { useAssistantContext } from '@/components/features/assistant/context'
 import { MenuPanel } from '@/components/layout/header/mobile/menu'
 import { FloatingPill } from '@/components/layout/header/mobile/pill'
 import { MEDIA } from '@/lib/media'
 
 const MENU_ID = 'mobile-navigation-menu'
-const KEEP_OPEN_SELECTOR = '[role="dialog"], [data-mobile-nav-pill]'
 
 const getFocusable = () => [
   ...(document
@@ -40,25 +39,10 @@ function useRemountAfterThemeApplied() {
   return generation
 }
 
-// No dimming overlay (Safari would tint its bars from it), so outside taps are
-// caught here instead
-function useCloseMenuOnOutsideClick(open: boolean, closeMenu: () => void) {
+function useCloseMenuOnDesktop(open: boolean, closeMenu: () => void) {
   useEffect(() => {
     if (!open) {
       return
-    }
-
-    const closeOnOutsideClick = (event: MouseEvent) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest(KEEP_OPEN_SELECTOR)
-      ) {
-        return
-      }
-
-      event.preventDefault()
-      event.stopPropagation()
-      closeMenu()
     }
 
     const desktop = window.matchMedia(MEDIA.desktopNav)
@@ -68,12 +52,8 @@ function useCloseMenuOnOutsideClick(open: boolean, closeMenu: () => void) {
       }
     }
 
-    document.addEventListener('click', closeOnOutsideClick, true)
     desktop.addEventListener('change', closeOnDesktop)
-    return () => {
-      document.removeEventListener('click', closeOnOutsideClick, true)
-      desktop.removeEventListener('change', closeOnDesktop)
-    }
+    return () => desktop.removeEventListener('change', closeOnDesktop)
   }, [closeMenu, open])
 }
 
@@ -92,7 +72,7 @@ export function MobileNav() {
   const closeMenu = useCallback(() => setOpenPath(null), [])
 
   const tintGeneration = useRemountAfterThemeApplied()
-  useCloseMenuOnOutsideClick(open, closeMenu)
+  useCloseMenuOnDesktop(open, closeMenu)
 
   useEffect(() => {
     if (!open) {

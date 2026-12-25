@@ -1,4 +1,4 @@
-import { owner, title } from '@/constants/site'
+import { owner } from '@/constants/site'
 import { getBlogLLMText, getProjectLLMText } from '@/lib/get-llm-text'
 import { getSortedByDatePosts, getSortedProjects } from '@/lib/source'
 import { markdownResponse } from '../utils/markdown-response'
@@ -22,7 +22,7 @@ async function getFullText() {
 
   return `<SYSTEM>This document is ${owner}'s whole site in one file for LLMs to read. It has quick facts, background, work experience, stack, projects, testimonials, contact options, a site map, and every published blog post and project.</SYSTEM>
 
-# ${title}
+# ${owner}
 
 ${getProfileFactsText()}
 ${profileText}

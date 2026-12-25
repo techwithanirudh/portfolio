@@ -49,7 +49,7 @@ function bucketByTag(
 
 export function buildCommandGroups(
   search: string,
-  accountItems: CommandItem[] = []
+  accountItems: CommandItem[]
 ) {
   const isEmpty = !search.trim()
   const matchesSearch = (item: CommandItem) =>
@@ -61,10 +61,6 @@ export function buildCommandGroups(
       position,
     }))
     .filter(({ items }) => items.length > 0)
-
-  if (accountItems.length === 0) {
-    return commandGroups
-  }
 
   const filteredAccountItems = accountItems.filter(matchesSearch)
 

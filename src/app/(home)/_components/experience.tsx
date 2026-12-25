@@ -12,13 +12,13 @@ export default function ExperiencePreview() {
   return (
     <Section className='relative w-full pt-10' id={sectionIds.experience}>
       <div className='flex flex-col gap-10'>
-        <SectionHeader align='left' className='px-6' title='Experience' />
+        <SectionHeader className='px-6' title='Experience' />
 
         <div>
           <ExperienceTimeline experiences={recent} />
           <SectionMoreLink
             delay={staggerDelay(recent.length)}
-            href={`${pages.about.path}#experience`}
+            href={`${pages.about.path}#${sectionIds.experience}`}
           >
             View full timeline
           </SectionMoreLink>

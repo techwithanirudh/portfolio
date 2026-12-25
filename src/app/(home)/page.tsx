@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { ProfilePageJsonLd } from '@/components/json-ld'
 import { SectionDivider } from '@/components/layout/sections/separator'
-import { Wrapper } from '@/components/layout/wrapper'
 import { pages } from '@/constants/pages'
 import { testimonials } from '@/constants/portfolio/testimonials'
 import { createMetadata } from '@/lib/metadata'
@@ -33,21 +32,19 @@ export default function Home() {
         path={pages.home.path}
         title={pages.home.title}
       />
-      <Wrapper>
-        <Hero />
-        <SectionDivider />
-        <About />
-        <SectionDivider />
-        <ExperiencePreview />
-        <SectionDivider />
-        <ProjectsPreview projects={projects} />
-        <SectionDivider />
-        <Writing posts={posts} />
-        <SectionDivider />
-        <Testimonials testimonials={testimonials} />
-        <SectionDivider />
-        <CTA />
-      </Wrapper>
+      <Hero />
+      <SectionDivider />
+      <About />
+      <SectionDivider />
+      <ExperiencePreview />
+      <SectionDivider />
+      <ProjectsPreview projects={projects} />
+      <SectionDivider />
+      <Writing posts={posts} />
+      <SectionDivider />
+      <Testimonials testimonials={testimonials} />
+      <SectionDivider />
+      <CTA />
     </>
   )
 }

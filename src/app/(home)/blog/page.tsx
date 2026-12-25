@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { CollectionPageJsonLd } from '@/components/json-ld'
-import { Wrapper } from '@/components/layout/wrapper'
 import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
 import { getSortedByDatePosts } from '@/lib/source'
@@ -9,7 +8,7 @@ import { PostIndex } from './_components/post-index'
 
 export default function Page() {
   return (
-    <Wrapper>
+    <>
       <Hero />
       <PostIndex posts={getSortedByDatePosts()} />
       <CollectionPageJsonLd
@@ -17,7 +16,7 @@ export default function Page() {
         path={pages.blog.path}
         title={pages.blog.title}
       />
-    </Wrapper>
+    </>
   )
 }
 

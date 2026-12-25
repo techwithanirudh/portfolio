@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react'
 // Not @/lib/toast: that plays a sound too, and the bonk plays its own
 import { toast } from 'sonner'
 import { error as errorSound, pop } from '@/lib/audio/minimal'
-import { PORTRAIT_CHIP_VIEW_BOX } from '@/lib/portrait-eyes'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { cn } from '@/lib/utils'
 import { inlineChipClassName } from './chip-class-names'
@@ -113,7 +112,7 @@ export function BonkChip() {
         ref={scope}
         type='button'
       >
-        <Portrait viewBox={PORTRAIT_CHIP_VIEW_BOX} />
+        <Portrait />
       </button>
       <AnimatePresence>
         {bonks > 0 && (

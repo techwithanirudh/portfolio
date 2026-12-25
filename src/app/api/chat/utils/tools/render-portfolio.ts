@@ -59,16 +59,6 @@ const toSlugs = (value: string, section: string) => {
   return segments[0] === section ? segments.slice(1) : segments
 }
 
-const findProject = (slug: string) => {
-  const slugs = toSlugs(slug, 'projects')
-  return slugs.length > 0 ? getProject(slugs) : undefined
-}
-
-const findPost = (slug: string) => {
-  const slugs = toSlugs(slug, 'blog')
-  return slugs.length > 0 ? getPost(slugs) : undefined
-}
-
 const findExperience = (id: string) => {
   const needle = id.trim().toLowerCase()
   return experiences.find(
@@ -127,7 +117,7 @@ const buildSpec = async (
           : null
       }
       case 'Project': {
-        const page = findProject(item.props.slug)
+        const page = getProject(toSlugs(item.props.slug, 'projects'))
         if (!page) {
           missing.push(`project "${item.props.slug}"`)
           return null
@@ -143,7 +133,7 @@ const buildSpec = async (
         return { children: [], props: { slug }, type: item.type }
       }
       case 'Post': {
-        const page = findPost(item.props.slug)
+        const page = getPost(toSlugs(item.props.slug, 'blog'))
         if (!page) {
           missing.push(`post "${item.props.slug}"`)
           return null

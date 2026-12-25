@@ -9,8 +9,7 @@ import {
 
 export const Technology = () => {
   const fillerCount =
-    (COLOPHON_COLUMNS -
-      (technology.length % COLOPHON_COLUMNS || COLOPHON_COLUMNS)) %
+    (COLOPHON_COLUMNS - (technology.length % COLOPHON_COLUMNS)) %
     COLOPHON_COLUMNS
   const fillerKeys = Array.from(
     { length: fillerCount },

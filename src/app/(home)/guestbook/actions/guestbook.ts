@@ -3,7 +3,6 @@
 import { del, put } from '@vercel/blob'
 import { updateTag } from 'next/cache'
 import { headers } from 'next/headers'
-import { type Base64FileParts, parseB64File } from '@/lib/files'
 import {
   ActionError,
   adminActionClient,
@@ -15,6 +14,7 @@ import {
   GuestbookEditSchema,
   GuestbookEntrySchema,
   GuestbookReactionSchema,
+  SIGNATURE_DATA_URL_PREFIX,
 } from '@/lib/validators/guestbook'
 import { auth } from '@/server/auth'
 import {
@@ -31,21 +31,19 @@ export const createGuestbookEntry = userActionClient
   .inputSchema(GuestbookEntrySchema)
   .action(async ({ parsedInput, ctx }) => {
     const { user } = ctx
-    let parsedSignature: Base64FileParts | null = null
+    const signatureData = parsedInput.signature
+      ?.slice(SIGNATURE_DATA_URL_PREFIX.length)
+      .trim()
 
-    if (parsedInput.signature) {
-      parsedSignature = parseB64File(parsedInput.signature)
-
-      if (parsedSignature?.mediaType !== 'image/png') {
-        throw new ActionError(
-          "Your signature couldn't be read. Clear it and sign again."
-        )
-      }
+    if (signatureData === '') {
+      throw new ActionError(
+        "Your signature couldn't be read. Clear it and sign again."
+      )
     }
 
     const moderation = await moderateEntry({
       message: parsedInput.message,
-      signature: parsedSignature ?? undefined,
+      signature: signatureData,
     })
 
     if (!moderation.allowed) {
@@ -54,8 +52,8 @@ export const createGuestbookEntry = userActionClient
 
     let signatureUrl: string | null = null
 
-    if (parsedSignature) {
-      const buffer = Buffer.from(parsedSignature.data, 'base64')
+    if (signatureData) {
+      const buffer = Buffer.from(signatureData, 'base64')
       const blob = await put(
         `guestbook/signatures/${user.id}-${Date.now()}.png`,
         buffer,

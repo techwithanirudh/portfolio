@@ -25,7 +25,6 @@ type SourcesTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
 export const SourcesTrigger = ({
   className,
   count,
-  children,
   ...props
 }: SourcesTriggerProps) => (
   <CollapsibleTrigger
@@ -35,17 +34,13 @@ export const SourcesTrigger = ({
     )}
     {...props}
   >
-    {children ?? (
-      <>
-        <span aria-hidden className='relative size-4'>
-          <Icons.search className='absolute inset-0 size-4 transition-opacity duration-200 group-hover/trigger:opacity-0 group-data-panel-open/trigger:opacity-0' />
-          <Icons.chevronDown className='absolute inset-0 size-4 opacity-0 transition-[opacity,rotate] duration-200 group-hover/trigger:opacity-100 group-data-panel-open/trigger:rotate-180 group-data-panel-open/trigger:opacity-100' />
-        </span>
-        <span className='font-medium'>
-          Used {count} {count === 1 ? 'source' : 'sources'}
-        </span>
-      </>
-    )}
+    <span aria-hidden className='relative size-4'>
+      <Icons.search className='absolute inset-0 size-4 transition-opacity duration-200 group-hover/trigger:opacity-0 group-data-panel-open/trigger:opacity-0' />
+      <Icons.chevronDown className='absolute inset-0 size-4 opacity-0 transition-[opacity,rotate] duration-200 group-hover/trigger:opacity-100 group-data-panel-open/trigger:rotate-180 group-data-panel-open/trigger:opacity-100' />
+    </span>
+    <span className='font-medium'>
+      Used {count} {count === 1 ? 'source' : 'sources'}
+    </span>
   </CollapsibleTrigger>
 )
 
@@ -68,7 +63,6 @@ type SourceProps = ComponentProps<'a'>
 
 export const Source = ({
   href,
-  title,
   children,
   className,
   ...props
@@ -80,6 +74,6 @@ export const Source = ({
     target='_blank'
     {...props}
   >
-    {children ?? title}
+    {children}
   </a>
 )

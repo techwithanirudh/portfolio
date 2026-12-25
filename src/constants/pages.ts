@@ -1,8 +1,4 @@
-import {
-  owner,
-  description as siteDescription,
-  title as siteTitle,
-} from './site'
+import { owner, description as siteDescription } from './site'
 
 export interface PageInfo {
   description: string
@@ -65,7 +61,7 @@ export const pages = {
     title: 'Resume',
   },
   search: {
-    description: `Search posts and projects on ${siteTitle}.`,
+    description: `Search posts and projects on ${owner}.`,
     path: '/search',
     title: 'Search',
   },

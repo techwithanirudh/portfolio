@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { connection } from 'next/server'
 import { HeroSection } from '@/components/layout/sections/hero'
-import { Wrapper } from '@/components/layout/wrapper'
 import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
 import { SearchClient } from './_components/search-client'
@@ -12,10 +11,10 @@ export default async function Page() {
   await connection()
 
   return (
-    <Wrapper>
+    <>
       <HeroSection title={pages.search.title} />
       <SearchClient />
-    </Wrapper>
+    </>
   )
 }
 

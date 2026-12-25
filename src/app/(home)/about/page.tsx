@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { ProfilePageJsonLd } from '@/components/json-ld'
 import { SectionDivider } from '@/components/layout/sections/separator'
-import { Wrapper } from '@/components/layout/wrapper'
 import { pages } from '@/constants/pages'
 import { description as profileDescription } from '@/constants/site'
 import { getGitHubContributions } from '@/lib/github-contributions'
@@ -40,20 +39,18 @@ export default async function AboutPage() {
         path={pages.about.path}
         title={pages.about.title}
       />
-      <Wrapper>
-        <Hero />
-        <Story />
-        <SectionDivider />
-        <Experience />
-        <SectionDivider />
-        <Stack />
-        <SectionDivider />
-        <ActivityHeader />
-        <Contributions contributions={contributions} />
-        <Feed />
-        <SectionDivider />
-        <CTA />
-      </Wrapper>
+      <Hero />
+      <Story />
+      <SectionDivider />
+      <Experience />
+      <SectionDivider />
+      <Stack />
+      <SectionDivider />
+      <ActivityHeader />
+      <Contributions contributions={contributions} />
+      <Feed />
+      <SectionDivider />
+      <CTA />
     </>
   )
 }

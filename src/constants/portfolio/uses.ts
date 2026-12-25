@@ -1,4 +1,4 @@
-import type { SoftwareItem } from '@/types'
+import type { SoftwareItem } from '@/types/uses'
 
 const softwareLogo = (file: string) => `/images/uses/software/${file}`
 const themedSoftwareLogo = (light: string, dark: string) => ({

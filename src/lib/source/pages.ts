@@ -8,16 +8,18 @@ export interface PageEntry {
   url: string
 }
 
-const toPageEntry =
-  (tag: PageEntry['tag']) =>
-  (page: BlogPage | ProjectPage): PageEntry => ({
+export const getTaggedPages = (): {
+  page: BlogPage | ProjectPage
+  tag: PageEntry['tag']
+}[] => [
+  ...getPosts().map((page) => ({ page, tag: 'blog' as const })),
+  ...getProjectPages().map((page) => ({ page, tag: 'projects' as const })),
+]
+
+export const getPageEntries = (): PageEntry[] =>
+  getTaggedPages().map(({ page, tag }) => ({
     description: page.data.description,
     tag,
     title: page.data.title,
     url: page.url,
-  })
-
-export const getPageEntries = (): PageEntry[] => [
-  ...getPosts().map(toPageEntry('blog')),
-  ...getProjectPages().map(toPageEntry('projects')),
-]
+  }))

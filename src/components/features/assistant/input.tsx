@@ -20,8 +20,8 @@ import { MEDIA } from '@/lib/media'
 import { cn } from '@/lib/utils'
 import { isChatBusy, useChatContext } from './chat-context'
 import { useAssistantContext } from './context'
-import { useMascot } from './mascot'
 import { animations } from './mascot/constants'
+import { useMascot } from './mascot/provider'
 
 const assistantInputStorageKey = 'simba:draft'
 

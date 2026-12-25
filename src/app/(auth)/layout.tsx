@@ -11,7 +11,7 @@ const Layout = ({ children }: { children: ReactNode }) => (
     className='pt-0'
     links={linkItems}
     nav={{
-      component: <Header links={linkItems} {...baseOptions} />,
+      component: <Header />,
     }}
     slots={{ container: LayoutContainer }}
   >

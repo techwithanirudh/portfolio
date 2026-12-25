@@ -303,7 +303,7 @@ export function PageImage({
 
 interface PostImageProps {
   coverSrc: string
-  date?: Date
+  date: Date
   portraitSrc: string | null
   title: string
 }
@@ -333,11 +333,9 @@ export function PostImage({
         >
           {owner}
         </span>
-        {date && (
-          <span style={{ color: colors.muted, fontSize: 26 }}>
-            {`· ${formatDate(date)}`}
-          </span>
-        )}
+        <span style={{ color: colors.muted, fontSize: 26 }}>
+          {`· ${formatDate(date)}`}
+        </span>
       </div>
     </OgFrame>
   )

@@ -1,8 +1,8 @@
-import type { LinkItemType } from 'fumadocs-ui/layouts/shared'
+import type { MainItemType } from 'fumadocs-ui/layouts/shared'
 import { Icons } from '@/components/icons/icons'
 import { pages } from '@/constants/pages'
 
-export const linkItems: LinkItemType[] = [
+export const linkItems: MainItemType[] = [
   {
     active: 'url',
     icon: <Icons.user />,

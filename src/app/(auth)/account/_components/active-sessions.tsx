@@ -97,17 +97,6 @@ export async function ActiveSessions(props: { currentToken: string }) {
     return b.updatedAt.getTime() - a.updatedAt.getTime()
   })
 
-  if (sortedSessions.length === 0) {
-    return (
-      <Card
-        className='py-12 text-center text-muted-foreground text-sm'
-        variant='flat'
-      >
-        No active sessions found.
-      </Card>
-    )
-  }
-
   return (
     <div className='dashed-stack'>
       {sortedSessions.map((session) => (

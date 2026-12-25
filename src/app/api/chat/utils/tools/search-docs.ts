@@ -1,13 +1,7 @@
 import { tool, type UIMessageStreamWriter } from 'ai'
 import { Document, type DocumentData } from 'flexsearch'
 import { z } from 'zod'
-import {
-  type BlogPage,
-  blogSource,
-  type PageEntry,
-  type ProjectPage,
-  projectSource,
-} from '@/lib/source'
+import { getTaggedPages, type PageEntry } from '@/lib/source'
 
 interface SearchDocument extends DocumentData {
   content: string
@@ -30,22 +24,19 @@ async function createSearchServer() {
     },
   })
 
-  const toDocument =
-    (tag: SearchDocument['tag']) =>
-    async (page: BlogPage | ProjectPage): Promise<SearchDocument> => ({
-      content: await page.data.getText('processed'),
-      description: page.data.description ?? '',
-      tag,
-      title: page.data.title,
-      url: page.url,
-    })
+  const documents = await Promise.all(
+    getTaggedPages().map(
+      async ({ page, tag }): Promise<SearchDocument> => ({
+        content: await page.data.getText('processed'),
+        description: page.data.description ?? '',
+        tag,
+        title: page.data.title,
+        url: page.url,
+      })
+    )
+  )
 
-  const [blog, projects] = await Promise.all([
-    Promise.all(blogSource.getPages().map(toDocument('blog'))),
-    Promise.all(projectSource.getPages().map(toDocument('projects'))),
-  ])
-
-  for (const page of [...blog, ...projects]) {
+  for (const page of documents) {
     search.add(page)
   }
 

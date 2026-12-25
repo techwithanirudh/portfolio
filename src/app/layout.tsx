@@ -10,7 +10,7 @@ import CustomSearchDialog from '@/components/features/search'
 import { SiteJsonLd } from '@/components/json-ld'
 import { ThemeColorSync } from '@/components/theme-color-sync'
 import { isProduction } from '@/constants'
-import { description as homeDescription, owner, title } from '@/constants/site'
+import { description as homeDescription, owner } from '@/constants/site'
 import { PagesProvider } from '@/contexts/pages'
 import { baseUrl, createMetadata } from '@/lib/metadata'
 import { getPageEntries } from '@/lib/source'
@@ -35,7 +35,7 @@ const caveat = Caveat({
 })
 
 export const metadata = createMetadata({
-  applicationName: title,
+  applicationName: owner,
   authors: [
     {
       name: owner,
@@ -45,8 +45,8 @@ export const metadata = createMetadata({
   description: homeDescription,
   metadataBase: baseUrl,
   title: {
-    default: title,
-    template: `%s | ${title}`,
+    default: owner,
+    template: `%s | ${owner}`,
   },
 })
 

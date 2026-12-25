@@ -18,7 +18,7 @@ export default function About(): React.ReactElement {
   return (
     <SplitSection>
       <SplitSectionSidebar>
-        <SectionHeader align='left' title='About me' />
+        <SectionHeader title='About me' />
       </SplitSectionSidebar>
 
       <SplitSectionContent inset>

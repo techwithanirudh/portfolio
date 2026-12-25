@@ -14,13 +14,13 @@ import { cn } from '@/lib/utils'
 
 interface SearchRedirectInputProps {
   className?: string
-  placeholder?: string
+  placeholder: string
   tag: string
 }
 
 export function SearchRedirectInput({
   tag,
-  placeholder = 'Search...',
+  placeholder,
   className,
 }: SearchRedirectInputProps) {
   const router = useRouter()

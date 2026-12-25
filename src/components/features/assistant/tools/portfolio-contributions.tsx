@@ -50,7 +50,6 @@ const Graph = ({
       {({ activity, dayIndex, weekIndex }) => (
         <ContributionGraphBlock
           activity={activity}
-          className={contributionLevels}
           dayIndex={dayIndex}
           weekIndex={weekIndex}
         >
@@ -61,13 +60,7 @@ const Graph = ({
       )}
     </ContributionGraphCalendar>
     <ContributionGraphFooter>
-      <ContributionGraphTotalCount>
-        {({ totalCount: count }) => (
-          <div className='text-muted-foreground'>
-            {count.toLocaleString('en')} contributions in the past 365 days.
-          </div>
-        )}
-      </ContributionGraphTotalCount>
+      <ContributionGraphTotalCount />
       <ContributionGraphLegend aria-hidden>
         {({ level }) => (
           <svg className='size-2.5' viewBox='0 0 12 12'>

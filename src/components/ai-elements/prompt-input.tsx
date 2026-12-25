@@ -65,8 +65,6 @@ type PromptInputTextareaProps = ComponentProps<typeof InputGroupTextarea>
 export const PromptInputTextarea = ({
   className,
   enterKeyHint = 'send',
-  onKeyDown,
-  placeholder = 'What would you like to know?',
   value,
   ...props
 }: PromptInputTextareaProps) => {
@@ -87,10 +85,6 @@ export const PromptInputTextarea = ({
   }, [value])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    onKeyDown?.(event)
-    if (event.defaultPrevented) {
-      return
-    }
     // IME composition is left alone so CJK input can confirm a candidate with Enter
     if (
       event.key !== 'Enter' ||
@@ -119,7 +113,6 @@ export const PromptInputTextarea = ({
       enterKeyHint={enterKeyHint}
       name='message'
       onKeyDown={handleKeyDown}
-      placeholder={placeholder}
       ref={ref}
       rows={1}
       value={value}

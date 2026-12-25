@@ -1,10 +1,10 @@
-import { pages } from '@/constants/pages'
+import { pages, sectionIds } from '@/constants/pages'
 import { groupStack, stackIntro } from '@/constants/portfolio/skills'
 import { url } from '@/lib/url'
 
 export function getStackText() {
   return `# Stack
-Route: ${url(`${pages.about.path}#stack`)}
+Route: ${url(`${pages.about.path}#${sectionIds.stack}`)}
 
 ${stackIntro}
 

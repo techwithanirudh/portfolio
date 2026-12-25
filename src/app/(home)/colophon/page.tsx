@@ -5,7 +5,6 @@ import { AboutPageJsonLd } from '@/components/json-ld'
 import { Section } from '@/components/layout/sections'
 import { HeroSection } from '@/components/layout/sections/hero'
 import { SectionDivider } from '@/components/layout/sections/separator'
-import { Wrapper } from '@/components/layout/wrapper'
 import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
@@ -37,7 +36,7 @@ export default function ColophonPage() {
   ]
 
   return (
-    <Wrapper>
+    <>
       <HeroSection description={description} title={title} />
       <SectionDivider />
       {sections.map((section, index) => {
@@ -63,7 +62,7 @@ export default function ColophonPage() {
         )
       })}
       <AboutPageJsonLd description={description} path={path} title={title} />
-    </Wrapper>
+    </>
   )
 }
 

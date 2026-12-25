@@ -27,7 +27,6 @@ export function FloatingPill({
     <nav
       aria-label='Main'
       className='fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-32 flex justify-center md:hidden'
-      data-mobile-nav-pill=''
     >
       <div className='flex items-center gap-1.5 rounded-full border bg-background p-1.5 shadow-lg'>
         <button

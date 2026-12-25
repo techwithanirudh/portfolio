@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useRef,
 } from 'react'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
 
 interface ViewAnimationProps {
   as?: 'div' | 'li'
@@ -25,12 +26,12 @@ let observer: IntersectionObserver | undefined
 
 const getObserver = () => {
   observer ??= new IntersectionObserver(
-    (entries) => {
+    (entries, io) => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) {
           continue
         }
-        observer?.unobserve(target)
+        io.unobserve(target)
         reveals.get(target)?.()
         reveals.delete(target)
       }
@@ -47,12 +48,13 @@ export const ViewAnimation = ({
   children,
 }: ViewAnimationProps) => {
   const ref = useRef<HTMLElement>(null)
+  const cappedDelay = Math.min(delay, 0.2)
 
   useLayoutEffect(() => {
     const element = ref.current
     if (
       !element ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      prefersReducedMotion() ||
       element.getBoundingClientRect().top < window.innerHeight
     ) {
       return
@@ -75,7 +77,7 @@ export const ViewAnimation = ({
           opacity: [0, 1],
           transform: [`translateY(${SHIFT_PX}px)`, 'none'],
         },
-        { delay: Math.min(delay, 0.2), duration: DURATION_S, ease: EASE }
+        { delay: cappedDelay, duration: DURATION_S, ease: EASE }
       )
       animation.finished.then(clear, clear)
     })
@@ -89,7 +91,7 @@ export const ViewAnimation = ({
       clear()
       element.style.animation = ''
     }
-  }, [delay])
+  }, [cappedDelay])
 
   return (
     <Tag
@@ -98,7 +100,7 @@ export const ViewAnimation = ({
       ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
       style={
         delay
-          ? ({ '--reveal-delay': `${Math.min(delay, 0.2)}s` } as CSSProperties)
+          ? ({ '--reveal-delay': `${cappedDelay}s` } as CSSProperties)
           : undefined
       }
     >

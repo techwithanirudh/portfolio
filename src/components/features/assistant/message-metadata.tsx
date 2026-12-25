@@ -82,9 +82,7 @@ export const MessageMetadata = ({
           <ul className='flex flex-col gap-2 pt-3'>
             {sources.map((source) => (
               <li className='ml-4.5 list-disc pl-1' key={source.url}>
-                <Source href={source.url} title={source.url}>
-                  {source.title ?? source.url}
-                </Source>
+                <Source href={source.url}>{source.title ?? source.url}</Source>
               </li>
             ))}
           </ul>

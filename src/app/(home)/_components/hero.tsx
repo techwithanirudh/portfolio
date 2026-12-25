@@ -7,7 +7,7 @@ import { PortraitHeading } from '@/components/portrait/portrait-heading'
 import { buttonVariants } from '@/components/ui/button'
 import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
-import { baseOptions, owner } from '@/constants/site'
+import { baseOptions, firstName, lastName } from '@/constants/site'
 import heroGradient640 from '@/public/images/hero-gradient/640.avif'
 import heroGradient750 from '@/public/images/hero-gradient/750.avif'
 import heroGradient828 from '@/public/images/hero-gradient/828.avif'
@@ -17,8 +17,6 @@ import heroGradient1408 from '@/public/images/hero-gradient/1408.avif'
 import heroGradient from '@/public/images/hero-gradient.png'
 import { HeroIntro } from './hero-intro'
 import { TimeMachine } from './time-machine'
-
-const [firstName, lastName] = owner.split(' ')
 
 const gradientSizes =
   '(min-width: 1024px) 1004px, (min-width: 768px) 900px, (min-width: 640px) 720px, 560px'
@@ -57,7 +55,6 @@ const Hero = () => (
       <img
         {...gradientProps}
         alt=''
-        aria-hidden
         className='pointer-events-none absolute right-0 bottom-0 -z-10 h-[800px] w-[560px] max-w-none translate-x-1/2 translate-y-1/2 select-none opacity-80 sm:h-[860px] sm:w-[720px] sm:translate-x-[38%] sm:translate-y-[42%] md:h-[920px] md:w-[900px] lg:h-[960px] lg:w-[1004px] dark:opacity-100'
         height={heroGradient.height}
         width={heroGradient.width}

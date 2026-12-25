@@ -8,24 +8,17 @@ import { cn } from '@/lib/utils'
 export function DemoCard({
   caption,
   children,
-  className,
   controls,
-  stageClassName,
 }: {
   caption?: ReactNode
   children: ReactNode
-  className?: string
   controls?: ReactNode
-  stageClassName?: string
 }) {
   return (
-    <figure className={cn('not-prose my-8', className)} data-slot='demo-card'>
+    <figure className='not-prose my-8' data-slot='demo-card'>
       <div className='rounded-2xl border border-border border-dashed bg-muted/40 p-1.5'>
         <div
-          className={cn(
-            'relative overflow-hidden rounded-[10px] bg-card outline outline-black/10 -outline-offset-1 dark:outline-white/10',
-            stageClassName
-          )}
+          className='relative overflow-hidden rounded-[10px] bg-card outline outline-black/10 -outline-offset-1 dark:outline-white/10'
           data-slot='demo-card-stage'
         >
           {children}

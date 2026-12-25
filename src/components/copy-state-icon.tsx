@@ -1,5 +1,3 @@
-'use client'
-
 import { IconSwap, IconSwapItem } from '@/components/icon-swap'
 import { Icons } from '@/components/icons/icons'
 import type { CopyState } from '@/hooks/use-copy-to-clipboard'

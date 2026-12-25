@@ -51,12 +51,6 @@ export const glossary = {
     kind: 'noun',
     term: 'monorepo',
   },
-  pglite: {
-    definition:
-      'A build of the Postgres database compiled to WebAssembly, so a real Postgres can run inside a browser tab.',
-    kind: 'noun',
-    term: 'PGLite',
-  },
   pty: {
     definition:
       'A stand-in terminal that one program drives for another, so tools that expect a person typing at a keyboard still work.',
@@ -64,16 +58,7 @@ export const glossary = {
     kind: 'noun',
     term: 'PTY',
   },
-  rag: {
-    definition:
-      'Looking up the relevant bits of your own documents and handing them to an AI model with your question, so it answers from them.',
-    expansion: 'retrieval-augmented generation',
-    kind: 'noun',
-    term: 'RAG',
-  },
 } satisfies Record<string, GlossaryEntry>
-
-export type GlossaryId = keyof typeof glossary
 
 const WHITESPACE = /\s+/g
 

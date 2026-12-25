@@ -10,7 +10,7 @@ function ScrollArea({
   ...props
 }: ScrollAreaPrimitive.Root.Props & {
   /** The viewport is a tab stop when it scrolls, so name it (aria-label, role="region") */
-  viewportProps?: ScrollAreaPrimitive.Viewport.Props
+  viewportProps?: Omit<ScrollAreaPrimitive.Viewport.Props, "className">
 }) {
   return (
     <ScrollAreaPrimitive.Root
@@ -55,4 +55,4 @@ function ScrollBar({
   )
 }
 
-export { ScrollArea, ScrollBar }
+export { ScrollArea }

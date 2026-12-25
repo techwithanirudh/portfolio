@@ -21,7 +21,6 @@ export const Suggestion = ({
   className,
   suggestion,
   onClick,
-  children,
   ...props
 }: SuggestionProps) => (
   <button
@@ -32,7 +31,5 @@ export const Suggestion = ({
     onClick={() => onClick(suggestion)}
     type='button'
     {...props}
-  >
-    {children ?? suggestion}
-  </button>
+  />
 )

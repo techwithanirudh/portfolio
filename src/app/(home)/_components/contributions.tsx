@@ -92,7 +92,7 @@ const Graph = ({
       {({ activity, dayIndex, weekIndex }) => (
         <ContributionGraphBlock
           activity={activity}
-          className={cn(contributionLevels, 'cursor-pointer')}
+          className='cursor-pointer'
           data-week={weekIndex}
           dayIndex={dayIndex}
           weekIndex={weekIndex}
@@ -100,14 +100,7 @@ const Graph = ({
       )}
     </ContributionGraphCalendar>
     <ContributionGraphFooter>
-      <ContributionGraphTotalCount>
-        {({ totalCount }) => (
-          <div className='text-muted-foreground'>
-            {totalCount.toLocaleString('en')} contributions in the past 365
-            days.
-          </div>
-        )}
-      </ContributionGraphTotalCount>
+      <ContributionGraphTotalCount />
       {action}
       <ContributionGraphLegend>
         {({ level }) => (

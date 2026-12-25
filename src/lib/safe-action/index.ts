@@ -1,7 +1,7 @@
 import { actionClient } from './client'
 import { adminMiddleware, botIdMiddleware, userMiddleware } from './middleware'
 
-export { ActionError, actionClient } from './client'
+export { ActionError } from './client'
 
 export const publicActionClient = actionClient.use(botIdMiddleware)
 

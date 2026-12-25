@@ -8,7 +8,7 @@ import { useAssistantContext } from '@/components/features/assistant/context'
 import { Icons } from '@/components/icons/icons'
 import { scrollToTarget } from '@/lib/scroll-to-target'
 import { claimToolCall } from './run-once'
-import { ToolPendingLine, ToolWarningLine } from './status-line'
+import { ToolDoneLine, ToolPendingLine, ToolWarningLine } from './status-line'
 import type { ToolPart } from './types'
 
 const LOCKED_OVERFLOW = /hidden|clip/
@@ -107,17 +107,11 @@ export function NavigatePart({ part }: { part: ToolPart<'navigate'> }) {
   }
 
   return (
-    <p className='flex items-center gap-2 text-sm'>
-      <Icons.compass
-        aria-hidden
-        className='size-4 shrink-0 text-muted-foreground'
-      />
-      <span>
-        took you to{' '}
-        <Link className='link-underline' href={output.href}>
-          {output.section ? `${output.title}, ${output.section}` : output.title}
-        </Link>
-      </span>
-    </p>
+    <ToolDoneLine icon={Icons.compass}>
+      took you to{' '}
+      <Link className='link-underline' href={output.href}>
+        {output.section ? `${output.title}, ${output.section}` : output.title}
+      </Link>
+    </ToolDoneLine>
   )
 }

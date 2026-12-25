@@ -1,6 +1,6 @@
 'use client'
 
-import { useAssistantContext } from '@/components/features/assistant'
+import { useAssistantContext } from '@/components/features/assistant/context'
 import { SimbaChip } from '@/components/features/assistant/mascot/simba-chip'
 
 export const AskSimbaLink = () => {

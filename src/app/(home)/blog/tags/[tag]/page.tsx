@@ -3,7 +3,6 @@ import { PostIndex } from '@/app/(home)/blog/_components/post-index'
 import { tagPath } from '@/components/features/blog/tag-path'
 import { TagJsonLd } from '@/components/json-ld'
 import { HeroSection } from '@/components/layout/sections/hero'
-import { Wrapper } from '@/components/layout/wrapper'
 import { createMetadata } from '@/lib/metadata'
 import { getPostsByTag, getTags } from '@/lib/source'
 
@@ -13,26 +12,23 @@ interface Props {
   params: Promise<{ tag: string }>
 }
 
-const pluralizePosts = (count: number) =>
-  `${count} ${count === 1 ? 'post' : 'posts'}`
-
 export default async function Page(props: Props) {
   const { tag } = await props.params
   const posts = getPostsByTag(tag)
 
   return (
-    <Wrapper>
+    <>
       <HeroSection
         caption={
           <span className='font-mono text-sm'>
-            {pluralizePosts(posts.length)}
+            {`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
           </span>
         }
         title={tag}
       />
       <PostIndex activeTag={tag} posts={posts} />
       <TagJsonLd tag={tag} />
-    </Wrapper>
+    </>
   )
 }
 

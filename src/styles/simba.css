@@ -35,7 +35,7 @@
 }
 
 /* Motions use the individual transform properties, so they add to the pop's
-   transform, the flip and the look tilt's rotate instead of replacing them */
+   transform and the look tilt's rotate instead of replacing them */
 .simba-rig[data-motion="hop"] .simba-body {
   animation: simba-hop 520ms cubic-bezier(0.3, 0, 0.4, 1) infinite;
 }

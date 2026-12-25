@@ -1,4 +1,4 @@
-import type { TechStackItem } from '@/types'
+import type { TechStackItem } from '@/types/skill'
 
 const base = '/images/tech-stack'
 const stackIcon = (file: string) => `${base}/${file}`

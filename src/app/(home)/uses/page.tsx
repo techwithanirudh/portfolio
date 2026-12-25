@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { AboutPageJsonLd } from '@/components/json-ld'
 import { Section } from '@/components/layout/sections'
 import { HeroSection } from '@/components/layout/sections/hero'
-import { Wrapper } from '@/components/layout/wrapper'
 import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
 import { software } from '@/constants/portfolio/uses'
@@ -20,7 +19,7 @@ export const metadata: Metadata = createMetadata({
 
 export default function UsesPage() {
   return (
-    <Wrapper>
+    <>
       <HeroSection description={description} title={title} />
       <Section>
         <ViewAnimation delay={0.1}>
@@ -28,6 +27,6 @@ export default function UsesPage() {
         </ViewAnimation>
       </Section>
       <AboutPageJsonLd description={description} path={path} title={title} />
-    </Wrapper>
+    </>
   )
 }

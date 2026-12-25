@@ -4,7 +4,7 @@ interface ExperiencePositionItemType {
     start: string
     end?: string
   }
-  employmentType?: string
+  employmentType: string
   id: string
   skills?: string[]
   title: string

@@ -19,12 +19,7 @@ export function UserAvatar({
   const src = user?.image
 
   return (
-    <Avatar
-      className={cn('rounded-md after:rounded-md', className)}
-      key={src}
-      outlined={false}
-      {...props}
-    >
+    <Avatar className={cn('rounded-md', className)} key={src} {...props}>
       <AvatarImage
         alt={name ?? 'Avatar'}
         className='rounded-md'

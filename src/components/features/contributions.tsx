@@ -7,13 +7,11 @@ import {
   eachDayOfInterval,
   formatISO,
   getDay,
-  getMonth,
   nextDay,
   parseISO,
   subWeeks,
 } from 'date-fns'
 import {
-  type CSSProperties,
   createContext,
   Fragment,
   type HTMLAttributes,
@@ -37,26 +35,10 @@ interface MonthLabel {
   weekIndex: number
 }
 
-const MONTH_LABELS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-]
-
 const MAX_LEVEL = 4
 
 interface ContributionGraphContextType {
   blockMargin: number
-  blockRadius: number
   blockSize: number
   data: Activity[]
   fontSize: number
@@ -83,20 +65,16 @@ const useContributionGraph = () => {
 }
 
 const fillHoles = (activities: Activity[]): Activity[] => {
-  if (activities.length === 0) {
-    return []
-  }
-
   const sortedActivities = [...activities].sort((a, b) =>
     a.date.localeCompare(b.date)
   )
 
   const calendar = new Map<string, Activity>(activities.map((a) => [a.date, a]))
 
-  const firstActivity = sortedActivities[0] as Activity
+  const firstActivity = sortedActivities[0]
   const lastActivity = sortedActivities.at(-1)
 
-  if (!lastActivity) {
+  if (!(firstActivity && lastActivity)) {
     return []
   }
 
@@ -106,15 +84,7 @@ const fillHoles = (activities: Activity[]): Activity[] => {
   }).map((day) => {
     const date = formatISO(day, { representation: 'date' })
 
-    if (calendar.has(date)) {
-      return calendar.get(date) as Activity
-    }
-
-    return {
-      count: 0,
-      date,
-      level: 0,
-    }
+    return calendar.get(date) ?? { count: 0, date, level: 0 }
   })
 }
 
@@ -148,28 +118,12 @@ const groupByWeeks = (activities: Activity[]): Week[] => {
 const getMonthLabels = (weeks: Week[]): MonthLabel[] =>
   weeks
     .reduce<MonthLabel[]>((labels, week, weekIndex) => {
-      const firstActivity = week.find((activity) => activity !== undefined)
+      const { date } = week.find(
+        (activity) => activity !== undefined
+      ) as Activity
+      const month = parseISO(date).toLocaleString('en-US', { month: 'short' })
 
-      if (!firstActivity) {
-        throw new Error(
-          `Unexpected error: Week ${weekIndex + 1} is empty: [${week}].`
-        )
-      }
-
-      const month = MONTH_LABELS[getMonth(parseISO(firstActivity.date))]
-
-      if (!month) {
-        const monthName = new Date(firstActivity.date).toLocaleString('en-US', {
-          month: 'short',
-        })
-        throw new Error(
-          `Unexpected error: undefined month label for ${monthName}.`
-        )
-      }
-
-      const prevLabel = labels.at(-1)
-
-      if (weekIndex === 0 || !prevLabel || prevLabel.label !== month) {
+      if (labels.at(-1)?.label !== month) {
         return labels.concat({ label: month, weekIndex })
       }
 
@@ -192,24 +146,20 @@ const getMonthLabels = (weeks: Week[]): MonthLabel[] =>
 
 interface ContributionGraphProps extends HTMLAttributes<HTMLDivElement> {
   blockMargin?: number
-  blockRadius?: number
   blockSize?: number
   children: ReactNode
   className?: string
   data: Activity[]
   fontSize?: number
-  style?: CSSProperties
   totalCount?: number
 }
 
 export const ContributionGraph = ({
   data,
   blockMargin = 4,
-  blockRadius = 2,
   blockSize = 12,
   fontSize = 14,
-  style = {},
-  totalCount: totalCountProp = undefined,
+  totalCount: totalCountProp,
   className,
   children,
   ...props
@@ -219,9 +169,7 @@ export const ContributionGraph = ({
   const labelHeight = fontSize + 8
 
   const totalCount =
-    typeof totalCountProp === 'number'
-      ? totalCountProp
-      : data.reduce((sum, activity) => sum + activity.count, 0)
+    totalCountProp ?? data.reduce((sum, activity) => sum + activity.count, 0)
 
   const width = weeks.length * (blockSize + blockMargin) - blockMargin
   const height = labelHeight + (blockSize + blockMargin) * 7 - blockMargin
@@ -229,7 +177,6 @@ export const ContributionGraph = ({
   const contextValue = useMemo(
     () => ({
       blockMargin,
-      blockRadius,
       blockSize,
       data,
       fontSize,
@@ -241,7 +188,6 @@ export const ContributionGraph = ({
     }),
     [
       blockMargin,
-      blockRadius,
       blockSize,
       data,
       fontSize,
@@ -261,7 +207,7 @@ export const ContributionGraph = ({
     <ContributionGraphContext.Provider value={contextValue}>
       <div
         className={cn('flex w-max max-w-full flex-col gap-2', className)}
-        style={{ fontSize, ...style }}
+        style={{ fontSize }}
         {...props}
       >
         {children}
@@ -283,8 +229,7 @@ export const ContributionGraphBlock = ({
   className,
   ...props
 }: ContributionGraphBlockProps) => {
-  const { blockSize, blockMargin, blockRadius, labelHeight } =
-    useContributionGraph()
+  const { blockSize, blockMargin, labelHeight } = useContributionGraph()
 
   if (activity.level < 0 || activity.level > MAX_LEVEL) {
     throw new RangeError(
@@ -299,8 +244,8 @@ export const ContributionGraphBlock = ({
       data-date={activity.date}
       data-level={activity.level}
       height={blockSize}
-      rx={blockRadius}
-      ry={blockRadius}
+      rx={2}
+      ry={2}
       width={blockSize}
       x={(blockSize + blockMargin) * weekIndex}
       y={labelHeight + (blockSize + blockMargin) * dayIndex}
@@ -317,12 +262,10 @@ interface ContributionGraphCalendarProps
     weekIndex: number
   }) => ReactNode
   className?: string
-  hideMonthLabels?: boolean
   title?: string
 }
 
 export const ContributionGraphCalendar = ({
-  hideMonthLabels = false,
   title = 'Contribution graph',
   className,
   children,
@@ -345,22 +288,20 @@ export const ContributionGraphCalendar = ({
         width={width}
       >
         <title>{title}</title>
-        {!hideMonthLabels && (
-          <g
-            className='fill-current selection:fill-selection-foreground'
-            data-slot='month-labels'
-          >
-            {monthLabels.map(({ label, weekIndex }) => (
-              <text
-                dominantBaseline='hanging'
-                key={weekIndex}
-                x={(blockSize + blockMargin) * weekIndex}
-              >
-                {label}
-              </text>
-            ))}
-          </g>
-        )}
+        <g
+          className='fill-current selection:fill-selection-foreground'
+          data-slot='month-labels'
+        >
+          {monthLabels.map(({ label, weekIndex }) => (
+            <text
+              dominantBaseline='hanging'
+              key={weekIndex}
+              x={(blockSize + blockMargin) * weekIndex}
+            >
+              {label}
+            </text>
+          ))}
+        </g>
         {weeks.map((week, weekIndex) =>
           week.map((activity, dayIndex) => {
             if (!activity) {
@@ -394,13 +335,13 @@ export const ContributionGraphFooter = ({
   />
 )
 
-export const ContributionGraphTotalCount = ({
-  children,
-}: {
-  children: (props: { totalCount: number }) => ReactNode
-}) => {
+export const ContributionGraphTotalCount = () => {
   const { totalCount } = useContributionGraph()
-  return <>{children({ totalCount })}</>
+  return (
+    <div className='text-muted-foreground'>
+      {totalCount.toLocaleString('en')} contributions in the past 365 days.
+    </div>
+  )
 }
 
 interface ContributionGraphLegendProps

@@ -5,8 +5,8 @@ import type { Activity } from '@/components/features/contributions'
 import { experiences } from '@/constants/portfolio/experiences'
 import { testimonials } from '@/constants/portfolio/testimonials'
 import type { BlogPage, ProjectPage } from '@/lib/source'
-import type { Testimonial } from '@/types'
 import type { ExperienceItemType } from '@/types/experience'
+import type { Testimonial } from '@/types/testimonial'
 
 /** Props name items by slug or id only; no prop carries content */
 export const portfolioCatalog = defineCatalog(schema, {

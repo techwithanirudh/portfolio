@@ -1,6 +1,6 @@
 import { Icons } from '@/components/icons/icons'
 import { socials } from '@/constants/navigation'
-import { pages } from '@/constants/pages'
+import { pages, sectionIds } from '@/constants/pages'
 import type { CommandGroup, CommandItem, CommandKind } from '@/types/search'
 
 export const commands: CommandGroup[] = [
@@ -17,7 +17,7 @@ export const commands: CommandGroup[] = [
         icon: <Icons.experience className='size-4' />,
         kind: 'page',
         title: 'Experience',
-        url: `${pages.about.path}#experience`,
+        url: `${pages.about.path}#${sectionIds.experience}`,
       },
       {
         icon: <Icons.download className='size-4' />,

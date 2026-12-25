@@ -1,5 +1,5 @@
 import { TestimonialAuthor } from '@/components/features/testimonial-author'
-import type { Testimonial } from '@/types'
+import type { Testimonial } from '@/types/testimonial'
 
 export const TestimonialQuote = ({
   testimonial,

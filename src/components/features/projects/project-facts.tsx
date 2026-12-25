@@ -18,7 +18,6 @@ export const ProjectFacts = ({ page }: { page: ProjectPage }) => {
       label: 'Website',
       value: (
         <PreviewButton
-          className='max-w-full'
           href={website}
           icon={<Icons.globe className='size-4' />}
           label={hostname(website)}
@@ -32,7 +31,6 @@ export const ProjectFacts = ({ page }: { page: ProjectPage }) => {
       label: 'Source',
       value: (
         <PreviewButton
-          className='max-w-full'
           href={github}
           icon={<Icons.github className='size-4' />}
           label={repository(github)}

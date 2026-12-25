@@ -166,7 +166,7 @@ function TimelineRow({
           {variant === 'full' && (
             <span className='block font-mono text-[13px] md:inline'>
               <span className='hidden md:inline'> · </span>
-              {position.employmentType ?? 'Research'}
+              {position.employmentType}
             </span>
           )}
         </p>

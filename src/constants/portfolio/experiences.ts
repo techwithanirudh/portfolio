@@ -65,6 +65,7 @@ export const experiences: ExperienceItemType[] = [
         description:
           'Co-authored a research paper on [privacy challenges for autonomous vehicles](https://osf.io/preprints/osf/mtfpy_v1).',
         employmentPeriod: { end: '05.2022', start: '04.2022' },
+        employmentType: 'Research',
         id: '1',
         skills: ['Research', 'Autonomous Vehicles', 'Privacy Engineering'],
         title: 'Research Collaboration',

@@ -185,16 +185,12 @@ export default function SearchDialog({
 
   const navigateToUrl = (url: string) => {
     const hashIndex = url.indexOf('#')
-    const hash = hashIndex === -1 ? null : url.slice(hashIndex)
+    const hash = hashIndex === -1 ? null : url.slice(hashIndex + 1)
     const sameRouteTarget = hash
-      ? document.querySelector<HTMLElement>(hash)
+      ? document.getElementById(decodeURIComponent(hash))
       : null
 
     router.push(url)
-
-    if (!hash) {
-      return
-    }
 
     if (sameRouteTarget) {
       scrollToTarget(lenis, sameRouteTarget)

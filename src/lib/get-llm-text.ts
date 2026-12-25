@@ -1,5 +1,5 @@
-import { format } from 'date-fns'
 import { githubBranch, githubRepo, githubUser } from '@/constants/config'
+import { formatLongDate } from '@/lib/format-date'
 import type { BlogPage, ProjectPage } from '@/lib/source'
 
 type ContentPage = BlogPage | ProjectPage
@@ -44,7 +44,7 @@ ${page.data.description ?? ''}
 
 ${processed}
 
-${page.data.lastModified ? `Last updated on ${format(page.data.lastModified, 'MMMM d, yyyy')}` : ''}`
+${page.data.lastModified ? `Last updated on ${formatLongDate(page.data.lastModified)}` : ''}`
 }
 
 export function getBlogLLMText(page: BlogPage, options: LLMTextOptions = {}) {

@@ -5,7 +5,6 @@ import {
   SplitSectionContent,
   SplitSectionSidebar,
 } from '@/components/layout/sections/split'
-import { Wrapper } from '@/components/layout/wrapper'
 import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
@@ -15,7 +14,7 @@ import { Hero } from './_components/hero'
 
 export default function Contact(): React.ReactElement {
   return (
-    <Wrapper>
+    <>
       <SplitSection>
         <SplitSectionSidebar className='px-6 py-14 xl:py-20'>
           <ViewAnimation>
@@ -35,7 +34,7 @@ export default function Contact(): React.ReactElement {
         path={pages.contact.path}
         title={pages.contact.title}
       />
-    </Wrapper>
+    </>
   )
 }
 

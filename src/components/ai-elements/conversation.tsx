@@ -1,6 +1,6 @@
 'use client'
 
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import { StickToBottom, useStickToBottomContext } from 'use-stick-to-bottom'
 import { Icons } from '@/components/icons/icons'
 import { Button } from '@/components/ui/button'
@@ -32,18 +32,10 @@ export const ConversationContent = ({
   />
 )
 
-type ConversationEmptyStateProps = ComponentProps<'div'> & {
-  title?: string
-  description?: ReactNode
-  icon?: ReactNode
-}
+type ConversationEmptyStateProps = ComponentProps<'div'>
 
 export const ConversationEmptyState = ({
   className,
-  title,
-  description,
-  icon,
-  children,
   ...props
 }: ConversationEmptyStateProps) => (
   <div
@@ -52,17 +44,7 @@ export const ConversationEmptyState = ({
       className
     )}
     {...props}
-  >
-    {children ?? (
-      <>
-        {icon}
-        {title ? (
-          <h3 className='font-medium text-foreground text-sm'>{title}</h3>
-        ) : null}
-        {description ? <p>{description}</p> : null}
-      </>
-    )}
-  </div>
+  />
 )
 
 type ConversationScrollButtonProps = ComponentProps<typeof Button>

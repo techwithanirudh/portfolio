@@ -1,15 +1,14 @@
 'use client'
 
 import { useAssistantContext } from './context'
-import { useMascot } from './mascot'
-import { useGutterSpot, useTriggerAway } from './mascot/presence'
+import { useTriggerSpot } from './mascot/presence'
+import { useMascot } from './mascot/provider'
 import { MascotSprite } from './mascot/sprite'
 
 export function AssistantTrigger() {
   const { expanded, open, setOpen } = useAssistantContext()
   const mascot = useMascot()
-  const gutter = useGutterSpot({ expanded, open })
-  const away = useTriggerAway({ expanded, open }) && !gutter
+  const { away, gutter } = useTriggerSpot({ expanded, open })
 
   if (!mascot) {
     return null

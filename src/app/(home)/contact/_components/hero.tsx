@@ -14,7 +14,6 @@ import { staggerDelay } from '@/lib/stagger'
 export const Hero = () => (
   <div className='flex flex-col gap-2'>
     <SectionHeader
-      align='left'
       as='h1'
       description={contactIntro}
       title={

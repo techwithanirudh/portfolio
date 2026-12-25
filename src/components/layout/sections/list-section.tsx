@@ -5,7 +5,6 @@ import { SectionMoreLink } from './more-link'
 
 interface ListSectionProps {
   children: ReactNode
-  description?: ReactNode
   id?: string
   more?: { delay?: number; href: string; label: ReactNode }
   title: ReactNode
@@ -13,19 +12,13 @@ interface ListSectionProps {
 
 export const ListSection = ({
   children,
-  description,
   id,
   more,
   title,
 }: ListSectionProps) => (
   <Section className='relative w-full pt-12' id={id}>
     <div className='flex flex-col gap-12'>
-      <SectionHeader
-        align='left'
-        className='px-6'
-        description={description}
-        title={title}
-      />
+      <SectionHeader className='px-6' title={title} />
       <div>
         {children}
         {more && (

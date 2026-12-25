@@ -101,7 +101,7 @@ export function MenuPanel({
           <Icons.pawPrint />
           Ask Simba
         </button>
-        <ThemeToggle mode='light-dark-system' variant='grid' />
+        <ThemeToggle variant='grid' />
       </div>
     </DialogPrimitive.Popup>
   )

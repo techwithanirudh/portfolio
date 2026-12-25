@@ -1,5 +1,3 @@
-'use client'
-
 import Link from 'next/link'
 import { ViewTransition } from 'react'
 import { BlurImage } from '@/components/blur-image'
@@ -7,7 +5,6 @@ import { Icons } from '@/components/icons/icons'
 import { SearchRedirectInput } from '@/components/search-redirect-input'
 import { ViewAnimation } from '@/components/view-animation'
 import { staggerDelay } from '@/lib/stagger'
-import { cn } from '@/lib/utils'
 import { projectTransitionName, projectTransitionShare } from './transition'
 
 interface ProjectIndexItem {
@@ -22,19 +19,8 @@ interface ProjectIndexItem {
   year: number
 }
 
-const Cover = ({
-  className,
-  project,
-}: {
-  className?: string
-  project: ProjectIndexItem
-}) => (
-  <div
-    className={cn(
-      'relative aspect-video w-full overflow-hidden rounded-md bg-muted/60 outline outline-black/10 -outline-offset-1 dark:outline-white/10',
-      className
-    )}
-  >
+const Cover = ({ project }: { project: ProjectIndexItem }) => (
+  <div className='relative aspect-video w-full overflow-hidden rounded-md bg-muted/60 outline outline-black/10 -outline-offset-1 dark:outline-white/10'>
     {project.image && (
       <ViewTransition
         name={projectTransitionName(project.slug, 'image')}

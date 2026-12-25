@@ -1,8 +1,9 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared'
 import { githubUrl } from './config/github'
 
-export const owner = 'Anirudh Sriram'
-export const title = owner
+export const firstName = 'Anirudh'
+export const lastName = 'Sriram'
+export const owner = `${firstName} ${lastName}`
 export const brandName = 'imanirudh'
 export const xHandle = 'AnirudhWith'
 export const email = 'hello@imanirudh.com'

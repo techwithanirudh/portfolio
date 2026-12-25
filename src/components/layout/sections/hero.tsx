@@ -1,17 +1,12 @@
-import { Children, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Section } from '@/components/layout/sections'
 import { ViewAnimation } from '@/components/view-animation'
-import { staggerDelay } from '@/lib/stagger'
 import { cn } from '@/lib/utils'
 
 type HeroProps = {
   action?: ReactNode
   caption?: ReactNode
-  children?: ReactNode
-  className?: string
   description?: ReactNode
-  image?: ReactNode
-  sectionClassName?: string
 } & (
   | { heading?: never; title: ReactNode }
   /** Replaces the h1, styled with heroTitleClassName (the about hero's bonk chip) */
@@ -25,23 +20,13 @@ export const TitleDot = () => <span className='text-primary'>.</span>
 
 export const HeroSection = ({
   action,
-  image,
   caption,
   heading,
   title,
   description,
-  children,
-  className,
-  sectionClassName,
 }: HeroProps) => (
-  <Section className={cn('px-6 sm:p-4', sectionClassName)}>
-    <div
-      className={cn(
-        'flex flex-col items-start justify-center gap-4 py-12 sm:py-6 lg:px-2 lg:py-12',
-        className
-      )}
-    >
-      {image && <ViewAnimation>{image}</ViewAnimation>}
+  <Section className='px-6 sm:p-4'>
+    <div className='flex flex-col items-start justify-center gap-4 py-12 sm:py-6 lg:px-2 lg:py-12'>
       <div className='flex w-full flex-col gap-2 sm:gap-4'>
         {caption && (
           <ViewAnimation>
@@ -73,9 +58,6 @@ export const HeroSection = ({
           </ViewAnimation>
         )}
       </div>
-      {Children.map(children, (child, index) => (
-        <ViewAnimation delay={staggerDelay(index, 0.1)}>{child}</ViewAnimation>
-      ))}
     </div>
   </Section>
 )

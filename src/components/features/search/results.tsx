@@ -17,10 +17,7 @@ import type { SearchTagGroup } from '@/types/search/results'
 function rehypeCustomElements() {
   return (tree: Root) => {
     visit(tree, 'element', (node: Element) => {
-      if (
-        typeof document !== 'undefined' &&
-        document.createElement(node.tagName) instanceof HTMLUnknownElement
-      ) {
+      if (document.createElement(node.tagName) instanceof HTMLUnknownElement) {
         node.tagName = 'span'
       }
     })

@@ -6,7 +6,6 @@ export type Motion = 'hop'
 
 export type Pose =
   | {
-      flip?: boolean
       motion?: Motion
       /** He eases onto this sprite with a soft squash instead of the pop */
       settle?: boolean

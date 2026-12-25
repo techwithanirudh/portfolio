@@ -2,16 +2,17 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import type { ComponentProps } from 'react'
+import type { ReactNode } from 'react'
 import { isActive } from '@/lib/is-active'
 import { cn } from '@/lib/utils'
 
 export const ActiveLink = ({
   href,
   children,
-  className,
-  ...props
-}: ComponentProps<typeof Link> & { href: string }) => {
+}: {
+  href: string
+  children: ReactNode
+}) => {
   const pathname = usePathname()
   const active = isActive(href, pathname, { nested: false })
 
@@ -20,11 +21,9 @@ export const ActiveLink = ({
       className={cn(
         'text-muted-foreground text-sm transition-colors',
         'hover:text-foreground',
-        active && 'font-medium text-foreground',
-        className
+        active && 'font-medium text-foreground'
       )}
       href={href}
-      {...props}
     >
       {children}
     </Link>

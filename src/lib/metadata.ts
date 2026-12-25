@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import {
   description as homeDescription,
   owner,
-  title,
   xHandle,
 } from '@/constants/site'
 import { env } from '@/env'
@@ -57,7 +56,7 @@ export function createMetadata(override: Metadata): Metadata {
       description: override.description ?? undefined,
       images: defaultImage,
       locale: 'en_US',
-      siteName: title,
+      siteName: owner,
       title: override.title ?? undefined,
       type: 'website',
       url: baseUrl.href,

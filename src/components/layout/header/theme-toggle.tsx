@@ -38,12 +38,6 @@ const gridItemVariants = cva(
   }
 )
 
-const lightDarkActive = {
-  dark: 'dark:bg-accent dark:text-accent-foreground',
-  light:
-    'bg-accent text-accent-foreground dark:bg-transparent dark:text-muted-foreground',
-} as const
-
 const subscribeNoop = () => () => undefined
 
 const themeOptions = [
@@ -57,12 +51,9 @@ const shouldSkipViewTransitionForBrowserTint = () =>
 
 export function ThemeToggle({
   className,
-  mode = 'light-dark',
   variant = 'pill',
 }: {
   className?: string
-  mode?: 'light-dark' | 'light-dark-system'
-  /** `grid` only applies to `light-dark-system` */
   variant?: 'pill' | 'grid'
 }) {
   const { resolvedTheme, setTheme, theme } = useTheme()
@@ -104,37 +95,6 @@ export function ThemeToggle({
     'inline-flex items-center rounded-lg border bg-background p-1 transition-[scale] duration-150 ease-out-strong active:scale-96',
     className
   )
-
-  if (mode === 'light-dark') {
-    return (
-      <button
-        aria-label='Toggle theme'
-        className={cn(
-          container,
-          'relative after:absolute after:inset-x-0 after:-inset-y-0.5'
-        )}
-        data-sound-press='off'
-        data-theme-toggle=''
-        onClick={() =>
-          handleChangeTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
-        }
-        type='button'
-      >
-        {themeOptions
-          .filter((option) => option.value !== 'system')
-          .map(({ Icon, value }) => (
-            <Icon
-              className={cn(
-                itemVariants({ active: false }),
-                lightDarkActive[value]
-              )}
-              fill='currentColor'
-              key={value}
-            />
-          ))}
-      </button>
-    )
-  }
 
   const value = mounted ? theme : null
 

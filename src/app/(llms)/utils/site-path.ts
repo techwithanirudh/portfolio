@@ -3,7 +3,6 @@ import { getBlogLLMText, getProjectLLMText } from '@/lib/get-llm-text'
 import { baseUrl } from '@/lib/metadata'
 import { blogSource, projectSource } from '@/lib/source'
 import { getAboutText } from './about'
-import { getCommitHistoryText } from './github-commits'
 import { markdownPages } from './markdown-pages'
 import { getProfileFactsText } from './profile'
 import { getSitePages, LEADING_HASH, type SitePage } from './site-pages'
@@ -64,7 +63,6 @@ export const resolveNavigation = (
   target: string
 ): z.infer<typeof navigateOutputSchema> => {
   const sitePath = parseSitePath(target)
-  const pages = getSitePages()
 
   if (!sitePath) {
     return {
@@ -84,6 +82,7 @@ export const resolveNavigation = (
     }
   }
 
+  const pages = getSitePages()
   const page = pages.find((entry) => entry.path === path)
 
   if (!page) {
@@ -117,10 +116,7 @@ export const resolveNavigation = (
 }
 
 export const getAboutMarkdown = async () =>
-  [getProfileFactsText(), getAboutText(), await getCommitHistoryText()]
-    .filter(Boolean)
-    .join('\n')
-    .trim()
+  [getProfileFactsText(), await getAboutText()].join('\n').trim()
 
 /** The markdown the .md or .mdx route serves for a site path like "about" or "blog/hello-world" */
 export const getPageMarkdown = async (target: string) => {

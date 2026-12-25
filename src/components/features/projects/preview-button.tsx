@@ -5,23 +5,17 @@ import { getLinkPreviewImage } from '@/lib/link-preview'
 import { cn } from '@/lib/utils'
 
 interface PreviewButtonProps {
-  className?: string
   href: string
-  icon?: ReactNode
+  icon: ReactNode
   label: string
 }
 
-export function PreviewButton({
-  className,
-  href,
-  icon,
-  label,
-}: PreviewButtonProps) {
+export function PreviewButton({ href, icon, label }: PreviewButtonProps) {
   return (
     <PreviewLink
       className={cn(
         buttonVariants({ size: 'sm', variant: 'secondary' }),
-        className
+        'max-w-full'
       )}
       href={href}
       preview={getLinkPreviewImage(href)}

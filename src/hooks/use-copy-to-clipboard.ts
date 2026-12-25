@@ -8,13 +8,11 @@ export type CopyState = 'idle' | 'done' | 'error'
 interface UseCopyToClipboardOptions {
   onCopyError?: (error: Error) => void
   onCopySuccess?: (text: string) => void
-  resetDelay?: number
 }
 
 export function useCopyToClipboard({
   onCopySuccess,
   onCopyError,
-  resetDelay = 1500,
 }: UseCopyToClipboardOptions = {}) {
   const [state, setState] = useState<CopyState>('idle')
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -30,19 +28,18 @@ export function useCopyToClipboard({
 
   const { trigger: haptic } = useWebHaptics()
 
-  const copy = async (text: string | (() => string)) => {
+  const copy = async (text: string) => {
     if (resetTimeoutRef.current) {
       clearTimeout(resetTimeoutRef.current)
     }
 
     try {
-      const finalText = typeof text === 'function' ? text() : text
-      await navigator.clipboard.writeText(finalText)
+      await navigator.clipboard.writeText(text)
 
       setState('done')
       haptic('success')
 
-      onCopySuccess?.(finalText)
+      onCopySuccess?.(text)
     } catch (error) {
       setState('error')
       haptic('error')
@@ -51,7 +48,7 @@ export function useCopyToClipboard({
     } finally {
       resetTimeoutRef.current = setTimeout(() => {
         setState('idle')
-      }, resetDelay)
+      }, 1500)
     }
   }
 

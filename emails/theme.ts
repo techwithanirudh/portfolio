@@ -20,13 +20,10 @@ export const darkColors = {
 } as const
 
 export const fonts = {
-  hand: "Caveat, 'Comic Sans MS', cursive",
   sans: 'Geist, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif',
 } as const
 
 export const webFonts = {
-  caveat:
-    'https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYYiAzcPA.woff2',
   geist: 'https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFWNOITd.woff2',
 } as const
 
@@ -34,8 +31,6 @@ export const radius = {
   button: '6px',
   card: '8px',
 } as const
-
-export const contentWidth = 536
 
 const dashed = `1px dashed ${colors.border}`
 
@@ -127,14 +122,7 @@ export const styles = {
   },
 } satisfies Record<string, CSSProperties>
 
-/** react-email's Font sets `* { font-family }`, so Caveat is declared here and applied inline */
 export const headCss = `
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 400 700;
-  src: url(${webFonts.caveat}) format('woff2');
-}
 :root { color-scheme: light dark; supported-color-schemes: light dark; }
 @media (prefers-color-scheme: dark) {
   /* Inline styles win over a stylesheet, hence !important; Body puts its background on an inner td */

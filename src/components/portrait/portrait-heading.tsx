@@ -19,10 +19,7 @@ export function PortraitHeading({
   return (
     <div className='grid *:col-start-1 *:row-start-1'>
       <h1 className={className}>
-        {before}{' '}
-        <span className='relative inline-block'>
-          <span className={cn(inlineChipClassName, 'invisible')} />
-        </span>{' '}
+        {before} <span className={cn(inlineChipClassName, 'invisible')} />{' '}
         {after}
       </h1>
       <div className={cn(className, 'pointer-events-none invisible')}>

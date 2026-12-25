@@ -57,14 +57,13 @@ export const getGitHubRepoUrl = ({
 
 export const getGitHubRepoDetails = unstable_cache(
   async (input: GitHubRepoInput): Promise<GitHubRepoDetails> => {
-    const parsed = parseGitHubRepoInput(input)
     const response = await octokit.repos.get({
-      owner: parsed.owner,
-      repo: parsed.repo,
+      owner: input.owner,
+      repo: input.repo,
     })
 
     return {
-      branch: parsed.branch,
+      branch: input.branch,
       defaultBranch: response.data.default_branch,
       description: response.data.description,
       forks: response.data.forks_count,
@@ -73,12 +72,12 @@ export const getGitHubRepoDetails = unstable_cache(
       license: response.data.license?.spdx_id ?? null,
       name: response.data.full_name,
       openIssues: response.data.open_issues_count,
-      owner: parsed.owner,
+      owner: input.owner,
       pushedAt: response.data.pushed_at,
-      repo: parsed.repo,
+      repo: input.repo,
       stars: response.data.stargazers_count,
       topics: response.data.topics ?? [],
-      url: parsed.branch ? getGitHubRepoUrl(parsed) : response.data.html_url,
+      url: input.branch ? getGitHubRepoUrl(input) : response.data.html_url,
       visibility: response.data.visibility ?? 'public',
       watchers: response.data.watchers_count,
     }

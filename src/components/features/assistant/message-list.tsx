@@ -164,10 +164,9 @@ export function MessageList({
   status: ChatStatus
 }) {
   const isBusy = isChatBusy(status)
-  const isAwaitingReply =
-    status === 'submitted' && allMessages.at(-1)?.role === 'user'
-  const isFailed = status === 'error'
   const lastMessage = allMessages.at(-1)
+  const isAwaitingReply = status === 'submitted' && lastMessage?.role === 'user'
+  const isFailed = status === 'error'
   const messages =
     isFailed &&
     lastMessage?.role === 'assistant' &&
@@ -229,7 +228,7 @@ export function MessageList({
 
 const contactFormStatus = (part: ToolPart<'showContactForm'>) => {
   if (part.state === 'output-available') {
-    return part.output?.success ? 'sent' : 'canceled'
+    return part.output.success ? 'sent' : 'canceled'
   }
   if (part.state === 'input-available') {
     return 'waiting on you'
@@ -242,7 +241,7 @@ const contactFormStatus = (part: ToolPart<'showContactForm'>) => {
 function ContactFormBody({ part }: { part: ToolPart<'showContactForm'> }) {
   if (part.state === 'output-available') {
     const { output } = part
-    return output?.success && output.name && output.email && output.message ? (
+    return output.success && output.name && output.email && output.message ? (
       <ContactFormSent
         data={{
           email: output.email,
@@ -258,10 +257,7 @@ function ContactFormBody({ part }: { part: ToolPart<'showContactForm'> }) {
     return <ContactFormSkeleton />
   }
   return (
-    <ContactForm
-      prefill={part.input?.prefill ?? undefined}
-      toolCallId={part.toolCallId}
-    />
+    <ContactForm prefill={part.input.prefill} toolCallId={part.toolCallId} />
   )
 }
 

@@ -13,13 +13,6 @@ import {
   getGitHubRepoUrl,
   parseGitHubRepoInput,
 } from '@/lib/github-repo'
-import { cn } from '@/lib/utils'
-
-interface GithubRepoProps {
-  className?: string
-  label?: string
-  repo: GitHubRepoInput
-}
 
 const compactNumber = new Intl.NumberFormat('en', {
   maximumFractionDigits: 1,
@@ -65,21 +58,11 @@ function RepoStat({
 const repoLinkClassName =
   'not-prose link-underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-function GithubRepoFallback({
-  className,
-  repo,
-}: {
-  className?: string
-  repo: GitHubRepoInput
-}) {
+function GithubRepoFallback({ repo }: { repo: GitHubRepoInput }) {
   const href = getGitHubRepoUrl(repo)
 
   return (
-    <a
-      className={cn(repoLinkClassName, className)}
-      href={href}
-      {...externalLinkProps}
-    >
+    <a className={repoLinkClassName} href={href} {...externalLinkProps}>
       <Icons.github className='size-4 shrink-0 text-muted-foreground' />
       <span>
         {repo.owner}/{repo.repo}
@@ -88,7 +71,7 @@ function GithubRepoFallback({
   )
 }
 
-export async function GithubRepo({ className, label, repo }: GithubRepoProps) {
+export async function GithubRepo({ repo }: { repo: GitHubRepoInput }) {
   const parsed = parseGitHubRepoInput(repo)
   const details = await getGitHubRepoDetails(parsed).catch((error: unknown) => {
     console.error(
@@ -99,12 +82,11 @@ export async function GithubRepo({ className, label, repo }: GithubRepoProps) {
   })
 
   if (!details) {
-    return <GithubRepoFallback className={className} repo={parsed} />
+    return <GithubRepoFallback repo={parsed} />
   }
 
   const branch = details.branch ?? details.defaultBranch
   const visibleTopics = details.topics.slice(0, 3)
-  const linkLabel = label ?? details.name
 
   return (
     <HoverCard>
@@ -113,14 +95,14 @@ export async function GithubRepo({ className, label, repo }: GithubRepoProps) {
         delay={120}
         render={
           <a
-            className={cn(repoLinkClassName, className)}
+            className={repoLinkClassName}
             href={details.url}
             {...externalLinkProps}
           />
         }
       >
         <Icons.github className='size-4 shrink-0 text-muted-foreground' />
-        <span>{linkLabel}</span>
+        <span>{details.name}</span>
       </HoverCardTrigger>
       <HoverCardContent className='not-prose w-96 max-w-[calc(100vw-2rem)] border-dashed p-0 shadow-black/5 shadow-lg dark:shadow-black/20'>
         <div className='flex flex-col bg-card/60'>

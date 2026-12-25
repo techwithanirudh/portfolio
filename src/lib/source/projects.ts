@@ -1,6 +1,7 @@
 import { projects } from 'fumadocs-mdx:collections/server'
 import { loader } from 'fumadocs-core/source'
 import { toFumadocsSource } from 'fumadocs-mdx/runtime/server'
+import { getAdjacent } from './adjacent'
 
 export const projectSource = loader(toFumadocsSource(projects, []), {
   baseUrl: '/projects',
@@ -32,17 +33,8 @@ export const getSortedProjects = () =>
   })
 
 /** The projects before and after this one in the list, wrapping at the ends */
-export const getAdjacentProjects = (page: ProjectPage) => {
-  const projects = getSortedProjects()
-  const index = projects.findIndex((project) => project.url === page.url)
-  const at = (offset: number) => {
-    const project =
-      projects[(index + offset + projects.length) % projects.length]
-    return project && project.url !== page.url ? project : undefined
-  }
-
-  return { next: at(1), previous: at(-1) }
-}
+export const getAdjacentProjects = (page: ProjectPage) =>
+  getAdjacent(getSortedProjects(), page)
 
 export const getProjectYear = (page: ProjectPage) =>
   page.data.date.getUTCFullYear()

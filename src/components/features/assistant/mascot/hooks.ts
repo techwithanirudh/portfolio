@@ -3,9 +3,10 @@
 import { type ChatStatus, getToolName, isToolUIPart } from 'ai'
 import { useEffect, useRef } from 'react'
 import type { ChatUIMessage } from '@/lib/ai/chat/types'
+import { isChatBusy } from '../chat-context'
 import { type AnimationName, animations, toolAnimations } from './constants'
 import type { SimbaController } from './controller'
-import { useGutterSpot, usePageSimba, useTriggerAway } from './presence'
+import { usePageSimba, useTriggerSpot } from './presence'
 
 const NAP_AFTER_MS = 60_000
 
@@ -119,8 +120,7 @@ export function useMascotPanel({
   status: ChatStatus
 }) {
   const activity = activityFor(open, status, messages)
-  const gutter = useGutterSpot({ expanded, open })
-  const away = useTriggerAway({ expanded, open }) && !gutter
+  const { away } = useTriggerSpot({ expanded, open })
 
   const synced = useRef<{ activity: AnimationName | null; open: boolean }>(null)
   useEffect(() => {
@@ -140,6 +140,5 @@ export function useMascotPanel({
   }, [activity, away, mascot, open])
 
   const pageSimba = usePageSimba()
-  const busy = status === 'submitted' || status === 'streaming'
-  useNap(mascot, !(open || busy || pageSimba))
+  useNap(mascot, !(open || isChatBusy(status) || pageSimba))
 }

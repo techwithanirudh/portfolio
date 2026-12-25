@@ -8,7 +8,7 @@ import { ViewAnimation } from '@/components/view-animation'
 import { sectionIds } from '@/constants/pages'
 import { story } from '@/constants/portfolio/story'
 import { cn } from '@/lib/utils'
-import type { StoryChapter } from '@/types'
+import type { StoryChapter } from '@/types/story'
 
 import { ShadowBox } from './shadow-box'
 import { StoryTrack } from './story-track'
@@ -56,11 +56,7 @@ function ChapterRow({
           !chapter.photo && 'max-lg:hidden'
         )}
       >
-        <Snapshot
-          chapter={chapter}
-          eager={index === 0}
-          tilt={photoLeft ? -8 : 8}
-        />
+        <Snapshot chapter={chapter} eager={index === 0} photoLeft={photoLeft} />
       </ViewAnimation>
 
       <ViewAnimation
@@ -94,19 +90,19 @@ function ChapterRow({
 
 function Snapshot({
   chapter,
-  eager = false,
-  tilt,
+  eager,
+  photoLeft,
 }: {
   chapter: StoryChapter
-  eager?: boolean
-  tilt: number
+  eager: boolean
+  photoLeft: boolean
 }) {
   const { photo } = chapter
 
   if (!photo) {
     const Icon = chapter.icon ? Icons[chapter.icon] : null
     return (
-      <ShadowBox height={278} width={188}>
+      <ShadowBox>
         {Icon ? <Icon className='size-8 text-muted-foreground/60' /> : null}
       </ShadowBox>
     )
@@ -114,12 +110,12 @@ function Snapshot({
 
   return (
     <div className='relative w-fit'>
-      <ShadowBox height={278} label={photo.caption} width={188} />
+      <ShadowBox label={photo.caption} />
       <div
         className={cn(
           'absolute top-1 left-1 h-[270px] w-[180px] overflow-hidden rounded-xl shadow-black/15 shadow-lg dark:shadow-black/50',
           'motion-reduce:transition-none lg:transition-transform lg:duration-300 lg:ease-out lg:group-data-reached/chapter:rotate-0 lg:hover:rotate-0',
-          tilt < 0 ? 'lg:-rotate-8' : 'lg:rotate-8',
+          photoLeft ? 'lg:-rotate-8' : 'lg:rotate-8',
           photo.contain && 'bg-white',
           photo.letterbox
         )}

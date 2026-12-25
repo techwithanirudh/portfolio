@@ -1,3 +1,4 @@
+import { tagPath } from '@/components/features/blog/tag-path'
 import { type PageInfo, pages, sectionIds } from '@/constants/pages'
 import {
   type BlogPage,
@@ -69,7 +70,7 @@ export const getSitePages = (): SitePage[] => [
   ...getSortedByDatePosts().map(toSitePage),
   ...getTags().map((tag) => ({
     description: `The blog filtered to posts tagged ${tag}, grouped by year.`,
-    path: `/blog/tags/${tag}`,
+    path: tagPath(tag),
     sections: [],
     title: `Tag: ${tag}`,
   })),

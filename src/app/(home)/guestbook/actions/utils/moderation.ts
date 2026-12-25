@@ -1,10 +1,10 @@
 import type { UserContent } from 'ai'
-import type { Base64FileParts } from '@/lib/files'
 import { moderate } from '@/server/moderation'
 
 interface ModerateGuestbookEntryInput {
   message: string
-  signature?: Base64FileParts
+  /** Base64 PNG data */
+  signature?: string
 }
 
 export const moderateEntry = async (input: ModerateGuestbookEntryInput) => {
@@ -23,8 +23,8 @@ export const moderateEntry = async (input: ModerateGuestbookEntryInput) => {
       type: 'text',
     })
     userContent.push({
-      data: signature.data,
-      mediaType: signature.mediaType,
+      data: signature,
+      mediaType: 'image/png',
       type: 'file',
     })
   }

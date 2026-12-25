@@ -1,6 +1,5 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
 import { Icons } from '@/components/icons/icons'
 import { Button } from '@/components/ui/button'
 import {
@@ -9,18 +8,10 @@ import {
   DropdownMenuIconItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { isProduction } from '@/constants'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { toast } from '@/lib/toast'
 
-const subscribeNoop = () => () => undefined
-
 export function ShareMenu({ title, url }: { title: string; url: string }) {
-  const canShare = useSyncExternalStore(
-    subscribeNoop,
-    () => 'share' in navigator,
-    () => false
-  )
   const encoded = encodeURIComponent(url)
 
   const { copy } = useCopyToClipboard({
@@ -80,14 +71,15 @@ export function ShareMenu({ title, url }: { title: string; url: string }) {
         >
           Share on LinkedIn
         </DropdownMenuIconItem>
-        {canShare && (
+        {typeof navigator !== 'undefined' && 'share' in navigator && (
           <DropdownMenuIconItem
             icon={Icons.moreHorizontal}
             onClick={() => {
               navigator.share({ title, url }).catch((error) => {
-                if (!isProduction) {
-                  console.error(error)
+                if (error instanceof Error && error.name === 'AbortError') {
+                  return
                 }
+                toast.error("Couldn't share this post. Copy the link instead.")
               })
             }}
           >

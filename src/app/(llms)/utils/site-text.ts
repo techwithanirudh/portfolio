@@ -1,13 +1,7 @@
-import { getCommitHistoryText } from './github-commits'
 import { markdownPages } from './markdown-pages'
 
 export async function getSiteText() {
-  const commitHistory = await getCommitHistoryText()
+  const texts = await Promise.all(markdownPages.map((page) => page.getText()))
 
-  return markdownPages
-    .flatMap((page) =>
-      page.name === 'about' ? [page.getText(), commitHistory] : [page.getText()]
-    )
-    .filter(Boolean)
-    .join('\n')
+  return texts.filter(Boolean).join('\n')
 }
