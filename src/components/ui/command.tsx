@@ -33,14 +33,14 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   children,
   commandProps,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
-  title?: string
-  description?: string
+  title: string
+  description: string
   commandProps?: React.ComponentProps<typeof Command>
   children: React.ReactNode
 }) {
@@ -60,10 +60,8 @@ function CommandDialog({
           {...commandProps}
           className={cn(
             "px-1 outline-none",
-            "**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-input-wrapper]_svg]:size-4 **:[[cmdk-input]]:h-10",
+            "**:data-[slot=command-input-wrapper]:h-12",
             "**:[[cmdk-group]]:px-1",
-            "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
-            "[&_[cmdk-item]_svg]:size-4 **:[[cmdk-item]]:p-2",
             commandProps?.className
           )}
         >
@@ -171,35 +169,17 @@ function CommandItem({
       {...props}
     >
       {children}
-      <Icons.check strokeWidth={2} className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <Icons.check strokeWidth={2} className="ml-auto opacity-0 group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )
 }
 
-function CommandShortcut({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="command-shortcut"
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
 export {
-  Command,
   CommandDialog,
   CommandInput,
   CommandList,
   CommandEmpty,
   CommandGroup,
   CommandItem,
-  CommandShortcut,
   CommandSeparator,
 }
