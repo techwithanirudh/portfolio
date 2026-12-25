@@ -6,12 +6,9 @@ runs:
   steps:
     - uses: actions/setup-node@v4
       with:
-        node-version: '22'
+        node-version-file: .nvmrc
 
     - uses: oven-sh/setup-bun@v2
-
-    - shell: bash
-      run: bun add -g turbo
 
     - shell: bash
       run: bun install

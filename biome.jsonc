@@ -46,7 +46,7 @@
       // its own change, not a dependency bump.
       "performance": {
         "noAwaitInLoops": "off", // new in 2.5
-        "noBarrelFile": "off", // schema, types and utils index files re-export on purpose
+        "noBarrelFile": "off", // schema and utils index files re-export on purpose
         "noJsxPropsBind": "off", // new in 2.5, 66 inline JSX handlers
         "noNamespaceImport": "off" // `* as m` for motion/react-m and `* as schema` for drizzle
       },
