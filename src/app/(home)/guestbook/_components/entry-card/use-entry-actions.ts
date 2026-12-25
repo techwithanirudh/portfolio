@@ -36,7 +36,6 @@ export function useEntryActions(
       )
     },
     onSuccess: () => {
-      closeEditor()
       closeDeleteModal()
       toast.success('Guestbook entry deleted')
     },
@@ -48,7 +47,6 @@ export function useEntryActions(
       )
     },
     onSuccess: () => {
-      closeEditor()
       closeBanModal()
       toast.success(
         entry.banned ? `Unbanned ${entry.name}` : `Banned ${entry.name}`

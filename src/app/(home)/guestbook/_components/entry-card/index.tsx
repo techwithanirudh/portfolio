@@ -30,10 +30,15 @@ export const GuestbookEntryCard = ({
   const [isBanModalOpen, setIsBanModalOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
 
+  const closeEditor = () => {
+    restoreFocus.current = true
+    setIsEditing(false)
+  }
+
   const { ban, edit, isBusy, remove } = useEntryActions(entry, {
     closeBanModal: () => setIsBanModalOpen(false),
     closeDeleteModal: () => setIsDeleteModalOpen(false),
-    closeEditor: () => setIsEditing(false),
+    closeEditor,
   })
 
   const canEdit = !!currentUserId && (isAdmin || currentUserId === entry.userId)
@@ -42,12 +47,6 @@ export const GuestbookEntryCard = ({
 
   const startEditing = () => {
     setIsEditing(true)
-    setDraftMessage(entry.message)
-  }
-
-  const cancelEditing = () => {
-    restoreFocus.current = true
-    setIsEditing(false)
     setDraftMessage(entry.message)
   }
 
@@ -66,8 +65,6 @@ export const GuestbookEntryCard = ({
 
     const trimmedMessage = draftMessage.trim()
     const originalMessage = message.trim()
-    const disabled =
-      trimmedMessage.length === 0 || trimmedMessage === originalMessage
 
     const validation = GuestbookEntrySchema.safeParse({
       message: trimmedMessage,
@@ -81,9 +78,9 @@ export const GuestbookEntryCard = ({
       return
     }
 
-    if (isBusy || disabled) {
+    if (trimmedMessage === originalMessage) {
       toast.error('No changes to save')
-      setIsEditing(false)
+      closeEditor()
       return
     }
 
@@ -91,7 +88,6 @@ export const GuestbookEntryCard = ({
   }
 
   const deleteEntry = () => {
-    setIsEditing(false)
     remove.execute({ entryId: entry.id })
   }
 
@@ -123,7 +119,7 @@ export const GuestbookEntryCard = ({
           draft={draftMessage}
           isBusy={isBusy}
           isSaving={edit.isExecuting}
-          onCancel={cancelEditing}
+          onCancel={closeEditor}
           onChange={setDraftMessage}
           onSave={submitEdit}
         />
