@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { Icons } from '@/components/icons/icons'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import type { GuestbookEntryItem } from '@/types/guestbook'
 import { GuestbookEntryCard } from './entry-card'
 
@@ -32,15 +33,23 @@ export const GuestbookEntries = ({
   }
 
   return (
-    <div className='grid flex-1 content-start items-start gap-x-7 gap-y-8 bg-dashed p-6 sm:grid-cols-2 sm:p-10 lg:grid-cols-3'>
-      {entries.map((entry) => (
-        <GuestbookEntryCard
-          currentUserId={currentUserId}
-          entry={entry}
-          isAdmin={isAdmin}
-          key={entry.id}
-        />
-      ))}
+    <div className='min-h-0 flex-1'>
+      <ScrollArea
+        className='h-full w-full'
+        data-lenis-prevent
+        viewportProps={{ 'aria-label': 'Guestbook entries', role: 'region' }}
+      >
+        <div className='dashed-stack'>
+          {entries.map((entry) => (
+            <GuestbookEntryCard
+              currentUserId={currentUserId}
+              entry={entry}
+              isAdmin={isAdmin}
+              key={entry.id}
+            />
+          ))}
+        </div>
+      </ScrollArea>
     </div>
   )
 }

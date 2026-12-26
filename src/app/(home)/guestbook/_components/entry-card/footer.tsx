@@ -1,6 +1,6 @@
+import Image from 'next/image'
 import type { GuestbookEntryItem } from '@/types/guestbook'
 import { GuestbookReactions } from '../reactions'
-import { Signature } from './signature'
 
 export const EntryFooter = ({
   canReact,
@@ -16,7 +16,16 @@ export const EntryFooter = ({
       reactions={entry.reactions}
     />
     {entry.signature ? (
-      <Signature name={entry.name} src={entry.signature} />
+      <div className='h-[63px] w-[140px] rounded border border-border border-dashed bg-card'>
+        <Image
+          alt={`Signature by ${entry.name}`}
+          className='h-[63px] w-[140px] object-contain dark:invert'
+          height={63}
+          src={entry.signature}
+          unoptimized
+          width={140}
+        />
+      </div>
     ) : null}
   </div>
 )
