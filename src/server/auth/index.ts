@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { isAPIError } from 'better-auth/api'
 import { admin, multiSession } from 'better-auth/plugins'
 import { headers } from 'next/headers'
 import { cache } from 'react'
@@ -7,7 +8,11 @@ import { env } from '@/env'
 import { db } from '@/server/db'
 
 export const auth = betterAuth({
-  baseURL: env.NEXT_PUBLIC_BASE_URL,
+  // NEXT_PUBLIC_BASE_URL falls back to production, which would send local sign-ins there
+  baseURL:
+    env.NODE_ENV === 'development'
+      ? env.BETTER_AUTH_URL
+      : env.NEXT_PUBLIC_BASE_URL,
   database: drizzleAdapter(db, {
     provider: 'pg',
     usePlural: true,
@@ -34,13 +39,16 @@ export const getSession = cache(async () =>
 export type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>
 export type SessionUser = Session['user']
 
+export const isSessionNotFreshError = (error: unknown) =>
+  isAPIError(error) && error.body?.code === 'SESSION_NOT_FRESH'
+
 export const listSessions = async () =>
-  await auth.api.listSessions({
+  auth.api.listSessions({
     headers: await headers(),
   })
 
 export const revokeSession = async (token: string) =>
-  await auth.api.revokeSession({
+  auth.api.revokeSession({
     body: {
       token,
     },

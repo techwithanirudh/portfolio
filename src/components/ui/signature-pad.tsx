@@ -1,13 +1,7 @@
 'use client'
 
 import { useTheme } from 'next-themes'
-import {
-  type PointerEvent,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from 'react'
+import { type PointerEvent, useCallback, useEffect, useRef } from 'react'
 
 import { Icons } from '@/components/icons/icons'
 import { Button } from '@/components/ui/button'
@@ -19,65 +13,49 @@ interface Point {
   y: number
 }
 
-export interface SignaturePadHandle {
-  clear: () => void
-  isEmpty: () => boolean
-  redo: () => void
-  toDataURL: () => string
-  undo: () => void
-}
-
 interface SignaturePadProps {
-  className?: string
   disabled?: boolean
   onChange?: (dataUrl: string) => void
   onClear?: () => void
-  ref?: React.Ref<SignaturePadHandle>
-  strokeWidth?: number
 }
 
 const OUTPUT_WIDTH = 560
 const OUTPUT_HEIGHT = 252
+const STROKE_WIDTH = 2
 
-function getStrokeColor(theme: string | undefined): string {
-  return theme === 'dark' ? '#fff' : '#000'
+function tint(ctx: CanvasRenderingContext2D, color: string) {
+  ctx.save()
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.globalCompositeOperation = 'source-in'
+  ctx.fillStyle = color
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  ctx.restore()
+}
+
+function wipe(ctx: CanvasRenderingContext2D) {
+  ctx.save()
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  ctx.restore()
 }
 
 function exportCanvas(source: HTMLCanvasElement): string {
-  const normalized = document.createElement('canvas')
-  normalized.width = source.width
-  normalized.height = source.height
-  const nCtx = normalized.getContext('2d')
-  if (!nCtx) {
-    return source.toDataURL('image/png')
-  }
-
-  nCtx.drawImage(source, 0, 0)
-  nCtx.globalCompositeOperation = 'source-in'
-  nCtx.fillStyle = '#000'
-  nCtx.fillRect(0, 0, normalized.width, normalized.height)
-
   const output = document.createElement('canvas')
   output.width = OUTPUT_WIDTH
   output.height = OUTPUT_HEIGHT
-  const oCtx = output.getContext('2d')
-  if (!oCtx) {
-    return normalized.toDataURL('image/png')
+  const ctx = output.getContext('2d')
+  if (!ctx) {
+    return source.toDataURL('image/png')
   }
 
   const scale = Math.min(
-    OUTPUT_WIDTH / normalized.width,
-    OUTPUT_HEIGHT / normalized.height
+    OUTPUT_WIDTH / source.width,
+    OUTPUT_HEIGHT / source.height
   )
-  const w = normalized.width * scale
-  const h = normalized.height * scale
-  oCtx.drawImage(
-    normalized,
-    (OUTPUT_WIDTH - w) / 2,
-    (OUTPUT_HEIGHT - h) / 2,
-    w,
-    h
-  )
+  const w = source.width * scale
+  const h = source.height * scale
+  ctx.drawImage(source, (OUTPUT_WIDTH - w) / 2, (OUTPUT_HEIGHT - h) / 2, w, h)
+  tint(ctx, '#000')
 
   return output.toDataURL('image/png')
 }
@@ -85,10 +63,7 @@ function exportCanvas(source: HTMLCanvasElement): string {
 export function SignaturePad({
   onChange,
   onClear,
-  strokeWidth = 2,
   disabled = false,
-  className,
-  ref,
 }: SignaturePadProps) {
   const { resolvedTheme } = useTheme()
 
@@ -98,24 +73,16 @@ export function SignaturePad({
   const isDrawing = useRef(false)
   const lastPoint = useRef<Point | null>(null)
   const strokes = useRef(0)
-  const strokeColor = useRef(getStrokeColor(resolvedTheme))
+  const strokeColor = useRef('')
   const history = useRefHistory<ImageData>()
 
   useEffect(() => {
-    strokeColor.current = getStrokeColor(resolvedTheme)
+    strokeColor.current = resolvedTheme === 'dark' ? '#fff' : '#000'
 
-    const canvas = canvasRef.current
     const ctx = ctxRef.current
-    if (!(canvas && ctx) || strokes.current === 0) {
-      return
+    if (ctx && strokes.current > 0) {
+      tint(ctx, strokeColor.current)
     }
-
-    ctx.save()
-    ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.globalCompositeOperation = 'source-in'
-    ctx.fillStyle = strokeColor.current
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.restore()
   }, [resolvedTheme])
 
   const setupCanvas = useCallback(() => {
@@ -210,7 +177,7 @@ export function SignaturePad({
 
     ctx.fillStyle = strokeColor.current
     ctx.beginPath()
-    ctx.arc(point.x, point.y, strokeWidth / 2, 0, Math.PI * 2)
+    ctx.arc(point.x, point.y, STROKE_WIDTH / 2, 0, Math.PI * 2)
     ctx.fill()
   }
 
@@ -228,7 +195,7 @@ export function SignaturePad({
     }
 
     ctx.strokeStyle = strokeColor.current
-    ctx.lineWidth = strokeWidth
+    ctx.lineWidth = STROKE_WIDTH
     ctx.beginPath()
     ctx.moveTo(prev.x, prev.y)
     ctx.lineTo(point.x, point.y)
@@ -245,74 +212,62 @@ export function SignaturePad({
     commitStroke()
   }
 
-  const clear = useCallback(() => {
-    const canvas = canvasRef.current
+  // Snapshots keep the color and size the pad had when they were taken
+  const restore = (ctx: CanvasRenderingContext2D, snapshot: ImageData) => {
+    wipe(ctx)
+    ctx.putImageData(snapshot, 0, 0)
+    tint(ctx, strokeColor.current)
+    onChange?.(exportCanvas(ctx.canvas))
+  }
+
+  const clear = () => {
     const ctx = ctxRef.current
-    if (!(canvas && ctx)) {
+    if (!ctx) {
       return
     }
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    wipe(ctx)
     strokes.current = 0
     history.clear()
     onClear?.()
-  }, [onClear, history])
+  }
 
-  const undo = useCallback(() => {
-    const canvas = canvasRef.current
+  const undo = () => {
     const ctx = ctxRef.current
-    if (!(canvas && ctx && history.canUndo())) {
+    if (!(ctx && history.canUndo())) {
       return
     }
 
     const snapshot = history.undo()
     if (snapshot) {
-      ctx.putImageData(snapshot, 0, 0)
       strokes.current -= 1
-      onChange?.(exportCanvas(canvas))
+      restore(ctx, snapshot)
     } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      wipe(ctx)
       strokes.current = 0
       onClear?.()
     }
-  }, [onChange, onClear, history])
+  }
 
-  const redo = useCallback(() => {
-    const canvas = canvasRef.current
+  const redo = () => {
     const ctx = ctxRef.current
-    if (!(canvas && ctx && history.canRedo())) {
-      return
-    }
-
-    const snapshot = history.redo()
+    const snapshot = ctx && history.redo()
     if (!snapshot) {
       return
     }
 
-    ctx.putImageData(snapshot, 0, 0)
     strokes.current += 1
-    onChange?.(exportCanvas(canvas))
-  }, [onChange, history])
-
-  useImperativeHandle(
-    ref,
-    () => ({
-      clear,
-      isEmpty: () => strokes.current === 0,
-      toDataURL: () =>
-        canvasRef.current ? exportCanvas(canvasRef.current) : '',
-      undo,
-      redo,
-    }),
-    [clear, undo, redo]
-  )
+    restore(ctx, snapshot)
+  }
 
   return (
     <div
-      className={cn('relative h-[200px] w-full', className)}
+      className='relative h-[200px] w-full'
       ref={containerRef}
     >
       <canvas
+        // A <label> cannot name a canvas (it is not labelable)
+        aria-label='Signature'
         className={cn(
           'size-full rounded-md border border-input bg-background shadow-xs',
           disabled ? 'cursor-not-allowed opacity-50' : 'cursor-crosshair'
@@ -322,6 +277,7 @@ export function SignaturePad({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         ref={canvasRef}
+        role='img'
         style={{ touchAction: 'none' }}
       />
       <div className='absolute top-2 left-2 flex gap-1'>

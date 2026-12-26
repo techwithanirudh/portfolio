@@ -1,8 +1,4 @@
-import {
-  owner,
-  description as siteDescription,
-  title as siteTitle,
-} from './site'
+import { owner, description as siteDescription } from './site'
 
 export interface PageInfo {
   description: string
@@ -18,12 +14,16 @@ export const pages = {
     path: '/about',
     title: 'About',
   },
+  account: {
+    description: 'Manage your account information and active sessions.',
+    path: '/account',
+    title: 'Account settings',
+  },
   blog: {
-    description:
-      'Notes on design engineering, full-stack development, AI experiments, and how I built recent projects.',
+    description: 'Notes on what I build and what I learn along the way.',
     path: '/blog',
     summary:
-      'Every post grouped by year, newest first, with inline tag filters, post search and a newsletter signup.',
+      'Every post grouped by year, newest first, with inline tag filters and post search.',
     title: 'Blog',
   },
   colophon: {
@@ -61,13 +61,21 @@ export const pages = {
     title: 'Resume',
   },
   search: {
-    description: `Search posts and projects on ${siteTitle}.`,
+    description: `Search posts and projects on ${owner}.`,
     path: '/search',
     title: 'Search',
   },
   uses: {
-    description: 'The hardware and software I use every day.',
+    description: 'The software I use every day.',
     path: '/uses',
     title: 'Uses',
   },
 } satisfies Record<string, PageInfo>
+
+/** Anchor ids of page sections, read by the sections and the llms site map */
+export const sectionIds = {
+  activity: 'activity',
+  experience: 'experience',
+  stack: 'stack',
+  story: 'story',
+} as const

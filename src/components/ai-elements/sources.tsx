@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/collapsible'
 import { cn } from '@/lib/utils'
 
-export type SourcesProps = ComponentProps<typeof Collapsible>
+type SourcesProps = ComponentProps<typeof Collapsible>
 
 export const Sources = ({ className, ...props }: SourcesProps) => (
   <Collapsible
@@ -18,14 +18,13 @@ export const Sources = ({ className, ...props }: SourcesProps) => (
   />
 )
 
-export type SourcesTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
+type SourcesTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
   count: number
 }
 
 export const SourcesTrigger = ({
   className,
   count,
-  children,
   ...props
 }: SourcesTriggerProps) => (
   <CollapsibleTrigger
@@ -35,21 +34,17 @@ export const SourcesTrigger = ({
     )}
     {...props}
   >
-    {children ?? (
-      <>
-        <span aria-hidden className='relative size-4'>
-          <Icons.search className='absolute inset-0 size-4 transition-opacity duration-200 group-hover/trigger:opacity-0 group-data-panel-open/trigger:opacity-0' />
-          <Icons.chevronDown className='absolute inset-0 size-4 opacity-0 transition-[opacity,rotate] duration-200 group-hover/trigger:opacity-100 group-data-panel-open/trigger:rotate-180 group-data-panel-open/trigger:opacity-100' />
-        </span>
-        <span className='font-medium'>
-          Used {count} {count === 1 ? 'source' : 'sources'}
-        </span>
-      </>
-    )}
+    <span aria-hidden className='relative size-4'>
+      <Icons.search className='absolute inset-0 size-4 transition-opacity duration-200 group-hover/trigger:opacity-0 group-data-panel-open/trigger:opacity-0' />
+      <Icons.chevronDown className='absolute inset-0 size-4 opacity-0 transition-[opacity,rotate] duration-200 group-hover/trigger:opacity-100 group-data-panel-open/trigger:rotate-180 group-data-panel-open/trigger:opacity-100' />
+    </span>
+    <span className='font-medium'>
+      Used {count} {count === 1 ? 'source' : 'sources'}
+    </span>
   </CollapsibleTrigger>
 )
 
-export type SourcesContentProps = ComponentProps<typeof CollapsibleContent>
+type SourcesContentProps = ComponentProps<typeof CollapsibleContent>
 
 export const SourcesContent = ({
   className,
@@ -57,18 +52,17 @@ export const SourcesContent = ({
 }: SourcesContentProps) => (
   <CollapsibleContent
     className={cn(
-      'h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none',
+      'h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0',
       className
     )}
     {...props}
   />
 )
 
-export type SourceProps = ComponentProps<'a'>
+type SourceProps = ComponentProps<'a'>
 
 export const Source = ({
   href,
-  title,
   children,
   className,
   ...props
@@ -80,6 +74,6 @@ export const Source = ({
     target='_blank'
     {...props}
   >
-    {children ?? title}
+    {children}
   </a>
 )

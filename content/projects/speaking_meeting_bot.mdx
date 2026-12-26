@@ -1,0 +1,28 @@
+---
+title: Speaking Meeting Bot
+description: AI agents that join Google Meet and Teams calls and speak with different personalities.
+date: 2024-11-10
+order: 3
+github: https://github.com/Meeting-BaaS/speaking-meeting-bot
+status: Open source
+platform: Google Meet and Teams
+image: /images/projects/speaking_meeting_bot/cover.png
+tags: ['Python', 'Pipecat', 'MeetingBaaS', 'WebSocket']
+---
+
+Speaking Meeting Bot is an AI bot that joins Google Meet and Teams calls and talks with people, with different personas. I built it for [Meeting BaaS](https://www.meetingbaas.com/), and it was a really cool one. It's open source under MIT and lives in their GitHub org. It evolved a lot later at Meeting BaaS, where their team added a server that starts bots on request, personas and a hosted API.
+
+## Why I built it
+
+Meeting BaaS runs meeting bots as a service. They wanted me to build a developer example, so people could see what Meeting BaaS could do. At the time it was a pretty interesting idea: what if an AI could actually join a meeting and talk? We realized it'd be great for marketing and a great developer example too, and that's how Speaking Meeting Bot was born.
+
+## How I built it
+
+I'd heard a lot about [Pipecat](https://www.pipecat.ai/), a lot of people were building voice agents with it, and I'd played with it a bit before. So I used it for the bot.
+
+The Meeting BaaS API joins the call and streams the meeting's audio over a WebSocket. On the other end, my Pipecat pipeline used [Deepgram](https://deepgram.com/) to turn speech into text, an [OpenAI](https://openai.com/) model to write the reply and [Cartesia](https://cartesia.ai/) for the real-time voice. [Silero](https://github.com/snakers4/silero-vad) listened for when someone started talking, so the bot could stop when people cut in. Meeting BaaS sends plain audio and Pipecat wants its own frames, so a small proxy sat between them. Each bot got its own [ngrok](https://ngrok.com/) tunnel, which let me put a few bots in one meeting.
+
+<Screens>
+  <Screen frame='wide' height={1158} src='/images/projects/speaking_meeting_bot/persona-file.webp' width={1600} alt='The interviewer persona README on GitHub, with sections for characteristics, voice and metadata, next to the list of persona folders' />
+  <Screen frame='wide' height={1151} src='/images/projects/speaking_meeting_bot/api-docs.webp' width={1600} alt='Swagger UI for the Speaking Meeting Bot API listing POST /bots, DELETE /bots/{bot_id}, POST /personas/generate-image, POST /webhook and GET /health' />
+</Screens>

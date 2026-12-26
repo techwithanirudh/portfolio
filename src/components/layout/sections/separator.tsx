@@ -1,17 +1,12 @@
+import { Section } from '@/components/layout/sections'
 import { cn } from '@/lib/utils'
-import { Section } from './index'
 
-interface SeparatorProps {
-  className?: string
+interface SectionDividerProps {
   variant?: 'dashed' | 'transparent'
 }
 
-const Separator = ({ className, variant = 'dashed' }: SeparatorProps) => (
+export const SectionDivider = ({ variant = 'dashed' }: SectionDividerProps) => (
   <Section sectionClassName='max-sm:hidden'>
-    <div
-      className={cn('h-8', variant === 'dashed' && 'bg-dashed', className)}
-    />
+    <div className={cn('h-8', variant === 'dashed' && 'bg-dashed')} />
   </Section>
 )
-
-export default Separator

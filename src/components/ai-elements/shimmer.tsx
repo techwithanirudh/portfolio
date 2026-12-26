@@ -3,31 +3,23 @@
 import { type CSSProperties, type ElementType, memo } from 'react'
 import { cn } from '@/lib/utils'
 
-export interface TextShimmerProps {
+interface TextShimmerProps {
   as?: ElementType
   children: string
-  className?: string
-  duration?: number
-  spread?: number
 }
 
 const ShimmerComponent = ({
   children,
   as: Component = 'p',
-  className,
-  duration = 2,
-  spread = 2,
 }: TextShimmerProps) => (
   <Component
     className={cn(
-      'relative inline-block animate-shimmer bg-[length:250%_100%,auto] bg-clip-text text-transparent [background-position:100%_center] motion-reduce:animate-none',
-      '[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--color-background),#0000_calc(50%+var(--spread)))] [background-repeat:no-repeat,padding-box]',
-      className
+      'relative inline-block animate-shimmer bg-[length:250%_100%,auto] bg-clip-text text-transparent [background-position:100%_center]',
+      '[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--color-background),#0000_calc(50%+var(--spread)))] [background-repeat:no-repeat,padding-box]'
     )}
     style={
       {
-        '--spread': `${children.length * spread}px`,
-        animationDuration: `${duration}s`,
+        '--spread': `${children.length * 2}px`,
         backgroundImage:
           'var(--bg), linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground))',
       } as CSSProperties

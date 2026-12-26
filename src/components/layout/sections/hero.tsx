@@ -1,40 +1,33 @@
-import { Children, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { Section } from '@/components/layout/sections'
 import { ViewAnimation } from '@/components/view-animation'
 import { cn } from '@/lib/utils'
-import { Section } from './index'
 
-interface HeroProps {
+type HeroProps = {
   action?: ReactNode
-  caption?: string | ReactNode | null
-  children?: ReactNode
-  className?: string
-  description?: string | ReactNode | null
-  image?: ReactNode
-  sectionClassName?: string
-  title: string | ReactNode
-}
+  caption?: ReactNode
+  description?: ReactNode
+} & (
+  | { heading?: never; title: ReactNode }
+  /** Replaces the h1, styled with heroTitleClassName (the about hero's bonk chip) */
+  | { heading: ReactNode; title?: never }
+)
+
+export const heroTitleClassName =
+  'typography-hero text-balance font-normal text-3xl leading-tight tracking-tighter sm:text-4xl sm:leading-tight md:text-5xl md:leading-tight'
 
 export const TitleDot = () => <span className='text-primary'>.</span>
 
 export const HeroSection = ({
   action,
-  image,
   caption,
+  heading,
   title,
   description,
-  children,
-  className,
-  sectionClassName,
 }: HeroProps) => (
-  <Section className={cn('px-6 sm:p-4', sectionClassName)}>
-    <div
-      className={cn(
-        'flex flex-col items-start justify-center gap-4 py-6 lg:px-2 lg:py-12',
-        className
-      )}
-    >
-      {image && <ViewAnimation>{image}</ViewAnimation>}
-      <div className='flex w-full flex-col gap-4'>
+  <Section className='px-6 sm:p-4'>
+    <div className='flex flex-col items-start justify-center gap-4 py-12 sm:py-6 lg:px-2 lg:py-12'>
+      <div className='flex w-full flex-col gap-2 sm:gap-4'>
         {caption && (
           <ViewAnimation>
             <small className='block text-balance text-muted-foreground text-sm sm:text-base'>
@@ -49,10 +42,12 @@ export const HeroSection = ({
           )}
           delay={0.1}
         >
-          <h1 className='typography-hero text-balance font-normal text-3xl leading-tight tracking-tighter sm:text-4xl sm:leading-tight md:text-5xl md:leading-tight'>
-            {title}
-            {typeof title === 'string' && <TitleDot />}
-          </h1>
+          {heading ?? (
+            <h1 className={heroTitleClassName}>
+              {title}
+              {typeof title === 'string' && <TitleDot />}
+            </h1>
+          )}
           {action}
         </ViewAnimation>
         {description && (
@@ -63,9 +58,6 @@ export const HeroSection = ({
           </ViewAnimation>
         )}
       </div>
-      {Children.map(children, (child, index) => (
-        <ViewAnimation delay={0.1 + index * 0.05}>{child}</ViewAnimation>
-      ))}
     </div>
   </Section>
 )

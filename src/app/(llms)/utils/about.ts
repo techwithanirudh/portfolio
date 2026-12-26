@@ -1,14 +1,16 @@
-import { baseUrl } from '@/constants'
 import { socials } from '@/constants/navigation'
+import { pages, sectionIds } from '@/constants/pages'
 import { aboutIntro, heroIntro } from '@/constants/portfolio/intro'
 import { profile } from '@/constants/portfolio/profile'
 import { story } from '@/constants/portfolio/story'
 import { description, owner } from '@/constants/site'
+import { baseUrl } from '@/lib/metadata'
 import { absoluteMarkdownLinks, url } from '@/lib/url'
+import { getCommitHistoryText } from './github-commits'
 
-export function getAboutText() {
-  return `# About
-Route: ${url('/about')}
+export async function getAboutText() {
+  const about = `# About
+Route: ${url(pages.about.path)}
 
 ${description}
 
@@ -19,9 +21,9 @@ ${absoluteMarkdownLinks(heroIntro)}
 ${absoluteMarkdownLinks(aboutIntro.join(' '))}
 
 ## Story
-Route: ${url('/about#story')}
+Route: ${url(`${pages.about.path}#${sectionIds.story}`)}
 
-${story.map((chapter) => `### ${chapter.title} (${chapter.when})\n\n${absoluteMarkdownLinks(chapter.body)}`).join('\n\n')}
+${story.map((chapter) => `### ${chapter.title}${chapter.when ? ` (${chapter.when})` : ''}\n\n${absoluteMarkdownLinks(chapter.body)}`).join('\n\n')}
 
 ## Personal information
 
@@ -29,10 +31,12 @@ ${story.map((chapter) => `### ${chapter.title} (${chapter.when})\n\n${absoluteMa
 - Location: ${profile.location}
 - Pronouns: ${profile.pronouns}
 - Website: ${baseUrl.toString()}
-- Resume: ${url('/resume')}
+- Resume: ${url(pages.resume.path)}
 
 ## Social links
 
 ${socials.map((item) => `- [${item.name}](${item.url})${item.description ? `: ${item.description}` : ''}`).join('\n')}
 `
+
+  return [about, await getCommitHistoryText()].filter(Boolean).join('\n')
 }

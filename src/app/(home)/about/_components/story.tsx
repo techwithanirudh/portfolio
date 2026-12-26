@@ -5,16 +5,17 @@ import { Icons } from '@/components/icons/icons'
 import { InlineMarkdown } from '@/components/inline-markdown'
 import { Section } from '@/components/layout/sections'
 import { ViewAnimation } from '@/components/view-animation'
+import { sectionIds } from '@/constants/pages'
 import { story } from '@/constants/portfolio/story'
 import { cn } from '@/lib/utils'
-import type { StoryChapter } from '@/types'
+import type { StoryChapter } from '@/types/story'
 
 import { ShadowBox } from './shadow-box'
 import { StoryTrack } from './story-track'
 
 export default function Story(): React.ReactElement {
   return (
-    <Section className='relative w-full' id='story'>
+    <Section className='relative w-full' id={sectionIds.story}>
       <StoryTrack className='px-6 sm:px-10'>
         <ol>
           {story.map((chapter, index) => (
@@ -26,9 +27,6 @@ export default function Story(): React.ReactElement {
   )
 }
 
-// The original alternates photo and text across two columns with the track
-// running between them on the photo side. On phones there's no track, and the
-// photo sits centered above the text
 function ChapterRow({
   chapter,
   index,
@@ -58,12 +56,7 @@ function ChapterRow({
           !chapter.photo && 'max-lg:hidden'
         )}
       >
-        <Snapshot
-          chapter={chapter}
-          // The first photo sits in the opening screen, where it's the LCP image
-          eager={index === 0}
-          tilt={photoLeft ? -8 : 8}
-        />
+        <Snapshot chapter={chapter} eager={index === 0} photoLeft={photoLeft} />
       </ViewAnimation>
 
       <ViewAnimation
@@ -73,10 +66,15 @@ function ChapterRow({
         )}
         delay={0.1}
       >
-        <p className='mb-3 font-medium text-primary text-sm' data-track-marker>
-          {chapter.when}
-        </p>
-        <h2 className='mb-5 text-balance font-medium text-2xl leading-tight tracking-tighter sm:text-3xl'>
+        {chapter.when ? (
+          <p className='mb-3 font-medium text-primary text-sm'>
+            {chapter.when}
+          </p>
+        ) : null}
+        <h2
+          className='mb-5 text-balance font-medium text-2xl leading-tight tracking-tighter sm:text-3xl'
+          data-track-marker
+        >
           {chapter.title}
         </h2>
         <p className='text-pretty text-base text-muted-foreground leading-8'>
@@ -90,24 +88,21 @@ function ChapterRow({
   )
 }
 
-// A tilted photo resting in its slot that straightens once the track reaches
-// its chapter, or the empty slot with an icon. Straight, it sits lifted 8px
-// up-left of the slot, so its corners are the slot's 20px minus that 8px
 function Snapshot({
   chapter,
-  eager = false,
-  tilt,
+  eager,
+  photoLeft,
 }: {
   chapter: StoryChapter
-  eager?: boolean
-  tilt: number
+  eager: boolean
+  photoLeft: boolean
 }) {
   const { photo } = chapter
 
   if (!photo) {
     const Icon = chapter.icon ? Icons[chapter.icon] : null
     return (
-      <ShadowBox height={278} width={188}>
+      <ShadowBox>
         {Icon ? <Icon className='size-8 text-muted-foreground/60' /> : null}
       </ShadowBox>
     )
@@ -115,12 +110,12 @@ function Snapshot({
 
   return (
     <div className='relative w-fit'>
-      <ShadowBox height={278} label={photo.caption} width={188} />
+      <ShadowBox label={photo.caption} />
       <div
         className={cn(
-          'absolute top-0 left-0 h-[270px] w-[180px] overflow-hidden rounded-xl shadow-black/15 shadow-lg dark:shadow-black/50',
-          'transition-transform duration-300 ease-out hover:rotate-0 group-data-reached/chapter:rotate-0 motion-reduce:transition-none',
-          tilt < 0 ? '-rotate-8' : 'rotate-8',
+          'absolute top-1 left-1 h-[270px] w-[180px] overflow-hidden rounded-xl shadow-black/15 shadow-lg dark:shadow-black/50',
+          'motion-reduce:transition-none lg:transition-transform lg:duration-300 lg:ease-out lg:group-data-reached/chapter:rotate-0 lg:hover:rotate-0',
+          photoLeft ? 'lg:-rotate-8' : 'lg:rotate-8',
           photo.contain && 'bg-white',
           photo.letterbox
         )}
@@ -133,7 +128,6 @@ function Snapshot({
               : 'object-cover',
             photo.contain && 'p-8'
           )}
-          fetchPriority={eager ? 'high' : undefined}
           fill
           loading={eager ? 'eager' : undefined}
           sizes='180px'

@@ -46,7 +46,6 @@ next-env.d.ts
 
 # generated content
 .source
-next-env.d.ts
 
 
 # cspell

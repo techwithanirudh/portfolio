@@ -1,0 +1,43 @@
+---
+title: AnirudhGPT
+description: An AI chat app with sign-in and saved conversations.
+date: 2023-05-10
+order: 16
+github: https://github.com/techwithanirudh/ChatGPT-With-Memory
+status: Archived
+platform: Web
+image: /images/projects/anirudh_gpt/cover.jpg
+tags: ['Next.js', 'Firebase', 'OpenAI', 'ChatGPT']
+---
+AnirudhGPT (which also went by ChatGPT4Real) was my own ChatGPT clone, built on the OpenAI API and Firebase. It had Google sign-in, saved conversations, a model picker and optional web search, and it's the project that eventually turned into [AI Tutor](/projects/ai_tutor).
+
+## Why I built it
+
+I liked the ChatGPT interface and wanted to see if I could build it myself. It ran on Replit.
+
+<Screens>
+  <Screen frame='wide' height={800} src='/images/projects/anirudh_gpt/welcome-march.webp' width={1600} alt='A light welcome screen with the OpenAI logo, the text Welcome to TechWithAnirudh ChatGPT, and green Log in and Sign up buttons' />
+  <Screen frame='wide' height={800} src='/images/projects/anirudh_gpt/welcome-dark.webp' width={1600} alt='The same welcome screen on a dark blue background with a purple chat bubble logo and teal Log in and Sign up buttons' />
+</Screens>
+
+## What it did
+
+You signed in with Google through [NextAuth](https://next-auth.js.org/). You could pick a model (GPT-3.5 Turbo, GPT-4, or one of the older completion models like davinci and ada), start a new chat and come back to old ones later. Typing `/` opened a library of about 150 ready-made prompts, like "act as a Linux terminal". In settings you could change the temperature or paste in your own OpenAI API key.
+
+Everyone who didn't paste a key used mine. When it ran out of credit, the error message asked people to donate an API key to keep the app free.
+
+<Screens>
+  <Screen frame='wide' height={1000} src='/images/projects/anirudh_gpt/google-sign-in.webp' width={1600} alt='A dark blue sign-in page titled TechWithAnirudh ChatGPT with a Login heading, a Sign in with Google button and an illustration of a person walking through a door' />
+</Screens>
+
+## How it worked
+
+The chat API doesn't remember anything on its own, hence the repo name, ChatGPT-With-Memory. Every chat lived in [Firestore](https://firebase.google.com/docs/firestore) under your account. For the chat models, the server loaded the whole conversation before each call, put a short system prompt in front ("You are Tech With Anirudh GPT..."), sent it all to OpenAI and then wrote the reply back into Firestore. Looking at the code now, it sent the bot's old replies back as system messages instead of assistant messages. It still worked.
+
+With web search on, the app took nine results from a [DuckDuckGo](https://duckduckgo.com/) scraper I ran as a separate Replit app. It numbered them, added them to your question with an instruction to cite sources as numbered links, and sent that to the model. The chat showed only what you typed, not the search results.
+
+## Where it lives
+
+A lot of students used it to ask study questions, which is why I built [AI Tutor](/projects/ai_tutor) on top of AnirudhGPT. The name also went on a Discourse bot, AnirudhGPT for Discourse.
+
+The Replit app is gone, but the code is still up on GitHub, archived, under the AGPL.

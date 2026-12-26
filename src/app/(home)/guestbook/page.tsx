@@ -3,14 +3,13 @@ import { unstable_rethrow } from 'next/navigation'
 import { Suspense } from 'react'
 import { WebPageJsonLd } from '@/components/json-ld'
 import { Section } from '@/components/layout/sections'
+import { SectionHeader } from '@/components/layout/sections/header'
 import { TitleDot } from '@/components/layout/sections/hero'
 import {
   SplitSection,
   SplitSectionContent,
-  SplitSectionHeader,
   SplitSectionSidebar,
 } from '@/components/layout/sections/split'
-import { Wrapper } from '@/components/layout/wrapper'
 import { ViewAnimation } from '@/components/view-animation'
 import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
@@ -30,32 +29,24 @@ const loadEntries = async () => {
 
 async function GuestbookEntriesSection() {
   const result = await loadEntries().catch((error: unknown) => {
-    // Let Next's own signals (dynamic rendering, redirects) through
     unstable_rethrow(error)
     console.error('Failed to load guestbook entries', error)
     return null
   })
-  if (!result) {
-    return <GuestbookEntriesError />
-  }
-  const { currentUserId, entries, isAdmin } = result
-
-  return (
-    <GuestbookEntries
-      currentUserId={currentUserId}
-      entries={entries}
-      isAdmin={isAdmin}
-      isSignedIn={Boolean(currentUserId)}
-    />
-  )
+  return result ? <GuestbookEntries {...result} /> : <GuestbookEntriesError />
 }
 
-export default function GuestbookPage() {
+export default async function GuestbookPage() {
+  const session = await getSession().catch((error: unknown) => {
+    unstable_rethrow(error)
+    return null
+  })
+
   return (
-    <Wrapper>
+    <>
       <SplitSection>
         <SplitSectionSidebar className='px-6 py-14'>
-          <SplitSectionHeader
+          <SectionHeader
             as='h1'
             description='Share a quick hello, a thought about the work, or a suggestion.'
             title={
@@ -72,7 +63,7 @@ export default function GuestbookPage() {
           inset
         >
           <ViewAnimation className='w-full' delay={0.1}>
-            <GuestbookForm />
+            <GuestbookForm initialUser={session?.user ?? null} />
           </ViewAnimation>
         </SplitSectionContent>
       </SplitSection>
@@ -91,7 +82,7 @@ export default function GuestbookPage() {
         path={pages.guestbook.path}
         title={pages.guestbook.title}
       />
-    </Wrapper>
+    </>
   )
 }
 

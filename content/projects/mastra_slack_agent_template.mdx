@@ -1,0 +1,49 @@
+---
+title: Mastra Slack Agent Template
+description: A GitHub template for a Slack agent built on Mastra, with a sandbox for every thread.
+date: 2026-07-08
+order: 2
+github: https://github.com/techwithanirudh/mastra-slack-agent-template
+status: Template
+platform: Slack
+image: /images/projects/mastra_slack_agent_template/cover.png
+tags: ['TypeScript', 'Mastra', 'Bun', 'Slack', 'E2B', 'PostgreSQL']
+---
+
+Mastra Slack Agent Template is a GitHub template for building your own AI agent in Slack. It's basically a templatified version of Gorkie, so it isn't tied to the Hack Club Slack anymore and anyone can use it. It's MIT licensed, and it's community-maintained, not an official [Mastra](https://mastra.ai/) product.
+
+## Where it comes from
+
+Gorkie is a Slack bot that [Devarsh](https://github.com/imdevarsh) and I built for [Hack Club](https://hackclub.com/)'s Slack. It's a really good bot with a bunch of capabilities. It can use a browser, make PRs and a lot more, and about 450 people have used it. It's had a few rewrites. It started on the AI SDK, got rewritten once, and finally moved to Mastra. People in the community were interested in running their own, so I made this template.
+
+The sandbox side of Gorkie took a few tries, and I wrote about that in [How we taught a Slack bot to run code](/blog/gorkie-sandboxes).
+
+## Why we built Gorkie
+
+ChatGPT and stuff were cool, and I'd been seeing the rise of things like [Poke](https://poke.com/) around 2025. We wanted a bot that's actually helpful for people in Slack and has its own sandbox, kind of like Poke but in Slack. It wasn't a problem I had myself.
+
+<Screens>
+  <Screen frame='wide' height={720} src='/images/projects/mastra_slack_agent_template/readme-features.webp' width={1280} alt="The README's Features list and Required services table, with Slack, PostgreSQL, OpenRouter, E2B and Exa" />
+</Screens>
+
+## What it does
+
+Mention it, message it or reply in a thread and it answers in Slack. It can search the web with [Exa](https://exa.ai/), drive a browser, generate images, run code, open PRs and issues and send emails (once you set up the optional GitHub and AgentMail accounts), and run scheduled tasks. Every Slack thread gets its own sandbox.
+
+<Screens>
+  <Screen frame='wide' height={720} src='/images/projects/mastra_slack_agent_template/docs-messaging.webp' width={1280} alt="The Messaging guide's Steer a thread section with three example replies" />
+</Screens>
+
+## How it works
+
+Gorkie and the template both run on the latest version of [Mastra](https://mastra.ai/), with [E2B](https://e2b.dev/) for sandboxes.
+
+Slack talks to the agent over Socket Mode through Mastra's channels, which wrap the [Chat SDK](https://chat-sdk.dev/). One set of handlers covers mentions, DMs and replies in threads it's following, and each tool call shows up as a live task card while it runs. The models come through [OpenRouter](https://openrouter.ai/).
+
+The main agent is an orchestrator. It answers you in Slack and hands work to subagents for exploring, research and running code. A cheaper model writes thread titles and memory notes. Its `post_message` tool can post anywhere, so every post it makes with that tool waits for a human to approve it.
+
+Each thread gets its own E2B sandbox, and the sandbox ID is a hash of the thread ID. The next message in that thread reconnects to the same machine, with the same files still there. The image is Debian with Node.js and Python, a browser the agent can drive, the GitHub CLI, ffmpeg, ImageMagick and some Python data libraries. You can rebuild it from a recipe in the repo if you need more.
+
+Memory is Mastra's, stored in PostgreSQL. It keeps the last 20 messages plus observational memory, and both are scoped to the thread. Slack channels are shared, and memory that followed a person around could carry details from one conversation into another.
+
+Scheduled tasks needed one workaround. Slack's native streaming in a channel has to know who it's streaming to, and the Chat SDK only learns that from a live incoming message. A scheduled run has no new message, so the template saves the recipient for each thread from earlier messages, in Postgres with an in-memory map in front. That way scheduled runs still get their live task cards.

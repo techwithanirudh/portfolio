@@ -1,5 +1,5 @@
 {
   "ignore": {
-    "files": [".claude/worktrees/**"]
+    "files": [".claude/worktrees/**", ".agents/**"]
   }
 }

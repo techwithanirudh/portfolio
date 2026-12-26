@@ -1,10 +1,10 @@
-export interface ExperiencePositionItemType {
+interface ExperiencePositionItemType {
   description?: string
   employmentPeriod: {
     start: string
     end?: string
   }
-  employmentType?: string
+  employmentType: string
   id: string
   skills?: string[]
   title: string

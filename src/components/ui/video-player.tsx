@@ -12,17 +12,11 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 import './video-player.css'
 
-export interface VideoPlayerProps extends ComponentProps<typeof MediaPlayer> {
-  poster?: string
-  thumbnails?: string
-}
-
 export const VideoPlayer = ({
   className,
   poster,
-  thumbnails,
   ...props
-}: VideoPlayerProps) => (
+}: ComponentProps<typeof MediaPlayer>) => (
   <MediaPlayer
     className={cn(
       'relative isolate w-full overflow-hidden !rounded-xl !border-none',
@@ -34,13 +28,9 @@ export const VideoPlayer = ({
     <MediaProvider>
       {/* The player only paints `poster` through this; without it a
           buffering embed is a bare black box */}
-      {poster && <Poster alt='' className='vds-poster' />}
+      {poster && <Poster alt='' className='vds-poster !m-0' />}
     </MediaProvider>
-    <DefaultVideoLayout
-      colorScheme='default'
-      icons={defaultLayoutIcons}
-      thumbnails={thumbnails}
-    />
+    <DefaultVideoLayout colorScheme='default' icons={defaultLayoutIcons} />
     <div className='pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10' />
   </MediaPlayer>
 )

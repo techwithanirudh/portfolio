@@ -1,0 +1,86 @@
+import Link from 'next/link'
+import { ViewTransition } from 'react'
+import { BlurImage } from '@/components/blur-image'
+import { Icons } from '@/components/icons/icons'
+import { SearchRedirectInput } from '@/components/search-redirect-input'
+import { ViewAnimation } from '@/components/view-animation'
+import { staggerDelay } from '@/lib/stagger'
+import { projectTransitionName, projectTransitionShare } from './transition'
+
+interface ProjectIndexItem {
+  description: string
+  github: boolean
+  image: string | null
+  slug: string
+  tags: string[]
+  title: string
+  url: string
+  website: boolean
+  year: number
+}
+
+const Cover = ({ project }: { project: ProjectIndexItem }) => (
+  <div className='relative aspect-video w-full overflow-hidden rounded-md bg-muted/60 outline outline-black/10 -outline-offset-1 transition-transform group-hover:scale-102 dark:outline-white/10'>
+    {project.image && (
+      <ViewTransition
+        name={projectTransitionName(project.slug, 'image')}
+        share={projectTransitionShare}
+      >
+        <BlurImage
+          alt=''
+          className='absolute inset-0'
+          fill
+          imageClassName='object-cover'
+          sizes='(min-width: 1024px) 480px, 100vw'
+          src={project.image}
+        />
+      </ViewTransition>
+    )}
+  </div>
+)
+
+const GridCard = ({ project }: { project: ProjectIndexItem }) => (
+  <Link
+    className='group flex h-full flex-col gap-4 bg-card/60 p-6 transition-colors hover:bg-card focus-visible:-outline-offset-2'
+    href={project.url}
+    transitionTypes={['project-card']}
+  >
+    <Cover project={project} />
+    <div className='flex flex-1 flex-col gap-1'>
+      <h2 className='font-medium text-lg'>{project.title}</h2>
+      <p className='line-clamp-1 text-muted-foreground'>
+        {project.description}
+      </p>
+    </div>
+    <span className='flex items-center gap-2 text-muted-foreground text-sm'>
+      {[String(project.year), ...project.tags.slice(0, 2)].join(' · ')}
+      <Icons.arrowRight className='icon-arrow ml-auto size-4 transition-colors group-hover:text-foreground' />
+    </span>
+  </Link>
+)
+
+export const ProjectIndex = ({
+  projects,
+}: {
+  projects: ProjectIndexItem[]
+}) => (
+  <div>
+    <ViewAnimation>
+      <SearchRedirectInput
+        className='h-10 min-w-full rounded-none border-0 px-4 shadow-none ring-inset has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-primary/60'
+        placeholder='Search projects…'
+        tag='projects'
+      />
+    </ViewAnimation>
+    <div className='dashed-grid lg:dashed-grid-2 grid grid-cols-1 border-t border-dashed text-left lg:grid-cols-2'>
+      {projects.map((project, index) => (
+        <ViewAnimation delay={staggerDelay(index)} key={project.url}>
+          <GridCard project={project} />
+        </ViewAnimation>
+      ))}
+      {projects.length % 2 === 1 && (
+        <div aria-hidden className='hidden bg-dashed lg:block' />
+      )}
+    </div>
+  </div>
+)

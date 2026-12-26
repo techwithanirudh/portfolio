@@ -1,25 +1,18 @@
 'use client'
 
-import { useSound } from '@web-kits/audio/react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useWebHaptics } from 'web-haptics/react'
-import {
-  error as errorSound,
-  success as successSound,
-} from '@/lib/audio/minimal'
 
 export type CopyState = 'idle' | 'done' | 'error'
 
-export interface UseCopyToClipboardOptions {
+interface UseCopyToClipboardOptions {
   onCopyError?: (error: Error) => void
   onCopySuccess?: (text: string) => void
-  resetDelay?: number
 }
 
 export function useCopyToClipboard({
   onCopySuccess,
   onCopyError,
-  resetDelay = 1500,
 }: UseCopyToClipboardOptions = {}) {
   const [state, setState] = useState<CopyState>('idle')
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -34,38 +27,30 @@ export function useCopyToClipboard({
   )
 
   const { trigger: haptic } = useWebHaptics()
-  const playSuccess = useSound(successSound)
-  const playError = useSound(errorSound)
 
-  const copy = useCallback(
-    async (text: string | (() => string)) => {
-      if (resetTimeoutRef.current) {
-        clearTimeout(resetTimeoutRef.current)
-      }
+  const copy = async (text: string) => {
+    if (resetTimeoutRef.current) {
+      clearTimeout(resetTimeoutRef.current)
+    }
 
-      try {
-        const finalText = typeof text === 'function' ? text() : text
-        await navigator.clipboard.writeText(finalText)
+    try {
+      await navigator.clipboard.writeText(text)
 
-        setState('done')
-        haptic('success')
-        playSuccess()
+      setState('done')
+      haptic('success')
 
-        onCopySuccess?.(finalText)
-      } catch (error) {
-        setState('error')
-        haptic('error')
-        playError()
+      onCopySuccess?.(text)
+    } catch (error) {
+      setState('error')
+      haptic('error')
 
-        onCopyError?.(error instanceof Error ? error : new Error('Copy failed'))
-      } finally {
-        resetTimeoutRef.current = setTimeout(() => {
-          setState('idle')
-        }, resetDelay)
-      }
-    },
-    [onCopySuccess, onCopyError, haptic, playSuccess, playError, resetDelay]
-  )
+      onCopyError?.(error instanceof Error ? error : new Error('Copy failed'))
+    } finally {
+      resetTimeoutRef.current = setTimeout(() => {
+        setState('idle')
+      }, 1500)
+    }
+  }
 
   return { copy, state } as const
 }

@@ -1,0 +1,32 @@
+---
+title: Fumadocs Starter
+description: A docs starter with AI chat, OpenAPI pages, and llms.txt built in.
+date: 2025-03-21
+order: 13
+website: https://fumadocsstarter.vercel.app
+github: https://github.com/techwithanirudh/fumadocs-starter
+status: Template
+platform: Web
+image: /images/projects/fumadocs_starter/cover.png
+tags: ['Next.js', 'Fumadocs', 'AI SDK', 'OpenAPI', 'TypeScript']
+---
+Fumadocs Starter is a template that makes it insanely easy to set up a [Fumadocs](https://fumadocs.dev/) site. It's batteries-included, so people who are new to Fumadocs can get started without setting up all the bits and bobs themselves. It's MIT licensed, and there's a live demo.
+
+## Why I built it
+
+I first started using Fumadocs when I was at [Meeting BaaS](https://www.meetingbaas.com/), and I fell in love with the framework. After that I started using it for all my projects, like [Coolify Tweaks](/projects/coolify_tweaks) and other stuff.
+
+I had a few sites I wanted to use Fumadocs for, so I decided to make a starter template, so it'd be easy for anyone new to get started with it.
+
+## What's inside
+
+It comes with an AI assistant, OpenAPI support, search, folder grouping and sidebar tabs, where each top-level folder (the docs, the API reference and the changelog) gets its own sidebar.
+
+Under the hood it's Fumadocs with Orama search, AI chat through the [AI SDK](https://ai-sdk.dev/), OpenAPI pages and `llms.txt` routes, so AI tools can read the whole site in one go. [Shadcn SaaS Landing](/projects/shadcn_saas_landing) is also built on Fumadocs.
+
+Code samples use Shiki and [Twoslash](https://twoslash.netlify.app/), so they're type-checked with real hovers. Layout config is shared, and the OpenAPI integration turns your schema into API reference pages with a request playground.
+
+<Screens>
+  <Screen frame='wide' height={1060} src='/images/projects/fumadocs_starter/twoslash-hover.webp' width={1200} alt='A Twoslash hover over console in a code sample, showing its type and the Node.js docs, with an autocomplete list below' />
+  <Screen frame='wide' height={1000} src='/images/projects/fumadocs_starter/api-reference.webp' width={1600} alt='An API reference page for a POST endpoint, with a request playground, a Send button and cURL, JavaScript, Go, Python, Java and C# samples' />
+</Screens>

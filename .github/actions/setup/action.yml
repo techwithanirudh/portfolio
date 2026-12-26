@@ -6,12 +6,9 @@ runs:
   steps:
     - uses: actions/setup-node@v4
       with:
-        node-version: '22'
+        node-version-file: .nvmrc
 
     - uses: oven-sh/setup-bun@v2
-
-    - shell: bash
-      run: bun add -g turbo
 
     - shell: bash
       run: bun install
@@ -22,7 +19,6 @@ runs:
         cat << EOF > .env
         DATABASE_URL="postgresql://postgres:password@localhost:5432/blog"
         RESEND_API_KEY="re_dummy_key"
-        RESEND_AUDIENCE_ID="aud_dummy"
         EMAIL_FROM="blog@example.com"
         EMAIL_TO="receiver@gmail.com"
         BETTER_AUTH_URL="http://localhost:3000"

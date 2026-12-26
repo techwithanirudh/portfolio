@@ -16,20 +16,7 @@ const PALETTES = {
 
 const MAX_PIXEL_RATIO = 1.5
 
-const FADES = {
-  bottom:
-    '[mask-image:radial-gradient(ellipse_70%_90%_at_50%_100%,black_20%,transparent_75%)]',
-  corner:
-    '[mask-image:radial-gradient(ellipse_75%_105%_at_100%_100%,black_25%,transparent_80%)]',
-}
-
-export function GrainBackdrop({
-  className,
-  fade = 'corner',
-}: {
-  className?: string
-  fade?: keyof typeof FADES
-}) {
+export function GrainBackdrop({ className }: { className?: string }) {
   const { resolvedTheme } = useTheme()
   const colors = PALETTES[resolvedTheme === 'light' ? 'light' : 'dark']
   const reduceMotion = useReducedMotion()
@@ -57,11 +44,9 @@ export function GrainBackdrop({
     <GrainGradient
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-0 opacity-80 dark:opacity-100',
-        // Eases in from nothing to its own opacity while WebGL spins up,
-        // instead of popping in on the first frame it draws
+        'pointer-events-none absolute inset-0',
         'fade-in animate-in fill-mode-both delay-150 duration-1400 ease-out motion-reduce:animate-none',
-        FADES[fade],
+        '[mask-image:radial-gradient(ellipse_70%_90%_at_50%_100%,black_20%,transparent_75%)]',
         className
       )}
       colorBack='#00000000'

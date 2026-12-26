@@ -1,17 +1,15 @@
-import { Children, isValidElement, type ReactNode } from 'react'
+import { Children, type ReactNode } from 'react'
 import { ViewAnimation } from '@/components/view-animation'
+import { staggerDelay } from '@/lib/stagger'
 import { cn } from '@/lib/utils'
 
 export interface SectionHeaderProps {
-  align?: 'left' | 'center'
   as?: 'h1' | 'h2'
   children?: ReactNode
   className?: string
-  description?: string | ReactNode | null
-  descriptionClassName?: string
+  description?: ReactNode
   sticky?: boolean
-  title: string | ReactNode
-  titleClassName?: string
+  title: ReactNode
 }
 
 export const SectionHeader = ({
@@ -19,16 +17,12 @@ export const SectionHeader = ({
   description,
   children,
   className,
-  titleClassName,
-  descriptionClassName,
-  align = 'center',
   as: Heading = 'h2',
   sticky = false,
 }: SectionHeaderProps) => (
   <div
     className={cn(
-      'flex flex-col gap-4',
-      align === 'center' ? 'items-center text-center' : 'items-start text-left',
+      'flex flex-col items-start gap-4 text-left',
       sticky ? 'sm:sticky sm:top-16' : null,
       className
     )}
@@ -36,9 +30,8 @@ export const SectionHeader = ({
     <ViewAnimation>
       <Heading
         className={cn(
-          'typography-title text-balance font-normal text-3xl leading-tight tracking-tighter',
-          'md:text-5xl',
-          titleClassName
+          'typography-title text-balance font-normal text-[1.75rem] leading-tight tracking-tighter sm:text-3xl',
+          'md:text-5xl'
         )}
       >
         {title}
@@ -46,26 +39,15 @@ export const SectionHeader = ({
     </ViewAnimation>
     {description && (
       <ViewAnimation delay={0.1}>
-        <p
-          className={cn(
-            'text-pretty text-base text-muted-foreground',
-            descriptionClassName
-          )}
-        >
+        <p className='text-pretty text-[0.95rem] text-muted-foreground sm:text-base'>
           {description}
         </p>
       </ViewAnimation>
     )}
-    {Children.map(Children.toArray(children), (child, index) => {
-      const key = isValidElement(child)
-        ? (child.key ?? `section-header-child-${index}`)
-        : `${String(child)}-${index}`
-
-      return child ? (
-        <ViewAnimation delay={0.1 + index * 0.05} key={key}>
-          {child}
-        </ViewAnimation>
+    {Children.map(Children.toArray(children), (child, index) =>
+      child ? (
+        <ViewAnimation delay={staggerDelay(index, 0.1)}>{child}</ViewAnimation>
       ) : null
-    })}
+    )}
   </div>
 )

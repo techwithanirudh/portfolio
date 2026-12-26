@@ -1,5 +1,5 @@
-import { getPosts } from './blog'
-import { getWorkPages } from './work'
+import { type BlogPage, getPosts } from './blog'
+import { getProjectPages, type ProjectPage } from './projects'
 
 export interface PageEntry {
   description?: string
@@ -8,17 +8,18 @@ export interface PageEntry {
   url: string
 }
 
-export const getPageEntries = (): PageEntry[] => [
-  ...getPosts().map((page) => ({
-    description: page.data.description,
-    tag: 'blog' as const,
-    title: page.data.title ?? 'Untitled',
-    url: page.url,
-  })),
-  ...getWorkPages().map((page) => ({
-    description: page.data.description,
-    tag: 'projects' as const,
-    title: page.data.title ?? 'Untitled',
-    url: page.url,
-  })),
+export const getTaggedPages = (): {
+  page: BlogPage | ProjectPage
+  tag: PageEntry['tag']
+}[] => [
+  ...getPosts().map((page) => ({ page, tag: 'blog' as const })),
+  ...getProjectPages().map((page) => ({ page, tag: 'projects' as const })),
 ]
+
+export const getPageEntries = (): PageEntry[] =>
+  getTaggedPages().map(({ page, tag }) => ({
+    description: page.data.description,
+    tag,
+    title: page.data.title,
+    url: page.url,
+  }))

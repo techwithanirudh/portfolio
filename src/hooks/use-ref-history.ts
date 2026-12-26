@@ -3,7 +3,6 @@
 import { useRef } from 'react'
 
 interface UseRefHistoryReturn<T> {
-  canRedo: () => boolean
   canUndo: () => boolean
   clear: () => void
   push: (value: T) => void
@@ -43,7 +42,6 @@ export function useRefHistory<T>(): UseRefHistoryReturn<T> {
   }
 
   const canUndo = () => index.current >= 0
-  const canRedo = () => index.current < entries.current.length - 1
 
-  return { canRedo, canUndo, clear, push, redo, undo }
+  return { canUndo, clear, push, redo, undo }
 }
