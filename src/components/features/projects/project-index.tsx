@@ -20,7 +20,7 @@ interface ProjectIndexItem {
 }
 
 const Cover = ({ project }: { project: ProjectIndexItem }) => (
-  <div className='relative aspect-video w-full overflow-hidden rounded-md bg-muted/60 outline outline-black/10 -outline-offset-1 dark:outline-white/10'>
+  <div className='relative aspect-video w-full overflow-hidden rounded-md bg-muted/60 outline outline-black/10 -outline-offset-1 transition-transform group-hover:scale-102 dark:outline-white/10'>
     {project.image && (
       <ViewTransition
         name={projectTransitionName(project.slug, 'image')}
@@ -67,7 +67,7 @@ export const ProjectIndex = ({
   <div>
     <ViewAnimation>
       <SearchRedirectInput
-        className='h-10 min-w-full rounded-none border-0 px-4 shadow-none ring-inset'
+        className='h-10 min-w-full rounded-none border-0 px-4 shadow-none ring-inset has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-primary/60'
         placeholder='Search projects…'
         tag='projects'
       />
