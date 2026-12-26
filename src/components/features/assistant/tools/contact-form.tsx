@@ -48,7 +48,7 @@ export function ContactFormCanceled() {
     <div className='flex flex-col gap-2 bg-muted/40 p-3 text-muted-foreground text-sm'>
       <div className='flex items-center gap-2'>
         <Icons.info className='size-4 shrink-0' />
-        <p>message canceled. you can keep chatting.</p>
+        <p>message canceled.</p>
       </div>
     </div>
   )

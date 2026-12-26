@@ -95,12 +95,15 @@ function SuggestedQuestions() {
   }
 
   return (
-    <Suggestions aria-label='Suggested questions' className='pt-1' role='group'>
-      {suggestions.map(({ icon, text }, index) => (
+    <Suggestions
+      aria-label='Suggested questions'
+      // The input below draws its own line
+      className='border-b-0'
+      role='group'
+    >
+      {suggestions.map(({ icon, text }) => (
         <Suggestion
-          className={cn(
-            index === 0 && 'border-primary/50 text-primary [&_svg]:text-primary'
-          )}
+          className='in-data-expanded:px-[max(0.75rem,calc(50%-360px+0.75rem))]'
           key={text}
           onClick={ask}
           suggestion={text}
@@ -175,54 +178,57 @@ export function MessageList({
     )
       ? allMessages.slice(0, -1)
       : allMessages
+  const isEmpty = messages.length === 0 && !isFailed
 
   return (
-    <Conversation
-      aria-busy={isBusy}
-      aria-label='Conversation with Simba'
-      className='min-h-0 flex-1'
-      data-lenis-prevent
-    >
-      <ConversationContent
-        className={cn('px-3 py-4', expandedColumn)}
-        scrollClassName='fd-scroll-container supports-timeline-scroll:scroll-fade-effect-y'
+    <>
+      <Conversation
+        aria-busy={isBusy}
+        aria-label='Conversation with Simba'
+        className='min-h-0 flex-1'
+        data-lenis-prevent
       >
-        {messages.length === 0 && !isFailed ? (
-          <ConversationEmptyState>
-            <AvatarIcon
-              className='transition-transform hover:scale-110'
-              size={64}
-            />
-            <p>
-              {`hey, i'm simba, ${ownerName}'s dog. i can answer questions about him, his work, or the site.`}
-            </p>
-            <SuggestedQuestions />
-          </ConversationEmptyState>
-        ) : (
-          messages.map((item, idx) => (
-            <AssistantMessage
-              isInProgress={messages.length - 1 === idx && isBusy}
-              key={item.id}
-              message={item}
-              showActions={
-                messages.length - 1 === idx &&
-                item.role === 'assistant' &&
-                status === 'ready'
-              }
-            />
-          ))
-        )}
-        {isAwaitingReply ? (
-          <SimbaTurn>
-            <div className='col-start-2'>
-              <MessagePending />
-            </div>
-          </SimbaTurn>
-        ) : null}
-        {isFailed ? <ReplyError /> : null}
-      </ConversationContent>
-      <ConversationScrollButton />
-    </Conversation>
+        <ConversationContent
+          className={cn('px-3 py-4', expandedColumn)}
+          scrollClassName='fd-scroll-container supports-timeline-scroll:scroll-fade-effect-y'
+        >
+          {isEmpty ? (
+            <ConversationEmptyState>
+              <AvatarIcon
+                className='transition-transform hover:scale-110'
+                size={64}
+              />
+              <p>
+                {`hey, i'm simba, ${ownerName}'s dog. i can answer questions about him, his work, or the site.`}
+              </p>
+            </ConversationEmptyState>
+          ) : (
+            messages.map((item, idx) => (
+              <AssistantMessage
+                isInProgress={messages.length - 1 === idx && isBusy}
+                key={item.id}
+                message={item}
+                showActions={
+                  messages.length - 1 === idx &&
+                  item.role === 'assistant' &&
+                  status === 'ready'
+                }
+              />
+            ))
+          )}
+          {isAwaitingReply ? (
+            <SimbaTurn>
+              <div className='col-start-2'>
+                <MessagePending />
+              </div>
+            </SimbaTurn>
+          ) : null}
+          {isFailed ? <ReplyError /> : null}
+        </ConversationContent>
+        <ConversationScrollButton />
+      </Conversation>
+      {isEmpty ? <SuggestedQuestions /> : null}
+    </>
   )
 }
 

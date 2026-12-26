@@ -7,7 +7,7 @@ type SuggestionsProps = ComponentProps<'div'>
 
 export const Suggestions = ({ className, ...props }: SuggestionsProps) => (
   <div
-    className={cn('flex flex-wrap justify-center gap-1.5', className)}
+    className={cn('dashed-stack flex shrink-0 flex-col', className)}
     {...props}
   />
 )
@@ -25,7 +25,7 @@ export const Suggestion = ({
 }: SuggestionProps) => (
   <button
     className={cn(
-      'inline-flex items-center gap-1.5 rounded-full border border-border border-dashed bg-card px-2.5 py-1 text-foreground text-xs outline-none transition-[background-color,scale] duration-150 ease-out-strong hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
+      'flex items-center gap-2.5 px-3 py-2.5 text-left text-foreground text-sm transition-colors hover:bg-card focus-visible:bg-card focus-visible:-outline-offset-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
       className
     )}
     onClick={() => onClick(suggestion)}
