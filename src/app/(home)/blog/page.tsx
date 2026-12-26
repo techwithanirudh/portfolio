@@ -9,7 +9,7 @@ import { PostIndex } from './_components/post-index'
 export default function Page() {
   return (
     <>
-      <Hero />
+      <Hero description={pages.blog.description} title={pages.blog.title} />
       <PostIndex posts={getSortedByDatePosts()} />
       <CollectionPageJsonLd
         description={pages.blog.description}

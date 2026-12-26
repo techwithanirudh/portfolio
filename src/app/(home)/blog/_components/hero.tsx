@@ -1,9 +1,15 @@
 import { Icons } from '@/components/icons/icons'
 import { HeroSection } from '@/components/layout/sections/hero'
 import { buttonVariants } from '@/components/ui/button'
-import { pages } from '@/constants/pages'
 
-export const Hero = () => (
+/** Shared by the index and the tag pages, so switching tags moves nothing */
+export const Hero = ({
+  description,
+  title,
+}: {
+  description: string
+  title: string
+}) => (
   <HeroSection
     action={
       <a
@@ -21,7 +27,10 @@ export const Hero = () => (
         <Icons.rss className='size-5' />
       </a>
     }
-    description={pages.blog.description}
-    title={pages.blog.title}
+    // Two lines on phones, where the index description wraps and a post count doesn't
+    description={
+      <span className='block max-sm:min-h-[2lh]'>{description}</span>
+    }
+    title={title}
   />
 )
