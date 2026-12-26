@@ -1,5 +1,4 @@
 // adapted from https://github.com/braydoncoyer/braydoncoyer.dev/
-import * as m from 'motion/react-m'
 import { BlurImage } from '@/components/blur-image'
 import { AdjacentNav } from '@/components/features/adjacent-nav'
 import { TagCard } from '@/components/features/blog/tag-card'
@@ -69,14 +68,9 @@ export const Header = ({ next, page, previous }: HeaderProps) => {
                 {page.data.description}
               </p>
             </div>
-            <m.div
-              animate={{ opacity: 1 }}
-              className='text-slate-200 text-xs dark:text-foreground/45'
-              initial={{ opacity: 0 }}
-              transition={{ delay: 0.3, duration: 0.3 }}
-            >
+            <p className='text-slate-200 text-xs dark:text-foreground/45'>
               {formatLongDate(page.data.date)}
-            </m.div>
+            </p>
           </div>
         </div>
       </div>
