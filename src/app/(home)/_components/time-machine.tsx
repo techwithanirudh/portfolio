@@ -136,6 +136,9 @@ export function TimeMachine() {
         onFocus={() => setArmed(true)}
         onKeyDown={onKeyDown}
         onKeyUp={(event) => HOLD_KEYS.has(event.key) && release()}
+        // A mouse press would leave the dial focused, and the next key pressed
+        // anywhere would then draw a focus ring that stays
+        onMouseDown={(event) => event.preventDefault()}
         onPointerCancel={onPointerEnd}
         onPointerDown={onPointerDown}
         onPointerEnter={() => setArmed(true)}
