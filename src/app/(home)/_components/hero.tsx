@@ -16,7 +16,6 @@ import heroGradient1200 from '@/public/images/hero-gradient/1200.avif'
 import heroGradient1408 from '@/public/images/hero-gradient/1408.avif'
 import heroGradient from '@/public/images/hero-gradient.png'
 import { HeroIntro } from './hero-intro'
-import { TimeMachine } from './time-machine'
 
 const gradientSizes =
   '(min-width: 1024px) 1004px, (min-width: 768px) 900px, (min-width: 640px) 720px, 560px'
@@ -103,9 +102,6 @@ const Hero = () => (
         >
           <Icons.github />
         </a>
-      </ViewAnimation>
-      <ViewAnimation className='flex' delay={0.25}>
-        <TimeMachine />
       </ViewAnimation>
     </div>
   </Section>
