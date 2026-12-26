@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
+import { Hero } from '@/app/(home)/blog/_components/hero'
 import { PostIndex } from '@/app/(home)/blog/_components/post-index'
 import { tagPath } from '@/components/features/blog/tag-path'
 import { TagJsonLd } from '@/components/json-ld'
-import { HeroSection } from '@/components/layout/sections/hero'
 import { createMetadata } from '@/lib/metadata'
 import { getPostsByTag, getTags } from '@/lib/source'
 
@@ -18,12 +18,8 @@ export default async function Page(props: Props) {
 
   return (
     <>
-      <HeroSection
-        caption={
-          <span className='font-mono text-sm'>
-            {`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
-          </span>
-        }
+      <Hero
+        description={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
         title={tag}
       />
       <PostIndex activeTag={tag} posts={posts} />

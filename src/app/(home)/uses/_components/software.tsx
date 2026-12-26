@@ -1,7 +1,37 @@
 import { externalLinkProps } from '@/components/external-link'
 import { Icons } from '@/components/icons/icons'
+import { cn } from '@/lib/utils'
 import type { SoftwareItem } from '@/types/uses'
 import { Logo } from './logo'
+
+// Matches the grid's column classes, so the last row fills up at every width
+const COLUMN_STEPS = [
+  { columns: 2, hidden: 'max-sm:hidden' },
+  { columns: 4, hidden: 'sm:max-md:hidden' },
+  { columns: 5, hidden: 'md:max-lg:hidden' },
+  { columns: 8, hidden: 'lg:hidden' },
+]
+
+const CELL = 'border-border border-r border-b bg-card'
+
+function EmptyCells({ itemCount }: { itemCount: number }) {
+  const steps = COLUMN_STEPS.map(({ columns, hidden }) => ({
+    empty: (columns - (itemCount % columns)) % columns,
+    hidden,
+  }))
+  const count = Math.max(...steps.map(({ empty }) => empty))
+
+  return Array.from({ length: count }, (_, index) => index).map((index) => (
+    <div
+      aria-hidden
+      className={cn(
+        CELL,
+        steps.filter(({ empty }) => index >= empty).map(({ hidden }) => hidden)
+      )}
+      key={index}
+    />
+  ))
+}
 
 function AppIcon({ name, url, logo, featured }: SoftwareItem) {
   return (
@@ -43,13 +73,11 @@ export function SoftwareGrid({ items }: SoftwareGridProps) {
     <div className='overflow-hidden'>
       <div className='-mr-px -mb-px grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8'>
         {sortedItems.map((item) => (
-          <div
-            className='border-border border-r border-b bg-card'
-            key={item.name}
-          >
+          <div className={CELL} key={item.name}>
             <AppIcon {...item} />
           </div>
         ))}
+        <EmptyCells itemCount={items.length} />
       </div>
     </div>
   )

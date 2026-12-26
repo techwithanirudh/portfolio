@@ -15,7 +15,7 @@ const ResumeSection = ({
   title: string
 }) => (
   <section className='break-inside-avoid-page'>
-    <h2 className='mb-3 border-border border-b border-dashed pb-1 font-medium text-base tracking-tight'>
+    <h2 className='mb-[1.25em] border-border border-b border-dashed pb-[0.5em] font-medium text-[1.25em] tracking-tight'>
       {title}
     </h2>
     {children}
@@ -31,23 +31,24 @@ export default function ResumePage() {
       data-resume
     >
       <div className='sticky top-0 z-10 border-border border-b border-dashed bg-background/80 backdrop-blur-sm print:hidden'>
-        <div className='mx-auto flex h-14 max-w-[calc(210mm+2px)] items-center justify-end border-border border-dashed px-6 sm:border-x'>
+        <div className='mx-auto flex h-14 max-w-4xl items-center justify-end border-border border-dashed px-6 sm:border-x'>
           <PrintButton />
         </div>
       </div>
 
-      <article className='mx-auto flex w-full max-w-[calc(210mm+2px)] flex-1 flex-col gap-6 border-border border-dashed p-6 pb-28 text-[0.8125rem] leading-relaxed sm:border-x sm:p-[14mm] md:pb-[14mm] print:max-w-none print:border-0 print:p-0'>
-        <header className='flex flex-col gap-2'>
+      {/* Sized in em, so print shrinks the whole page from one font size */}
+      <article className='mx-auto flex w-full max-w-4xl flex-1 flex-col gap-[3em] border-border border-dashed p-6 pb-28 text-[0.9375rem] leading-relaxed sm:border-x sm:p-14 md:pb-14 print:max-w-none print:border-0 print:p-0 print:text-[0.6875rem]'>
+        <header className='flex flex-col gap-[0.75em]'>
           <div className='flex flex-wrap items-baseline justify-between gap-x-4'>
-            <h1 className='font-heading font-medium text-3xl tracking-tight'>
+            <h1 className='font-heading font-medium text-[2.4em] leading-tight tracking-tight'>
               {resume.name}
             </h1>
-            <span className='font-mono text-muted-foreground text-xs'>
+            <span className='font-mono text-[0.85em] text-muted-foreground'>
               {resume.location}
             </span>
           </div>
           <p className='text-foreground/80'>{resume.description}</p>
-          <ul className='flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.6875rem] text-muted-foreground'>
+          <ul className='flex flex-wrap gap-x-[1.25em] gap-y-[0.25em] text-[0.875em]'>
             {resume.links.map((link) => (
               <li key={link.url}>
                 <a className={linkClass} href={link.url}>
@@ -59,9 +60,12 @@ export default function ResumePage() {
         </header>
 
         <ResumeSection title='Experience'>
-          <ol className='flex flex-col gap-4'>
+          <ol className='flex flex-col gap-[2em]'>
             {resume.experience.map((job) => (
-              <li className='break-inside-avoid' key={job.id}>
+              <li
+                className='flex break-inside-avoid flex-col gap-[0.4em]'
+                key={job.id}
+              >
                 <div className='flex flex-wrap items-baseline justify-between gap-x-4'>
                   <h3 className='font-medium'>
                     {job.title} ·{' '}
@@ -73,7 +77,7 @@ export default function ResumePage() {
                       job.company
                     )}
                   </h3>
-                  <span className='font-mono text-[0.6875rem] text-muted-foreground tabular-nums'>
+                  <span className='font-mono text-[0.8em] text-muted-foreground tabular-nums'>
                     {job.period}
                   </span>
                 </div>
@@ -81,7 +85,7 @@ export default function ResumePage() {
                   <p className='text-foreground/80'>{job.description}</p>
                 )}
                 {job.skills ? (
-                  <p className='font-mono text-[0.6875rem] text-muted-foreground'>
+                  <p className='font-mono text-[0.8em] text-muted-foreground'>
                     {job.skills}
                   </p>
                 ) : null}
@@ -91,9 +95,12 @@ export default function ResumePage() {
         </ResumeSection>
 
         <ResumeSection title='Selected projects'>
-          <ol className='grid gap-x-6 gap-y-3 sm:grid-cols-2 print:grid-cols-2'>
+          <ol className='grid gap-x-[2.5em] gap-y-[1.75em] sm:grid-cols-2 print:grid-cols-2'>
             {resume.projects.map((project) => (
-              <li className='min-w-0 break-inside-avoid' key={project.url}>
+              <li
+                className='flex min-w-0 break-inside-avoid flex-col gap-[0.4em]'
+                key={project.url}
+              >
                 <div className='flex items-baseline justify-between gap-2'>
                   <h3 className='font-medium'>
                     {project.href ? (
@@ -104,11 +111,11 @@ export default function ResumePage() {
                       project.title
                     )}
                   </h3>
-                  <span className='font-mono text-[0.6875rem] text-muted-foreground tabular-nums'>
+                  <span className='font-mono text-[0.8em] text-muted-foreground tabular-nums'>
                     {project.year}
                   </span>
                 </div>
-                <p className='line-clamp-2 min-h-[2lh] text-foreground/80'>
+                <p className='line-clamp-2 text-pretty text-foreground/80'>
                   {project.description}
                 </p>
               </li>
@@ -117,10 +124,10 @@ export default function ResumePage() {
         </ResumeSection>
 
         <ResumeSection title='Stack'>
-          <dl className='grid grid-cols-[auto_1fr] gap-x-4 gap-y-1'>
+          <dl className='grid grid-cols-[auto_1fr] items-baseline gap-x-[2em] gap-y-[0.6em]'>
             {resume.stack.map(([category, labels]) => (
               <div className='contents' key={category}>
-                <dt className='font-mono text-[0.6875rem] text-muted-foreground leading-relaxed'>
+                <dt className='font-mono text-[0.8em] text-muted-foreground'>
                   {category}
                 </dt>
                 <dd className='text-foreground/80'>{labels.join(', ')}</dd>

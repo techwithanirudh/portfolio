@@ -29,20 +29,25 @@ export const FAQ = () => (
       />
     </SplitSectionSidebar>
 
-    <SplitSectionContent>
+    <SplitSectionContent className='flex'>
       {/* The first answer starts open, so the section isn't just four closed rows */}
       <Accordion className='w-full' defaultValue={['index-0']}>
         {faq.map((item, index) => (
           <ViewAnimation
-            className='border-border border-b border-dashed'
+            className='flex grow flex-col border-border not-last:border-b border-dashed'
             delay={staggerDelay(index)}
             key={item.question}
           >
-            <AccordionItem value={`index-${index}`}>
-              <AccordionTrigger className='items-center rounded-none px-4 hover:bg-card hover:no-underline focus-visible:border-transparent focus-visible:bg-card focus-visible:ring-1 focus-visible:ring-primary/60 focus-visible:ring-inset data-open:bg-card'>
+            <AccordionItem
+              className='relative flex grow flex-col justify-center transition-colors hover:bg-card has-focus-visible:bg-card'
+              value={`index-${index}`}
+            >
+              <AccordionTrigger className='static items-center gap-4 rounded-none px-6 py-6 text-base after:absolute after:inset-0 hover:no-underline focus-visible:border-transparent focus-visible:ring-0 focus-visible:after:ring-1 focus-visible:after:ring-primary/60 focus-visible:after:ring-inset md:text-lg'>
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className='p-4'>{item.answer}</AccordionContent>
+              <AccordionContent className='relative z-1 max-w-xl px-6 pb-6 text-base text-muted-foreground leading-relaxed'>
+                {item.answer}
+              </AccordionContent>
             </AccordionItem>
           </ViewAnimation>
         ))}
