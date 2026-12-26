@@ -43,7 +43,7 @@ export default function Stack(): React.ReactElement {
 function TechBadge({ item: { href, icon, label } }: { item: TechStackItem }) {
   return (
     <Badge
-      className='group/tag gap-1.5 rounded-full px-2.5 py-1 font-mono text-muted-foreground text-xs transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent focus-visible:text-foreground'
+      className='group/tag gap-1.5 rounded-full px-2.5 py-1 font-mono text-muted-foreground text-xs transition-[color,background-color,rotate] hover:-rotate-3 hover:bg-accent hover:text-foreground focus-visible:-rotate-3 focus-visible:bg-accent focus-visible:text-foreground'
       render={
         <a aria-label={label} href={href} rel='noreferrer' target='_blank' />
       }

@@ -13,7 +13,7 @@ export const aboutMobileDetail = `${heroDetail}.`
 
 export const aboutIntro = [
   "I'm Anirudh, a full-stack developer who builds practical web apps. I started tinkering with Lego and kept building from there.",
-  'My stack is Next.js, TypeScript, tRPC, Drizzle, and PostgreSQL. Python was part of my early experiments. I build products like [Depensa](/projects/depensa), [Coolify Tweaks](/projects/coolify_tweaks), and [Shadcn Portfolio](/projects/shadcn_portfolio).',
+  'My stack is Next.js, TypeScript, tRPC, Drizzle, and PostgreSQL. Python was part of my early experiments. I build products like [Depensa](/projects/depensa), [Coolify Tweaks](/projects/coolify_tweaks), and [Transcript Seeker](/projects/transcript_seeker).',
 ]
 
 export const contactIntro =
