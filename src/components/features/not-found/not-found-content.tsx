@@ -24,9 +24,7 @@ export function NotFoundContent() {
       <Section>
         <div className='flex items-end justify-between gap-6 overflow-hidden px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10'>
           <div className='flex flex-col gap-3'>
-            <p className='font-mono text-muted-foreground text-xs uppercase tracking-widest'>
-              404
-            </p>
+            <p className='font-mono text-muted-foreground text-xs'>404</p>
             <h1 className='text-balance font-normal text-4xl leading-tight tracking-tighter md:text-5xl'>
               Simba ate this page
               <TitleDot />

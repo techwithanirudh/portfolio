@@ -37,13 +37,11 @@ function Section({
       <h2
         style={{
           borderBottom: `1px dashed ${rule}`,
-          color: muted,
-          fontFamily: 'Geist Mono',
-          letterSpacing: '0.12em',
+          fontWeight: 500,
+          letterSpacing: '-0.01em',
           margin: 0,
-          textTransform: 'uppercase',
         }}
-        tw='pb-1 text-[9px]'
+        tw='pb-1 text-[15px]'
       >
         {title}
       </h2>

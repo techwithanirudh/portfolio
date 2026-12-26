@@ -15,7 +15,7 @@ const ResumeSection = ({
   title: string
 }) => (
   <section className='break-inside-avoid-page'>
-    <h2 className='mb-3 border-border border-b border-dashed pb-1 font-mono text-[0.6875rem] text-muted-foreground uppercase tracking-widest'>
+    <h2 className='mb-3 border-border border-b border-dashed pb-1 font-medium text-base tracking-tight'>
       {title}
     </h2>
     {children}
