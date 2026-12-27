@@ -116,10 +116,12 @@ export const GuestbookEntryCard = ({
         <p className={handwriting(entry.message)}>{entry.message}</p>
       )}
       <div>
-        {entry.signature ? (
-          <Signature name={entry.name} src={entry.signature} />
-        ) : null}
-        <EntryByline entry={entry} />
+        <div className='flex items-end justify-between gap-2'>
+          <EntryByline entry={entry} />
+          {entry.signature ? (
+            <Signature name={entry.name} src={entry.signature} />
+          ) : null}
+        </div>
         {isEditing ? (
           <div className='h-4' />
         ) : (

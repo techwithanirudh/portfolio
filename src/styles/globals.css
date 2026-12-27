@@ -438,6 +438,12 @@ html > body[data-scroll-locked] {
   paint-order: stroke fill;
 }
 
+/* Saved signatures are a hairline, so this fills them out to the weight of the writing */
+@utility ink {
+  --ink: color-mix(in oklab, var(--color-foreground) 80%, transparent);
+  filter: drop-shadow(0.5px 0 0 var(--ink)) drop-shadow(0 0.5px 0 var(--ink));
+}
+
 @utility paper-graph {
   --rule: rgb(64 96 176 / 0.085);
   background-image:
@@ -447,7 +453,7 @@ html > body[data-scroll-locked] {
   background-size: 14px 14px;
 
   :where(.dark) & {
-    --rule: rgb(255 255 255 / 0.05);
+    --rule: rgb(255 255 255 / 0.035);
   }
 }
 

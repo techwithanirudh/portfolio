@@ -20,8 +20,8 @@ const LIFT_SPEED = 3
 
 interface Ink {
   height: number
-  /** Blank space before the ink, which the note takes back */
-  left: number
+  /** Blank space after the ink, which the note takes back */
+  right: number
   strokes: Point[][]
   width: number
 }
@@ -40,8 +40,8 @@ const readInk = (image: HTMLImageElement): Ink | null => {
   if (strokes.length === 0) {
     return null
   }
-  const left = Math.min(...strokes.flat().map(({ x }) => x))
-  return { height, left, strokes, width }
+  const right = width - Math.max(...strokes.flat().map(({ x }) => x))
+  return { height, right, strokes, width }
 }
 
 const toPath = (stroke: Point[]) =>
@@ -198,9 +198,9 @@ export const Signature = ({ name, src }: { name: string; src: string }) => {
 
   return (
     <m.div
-      className='relative -mt-3 -mb-1 h-[63px] w-[140px]'
+      className='ink relative -mt-3 -mb-1 h-[63px] w-[140px] shrink-0'
       onViewportEnter={() => setIsSeen(true)}
-      style={{ x: ink ? (-ink.left * WIDTH) / ink.width : 0 }}
+      style={{ x: ink ? (ink.right * WIDTH) / ink.width : 0 }}
       viewport={{ amount: 0.8, once: true }}
     >
       <Image
