@@ -12,13 +12,10 @@ interface EmptyLink {
 export const PostEmpty = ({
   className,
   link = { href: pages.blog.path, label: 'See every post' },
-  tag,
 }: {
   className?: string
   /** Where the way back goes; null leaves it out */
   link?: EmptyLink | null
-  /** The tag being filtered on, which the message names */
-  tag?: string
 }) => (
   <div
     className={cn(
@@ -28,9 +25,7 @@ export const PostEmpty = ({
     role='status'
   >
     <PageSimba pose='rest' size={96} />
-    <p className='font-medium'>
-      {tag ? `Nothing tagged ${tag} yet.` : 'Nothing matches that yet.'}
-    </p>
+    <p className='font-medium'>Nothing matches that yet.</p>
     {link && (
       <Link
         className='group inline-flex items-center gap-1.5 text-muted-foreground text-sm transition-colors hover:text-foreground'

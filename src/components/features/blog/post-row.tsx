@@ -1,41 +1,26 @@
 import Link from 'next/link'
 import { Icons } from '@/components/icons/icons'
-import { formatDate, formatMonthDay } from '@/lib/format-date'
+import { formatDate } from '@/lib/format-date'
 import type { BlogPage } from '@/lib/source'
-import { cn } from '@/lib/utils'
-import { AuthorByline } from './author-byline'
-
-interface PostRowProps {
-  /** `short` drops the year ("Feb 25") for lists already grouped by year */
-  date?: 'short' | 'full'
-  /** Drops the author and #tags line, for short previews that only need the title and gist */
-  meta?: boolean
-  post: BlogPage
-}
 
 /**
  * The mono `<time>` rail beside the text column is adapted from braydoncoyer.dev
  * by Braydon Coyer (no license, used with attribution):
  * https://github.com/braydoncoyer/braydoncoyer.dev/blob/v4/app/components/BlogPostList.tsx
  */
-export const PostRow = ({ date = 'full', meta = true, post }: PostRowProps) => {
-  const { author, date: published, description, tags, title } = post.data
+export const PostRow = ({ post }: { post: BlogPage }) => {
+  const { date, description, title } = post.data
 
   return (
     <Link
-      className={cn(
-        'group grid gap-x-6 gap-y-1.5 px-6 py-6 wide:py-8 transition-colors duration-150 hover:bg-card/80 focus-visible:bg-card/80',
-        date === 'short'
-          ? 'wide:grid-cols-[4.75rem_minmax(0,1fr)]'
-          : 'wide:grid-cols-[7.5rem_minmax(0,1fr)]'
-      )}
+      className='group grid wide:grid-cols-[7.5rem_minmax(0,1fr)] gap-x-6 gap-y-1.5 px-6 py-6 wide:py-8 transition-colors duration-150 hover:bg-card/80 focus-visible:bg-card/80'
       href={post.url}
     >
       <time
         className='font-mono text-muted-foreground text-xs tabular-nums leading-5 wide:leading-7'
-        dateTime={published.toISOString().slice(0, 10)}
+        dateTime={date.toISOString().slice(0, 10)}
       >
-        {date === 'short' ? formatMonthDay(published) : formatDate(published)}
+        {formatDate(date)}
       </time>
       <div className='min-w-0'>
         <h3 className='flex items-center gap-2 text-pretty font-medium text-base wide:text-lg leading-6 wide:leading-7 tracking-tight transition-colors duration-150 group-hover:text-primary group-focus-visible:text-primary'>
@@ -46,27 +31,8 @@ export const PostRow = ({ date = 'full', meta = true, post }: PostRowProps) => {
           />
         </h3>
         {description && (
-          <p
-            className={cn(
-              'mt-1 max-w-[70ch] text-pretty text-muted-foreground text-sm wide:text-base leading-relaxed',
-              // Previews keep phones to the gist; the full list shows it all
-              !meta && 'line-clamp-2 wide:line-clamp-none'
-            )}
-          >
+          <p className='mt-1 line-clamp-2 wide:line-clamp-none max-w-[70ch] text-pretty text-muted-foreground text-sm wide:text-base leading-relaxed'>
             {description}
-          </p>
-        )}
-        {meta && (
-          <p className='mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-muted-foreground text-sm'>
-            {author && <AuthorByline author={author} />}
-            {tags?.map((tag) => (
-              <span key={tag}>
-                <span aria-hidden className='opacity-60'>
-                  #
-                </span>
-                {tag}
-              </span>
-            ))}
           </p>
         )}
       </div>

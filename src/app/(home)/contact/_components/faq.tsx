@@ -16,7 +16,7 @@ import { staggerDelay } from '@/lib/stagger'
 import { AskSimbaLink } from './ask-simba-link'
 
 export const FAQ = () => (
-  <SplitSection fill>
+  <SplitSection>
     <SplitSectionSidebar>
       <SectionHeader
         description={
@@ -29,23 +29,20 @@ export const FAQ = () => (
       />
     </SplitSectionSidebar>
 
-    <SplitSectionContent className='flex'>
+    <SplitSectionContent>
       {/* The first answer starts open, so the section isn't just four closed rows */}
       <Accordion className='w-full' defaultValue={['index-0']}>
         {faq.map((item, index) => (
           <ViewAnimation
-            className='flex grow flex-col border-border not-last:border-b border-dashed'
+            className='border-border not-last:border-b border-dashed'
             delay={staggerDelay(index)}
             key={item.question}
           >
-            <AccordionItem
-              className='relative flex grow flex-col justify-center transition-colors hover:bg-card has-focus-visible:bg-card'
-              value={`index-${index}`}
-            >
-              <AccordionTrigger className='static items-center gap-4 rounded-none px-6 py-6 text-base after:absolute after:inset-0 hover:no-underline focus-visible:border-transparent focus-visible:ring-0 focus-visible:after:ring-1 focus-visible:after:ring-primary/60 focus-visible:after:ring-inset md:text-lg'>
+            <AccordionItem value={`index-${index}`}>
+              <AccordionTrigger className='items-center gap-4 rounded-none px-6 text-base hover:bg-card hover:no-underline focus-visible:border-transparent focus-visible:bg-card focus-visible:ring-1 focus-visible:ring-primary/60 focus-visible:ring-inset'>
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className='relative z-1 max-w-xl px-6 pb-6 text-base text-muted-foreground leading-relaxed'>
+              <AccordionContent className='max-w-xl px-6 pt-1 pb-5 text-muted-foreground leading-relaxed'>
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

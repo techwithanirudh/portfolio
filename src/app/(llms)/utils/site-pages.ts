@@ -69,7 +69,7 @@ export const getSitePages = (): SitePage[] => [
   ...getSortedProjects().map(toSitePage),
   ...getSortedByDatePosts().map(toSitePage),
   ...getTags().map((tag) => ({
-    description: `The blog filtered to posts tagged ${tag}, grouped by year.`,
+    description: `The blog filtered to posts tagged ${tag}, newest first.`,
     path: tagPath(tag),
     sections: [],
     title: `Tag: ${tag}`,

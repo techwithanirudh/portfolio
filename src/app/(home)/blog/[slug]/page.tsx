@@ -78,9 +78,12 @@ export default async function Page(props: {
               <Mdx components={mdxComponents} />
             </MdxContent>
           </div>
-          <div className='lg:supports-timeline-scroll:scroll-fade-effect-y hidden flex-col gap-4 p-4 text-sm lg:sticky lg:top-14 lg:flex lg:h-[calc(100dvh-3.5rem)] lg:w-[250px] lg:self-start lg:overflow-y-auto lg:border-l lg:border-dashed'>
-            {pageActions}
-          </div>
+          <aside className='hidden w-[250px] shrink-0 border-l border-dashed lg:block'>
+            {/* Only as tall as its content, so it stays put until the article ends */}
+            <div className='sticky top-14 flex max-h-[calc(100dvh-3.5rem)] flex-col gap-4 overflow-y-auto p-4 text-sm'>
+              {pageActions}
+            </div>
+          </aside>
         </article>
       </Section>
       <PostJsonLd page={page} />
