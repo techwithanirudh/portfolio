@@ -4,18 +4,11 @@ import { cn } from '@/lib/utils'
 
 interface SplitSectionProps {
   children: ReactNode
-  /** Stretch to the bottom of the page instead of leaving a filler below */
-  fill?: boolean
 }
 
-export const SplitSection = ({ children, fill }: SplitSectionProps) => (
-  <Section fill={fill}>
-    <div
-      className={cn(
-        'grid divide-y divide-dashed divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0',
-        fill && 'flex-1'
-      )}
-    >
+export const SplitSection = ({ children }: SplitSectionProps) => (
+  <Section>
+    <div className='grid divide-y divide-dashed divide-border lg:grid-cols-2 lg:divide-x lg:divide-y-0'>
       {children}
     </div>
   </Section>
