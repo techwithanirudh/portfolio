@@ -22,8 +22,7 @@ export const pages = {
   blog: {
     description: 'Notes on what I build and what I learn along the way.',
     path: '/blog',
-    summary:
-      'Every post grouped by year, newest first, with inline tag filters and post search.',
+    summary: 'Every post, newest first, with post search.',
     title: 'Blog',
   },
   colophon: {

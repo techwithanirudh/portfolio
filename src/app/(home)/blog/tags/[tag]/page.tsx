@@ -22,7 +22,7 @@ export default async function Page(props: Props) {
         description={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`}
         title={tag}
       />
-      <PostIndex activeTag={tag} posts={posts} />
+      <PostIndex posts={posts} />
       <TagJsonLd tag={tag} />
     </>
   )
@@ -38,7 +38,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     alternates: {
       canonical: canonicalUrl,
     },
-    description: `Blog posts tagged ${tag}, grouped by year.`,
+    description: `Blog posts tagged ${tag}, newest first.`,
     openGraph: {
       url: canonicalUrl,
     },
