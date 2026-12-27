@@ -13,6 +13,8 @@ import {
 } from '@/components/ui/popover'
 import { pages } from '@/constants/pages'
 import { error, pop } from '@/lib/audio/minimal'
+import { getActionErrorMessage } from '@/lib/safe-action/error-message'
+import { toast } from '@/lib/toast'
 import type { GuestbookReactionSchema } from '@/lib/validators/guestbook'
 import type { GuestbookReactionItem } from '@/types/guestbook'
 import { toggleGuestbookReaction } from '../actions/guestbook'
@@ -90,8 +92,14 @@ export const GuestbookReactions = ({
     toggleGuestbookReaction,
     {
       currentState: { reactions },
-      onError: () => {
+      onError: ({ error: failure }) => {
         playError()
+        toast.error(
+          getActionErrorMessage(
+            failure,
+            "Your reaction didn't stick. Try again."
+          )
+        )
       },
       updateFn: updateOptimisticReactions,
     }

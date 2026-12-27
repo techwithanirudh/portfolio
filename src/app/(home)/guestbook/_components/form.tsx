@@ -22,9 +22,9 @@ import { dropDraft, readDraft, saveDraft } from './draft'
 import { handwriting } from './handwriting'
 import { Paper } from './paper'
 import { tearOff } from './pin-up'
+import { isSendShortcut } from './shortcut'
 
-const POST_FAILED =
-  "Your entry wasn't posted. Check your connection and try again."
+const POST_FAILED = "Couldn't post that. Try again."
 /** The count shows up once this few characters are left */
 const COUNTDOWN_FROM = 60
 
@@ -139,6 +139,14 @@ export const GuestbookForm = ({
               'field-sizing-content block min-h-22 w-full resize-none bg-transparent caret-primary outline-none placeholder:text-muted-foreground disabled:opacity-60'
             )}
             maxLength={GUESTBOOK_MESSAGE_MAX_LENGTH}
+            onKeyDown={(event) => {
+              if (isSendShortcut(event)) {
+                event.preventDefault()
+                if (!isExecuting) {
+                  event.currentTarget.form?.requestSubmit()
+                }
+              }
+            }}
             placeholder='Say hello…'
             readOnly={isExecuting}
             {...form.register('message', {
@@ -168,7 +176,7 @@ export const GuestbookForm = ({
       <div className='mt-6 flex min-h-10 items-start justify-between gap-4'>
         <p
           className={cn(
-            'pt-2.5 text-sm leading-5',
+            'flex min-h-10 items-center text-balance font-hand text-xl leading-6',
             error ? 'text-destructive' : 'text-muted-foreground'
           )}
           id='guestbook-status'
@@ -180,6 +188,7 @@ export const GuestbookForm = ({
           ) : null}
         </p>
         <Button
+          aria-keyshortcuts='Meta+Enter Control+Enter'
           className='h-10 shrink-0'
           disabled={isExecuting}
           focusableWhenDisabled

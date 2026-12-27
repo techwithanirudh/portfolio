@@ -172,10 +172,14 @@ export const Signature = ({ name, src }: { name: string; src: string }) => {
   const [isLoaded, setIsLoaded] = useState(false)
   const [ink, setInk] = useState<Ink | null>(null)
   const [isSigned, setIsSigned] = useState(false)
+  const [isMissing, setIsMissing] = useState(false)
 
   useEffect(() => {
+    // It can load or fail before React is listening
     if (image.current?.complete) {
-      setIsLoaded(true)
+      const hasFailed = image.current.naturalWidth === 0
+      setIsLoaded(!hasFailed)
+      setIsMissing(hasFailed)
     }
   }, [])
 
@@ -195,6 +199,10 @@ export const Signature = ({ name, src }: { name: string; src: string }) => {
 
   const isBlank = !(reducedMotion || isSigned)
 
+  if (isMissing) {
+    return null
+  }
+
   return (
     <m.div
       className='ink relative -mt-3 -mb-1 -ml-5 h-[54px] w-[120px] shrink-0'
@@ -209,7 +217,7 @@ export const Signature = ({ name, src }: { name: string; src: string }) => {
         data-blank={isBlank ? '' : undefined}
         draggable={false}
         height={HEIGHT}
-        onError={() => setIsSigned(true)}
+        onError={() => setIsMissing(true)}
         onLoad={() => setIsLoaded(true)}
         ref={image}
         src={src}

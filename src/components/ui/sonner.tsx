@@ -35,6 +35,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           '--normal-text': 'var(--color-fd-popover-foreground)',
           '--normal-border': 'var(--color-fd-border)',
           '--border-radius': 'var(--radius)',
+          fontFamily: 'inherit',
         } as React.CSSProperties
       }
       theme={theme as ToasterProps['theme']}

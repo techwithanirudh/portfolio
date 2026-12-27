@@ -634,11 +634,11 @@ html > body[data-scroll-locked] {
 }
 
 /* iOS zooms into any focused field under 16px. Gate on touch, not width, so
-   landscape phones and iPads are covered too */
+   landscape phones and iPads are covered too. Handwriting is always bigger */
 @media (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
-  textarea {
+  textarea:not(.font-hand) {
     font-size: max(16px, 1em);
   }
 }

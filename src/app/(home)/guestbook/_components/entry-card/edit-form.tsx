@@ -3,6 +3,7 @@ import { Icons } from '@/components/icons/icons'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { handwriting } from '../handwriting'
+import { isSendShortcut } from '../shortcut'
 
 interface EntryEditFormProps {
   draft: string
@@ -51,7 +52,14 @@ export const EntryEditForm = ({
         )}
         disabled={isBusy}
         onChange={(event) => onChange(event.target.value)}
-        onKeyDown={cancelOnEscape}
+        onKeyDown={(event) => {
+          if (isSendShortcut(event)) {
+            event.preventDefault()
+            onSave()
+            return
+          }
+          cancelOnEscape(event)
+        }}
         ref={text}
         value={draft}
       />
