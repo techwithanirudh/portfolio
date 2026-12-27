@@ -1,47 +1,33 @@
 'use client'
 
-import { useRef } from 'react'
+import { useState } from 'react'
 
-interface UseRefHistoryReturn<T> {
-  canUndo: () => boolean
-  clear: () => void
-  push: (value: T) => void
-  redo: () => T | undefined
-  undo: () => T | undefined
+const createHistory = <T>() => {
+  let entries: T[] = []
+  let index = -1
+
+  return {
+    canUndo: () => index >= 0,
+    clear: () => {
+      entries = []
+      index = -1
+    },
+    push: (value: T) => {
+      entries = [...entries.slice(0, index + 1), value]
+      index = entries.length - 1
+    },
+    undo: (): T | undefined => {
+      if (index < 0) {
+        return
+      }
+      index -= 1
+      return entries[index]
+    },
+  }
 }
 
-export function useRefHistory<T>(): UseRefHistoryReturn<T> {
-  const entries = useRef<T[]>([])
-  const index = useRef(-1)
-
-  const push = (value: T) => {
-    entries.current = entries.current.slice(0, index.current + 1)
-    entries.current.push(value)
-    index.current = entries.current.length - 1
-  }
-
-  const undo = (): T | undefined => {
-    if (index.current < 0) {
-      return
-    }
-    index.current -= 1
-    return entries.current[index.current]
-  }
-
-  const redo = (): T | undefined => {
-    if (index.current >= entries.current.length - 1) {
-      return
-    }
-    index.current += 1
-    return entries.current[index.current]
-  }
-
-  const clear = () => {
-    entries.current = []
-    index.current = -1
-  }
-
-  const canUndo = () => index.current >= 0
-
-  return { canUndo, clear, push, redo, undo }
+/** Undo history that doesn't rerender. The same object on every render */
+export const useRefHistory = <T>() => {
+  const [history] = useState(createHistory<T>)
+  return history
 }

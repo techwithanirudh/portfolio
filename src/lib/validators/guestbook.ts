@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const GUESTBOOK_MESSAGE_MAX_LENGTH = 500
+export const GUESTBOOK_MESSAGE_MAX_LENGTH = 500
 
 export const SIGNATURE_DATA_URL_PREFIX = 'data:image/png;base64,'
 

@@ -410,6 +410,68 @@ html > body[data-scroll-locked] {
   background-size: 0.25rem 0.25rem;
 }
 
+/* A die-cut sticker: a white edge that follows the shape, then its shadow */
+@utility sticker {
+  filter: drop-shadow(1.5px 0 0 white) drop-shadow(-1.5px 0 0 white)
+    drop-shadow(0 1.5px 0 white) drop-shadow(0 -1.5px 0 white)
+    drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+}
+
+/* A sticker you put there, with a line around the cut */
+@utility sticker-own {
+  --line: var(--color-primary);
+  filter: drop-shadow(1.5px 0 0 white) drop-shadow(-1.5px 0 0 white)
+    drop-shadow(0 1.5px 0 white) drop-shadow(0 -1.5px 0 white)
+    drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line))
+    drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line))
+    drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
+
+  :where(.dark) & {
+    --line: #6b7cf0;
+  }
+}
+
+/* Lettering cut out of the same white vinyl */
+@utility sticker-text {
+  -webkit-text-stroke: 4px white;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+  paint-order: stroke fill;
+}
+
+@utility paper-graph {
+  --rule: rgb(64 96 176 / 0.085);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-position: 6px 6px;
+  background-size: 14px 14px;
+
+  :where(.dark) & {
+    --rule: rgb(255 255 255 / 0.05);
+  }
+}
+
+/* The bottom right corner folded over. --fold is the color of the back */
+@utility paper-turned {
+  --ear: 16px;
+  background-image: linear-gradient(
+    135deg,
+    rgb(0 0 0 / 0.12) 0 9%,
+    var(--fold) 9% 50%,
+    transparent 50%
+  );
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: var(--ear) var(--ear);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--ear)),
+    calc(100% - var(--ear)) 100%,
+    0 100%
+  );
+}
+
 @utility dashed-stack {
   @apply divide-y divide-dashed divide-border;
 }
