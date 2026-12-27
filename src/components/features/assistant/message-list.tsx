@@ -190,7 +190,7 @@ export function MessageList({
       >
         <ConversationContent
           className={cn('px-3 py-4', expandedColumn)}
-          scrollClassName='fd-scroll-container supports-timeline-scroll:scroll-fade-effect-y'
+          scrollClassName='fd-scroll-container'
         >
           {isEmpty ? (
             <ConversationEmptyState>
