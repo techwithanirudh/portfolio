@@ -6,23 +6,23 @@ export const CONTACT_MESSAGE_MAX_LENGTH = 5000
 
 export const ContactSchema = z.object({
   email: z.email({
-    error: 'Enter an email address like name@example.com.',
+    error: 'Enter a valid email',
   }),
   message: z
     .string()
     .min(CONTACT_MESSAGE_MIN_LENGTH, {
-      message: `Write a message with at least ${CONTACT_MESSAGE_MIN_LENGTH} characters.`,
+      message: `At least ${CONTACT_MESSAGE_MIN_LENGTH} characters`,
     })
     .max(CONTACT_MESSAGE_MAX_LENGTH, {
-      message: `Shorten your message to ${CONTACT_MESSAGE_MAX_LENGTH.toLocaleString('en-US')} characters or fewer.`,
+      message: `At most ${CONTACT_MESSAGE_MAX_LENGTH.toLocaleString('en-US')} characters`,
     }),
   name: z
     .string()
     .min(2, {
-      message: 'Enter a name with at least 2 characters.',
+      message: 'At least 2 characters',
     })
     .max(CONTACT_NAME_MAX_LENGTH, {
-      message: `Shorten your name to ${CONTACT_NAME_MAX_LENGTH} characters or fewer.`,
+      message: `At most ${CONTACT_NAME_MAX_LENGTH} characters`,
     }),
 })
 

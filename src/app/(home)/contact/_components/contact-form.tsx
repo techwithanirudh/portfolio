@@ -28,6 +28,9 @@ import { contact } from '../actions/contact'
 const sendFailedMessage =
   "Your message didn't send. Check your connection and try again."
 
+// Errors share the label's line, so showing one never moves the form
+const labelRow = 'flex min-h-5 items-center justify-between gap-4'
+
 // No Suspense boundary: React streams boundaries over 500 bytes out of line and
 // reveals them after first paint, which shifted the FAQ (CLS 0.32 on mobile)
 export const ContactForm = () => {
@@ -49,7 +52,7 @@ export const ContactForm = () => {
   return (
     <Form {...form}>
       <form
-        className='flex-1 space-y-8'
+        className='flex-1 space-y-6'
         noValidate
         onSubmit={handleSubmitWithAction}
       >
@@ -58,7 +61,10 @@ export const ContactForm = () => {
           name='name'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <div className={labelRow}>
+                <FormLabel>Name</FormLabel>
+                <FormMessage />
+              </div>
               <FormControl>
                 <Input
                   autoComplete='name'
@@ -69,13 +75,6 @@ export const ContactForm = () => {
                   disabled={action.isExecuting}
                 />
               </FormControl>
-              {form.formState.errors.name ? (
-                <FormMessage />
-              ) : (
-                <FormDescription>
-                  Your full name, so I know who I'm talking to.
-                </FormDescription>
-              )}
             </FormItem>
           )}
         />
@@ -84,7 +83,10 @@ export const ContactForm = () => {
           name='email'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email address</FormLabel>
+              <div className={labelRow}>
+                <FormLabel>Email address</FormLabel>
+                <FormMessage />
+              </div>
               <FormControl>
                 <Input
                   autoComplete='email'
@@ -95,13 +97,6 @@ export const ContactForm = () => {
                   type='email'
                 />
               </FormControl>
-              {form.formState.errors.email ? (
-                <FormMessage />
-              ) : (
-                <FormDescription>
-                  I won't share your email with anyone.
-                </FormDescription>
-              )}
             </FormItem>
           )}
         />
@@ -110,7 +105,16 @@ export const ContactForm = () => {
           name='message'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message</FormLabel>
+              <div className={labelRow}>
+                <FormLabel>Message</FormLabel>
+                {form.formState.errors.message ? (
+                  <FormMessage />
+                ) : (
+                  <FormDescription>
+                    {`At least ${CONTACT_MESSAGE_MIN_LENGTH} characters`}
+                  </FormDescription>
+                )}
+              </div>
               <FormControl>
                 <Textarea
                   className='max-h-[20rem] min-h-[10rem] resize-y bg-background'
@@ -120,13 +124,6 @@ export const ContactForm = () => {
                   disabled={action.isExecuting}
                 />
               </FormControl>
-              {form.formState.errors.message ? (
-                <FormMessage />
-              ) : (
-                <FormDescription>
-                  {`Use at least ${CONTACT_MESSAGE_MIN_LENGTH} characters.`}
-                </FormDescription>
-              )}
             </FormItem>
           )}
         />
