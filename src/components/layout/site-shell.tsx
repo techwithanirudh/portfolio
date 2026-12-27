@@ -26,7 +26,8 @@ export const SiteShell = ({ children }: { children: ReactNode }) => (
         id='main-content'
         tabIndex={-1}
       >
-        <main className='flex min-h-[calc(100svh-3.5rem)] flex-col'>
+        {/* The footer follows short pages; only a `fill` section holds the full screen */}
+        <main className='flex grow flex-col has-[[data-slot=section][data-fill]]:min-h-[calc(100svh-3.5rem)]'>
           {/* A `contents` wrapper can't paint borders and hides the sections from a parent
               `divide-y`, so the dividers live here and the last rule is restored */}
           <div className='dashed-stack contents [&>:last-child]:border-b [&>:last-child]:border-dashed'>
