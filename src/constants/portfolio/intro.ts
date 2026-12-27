@@ -1,18 +1,19 @@
 import { tagline } from '@/constants/site'
 
-const heroDetail = 'I design websites and write the code behind them.'
+const heroDetail =
+  'I design websites and write the code behind them. Right now that means AI products with Next.js, React and TypeScript'
 
-export const heroIntro = `${tagline} ${heroDetail} Right now I'm an intern at [QuiverAI](https://quiver.ai), where AI draws and animates SVGs.`
+export const heroIntro = `${tagline} ${heroDetail}, as a software engineering intern at [QuiverAI](https://quiver.ai).`
 
 /** The hero on phones, which read just this */
 export const heroIntroShort = `${tagline} Software engineering intern at [QuiverAI](https://quiver.ai).`
 
 /** What the phone hero leaves out, picked up in the About me section on phones */
-export const aboutMobileDetail = heroDetail
+export const aboutMobileDetail = `${heroDetail}.`
 
 export const aboutIntro = [
-  "I'm Anirudh. I taught myself to code, starting with Python around 2020, and now I mostly build things I want to use myself.",
-  "I wanted to know how much of my money went on milk, so I made [Depensa](/projects/depensa), which pulls in my orders from different shops. I also wanted to binge-watch on my Mac using my monitor's remote and couldn't find a free app for it, so I made [Remotely](/projects/remotely).",
+  "I'm Anirudh, a full-stack developer who builds practical web apps. I started tinkering with Lego and kept building from there.",
+  'My stack is Next.js, TypeScript, tRPC, Drizzle, and PostgreSQL. Python was part of my early experiments. I build products like [Depensa](/projects/depensa), [Coolify Tweaks](/projects/coolify_tweaks), and [Transcript Seeker](/projects/transcript_seeker).',
 ]
 
 export const contactIntro =
