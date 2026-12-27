@@ -49,11 +49,11 @@ export const Header = ({ next, page, previous }: HeaderProps) => {
           />
           <div className='relative z-5 mt-auto p-8 md:p-16'>
             {tags?.length ? (
-              <div className='mb-4 hidden gap-2 md:flex md:flex-wrap'>
+              <div className='mb-3 flex flex-wrap gap-2 md:mb-4'>
                 {tags.map((tag, index) => (
                   <ViewAnimation delay={staggerDelay(index, 0.1)} key={tag}>
                     <TagCard
-                      className='border border-white/20 bg-white/10 text-white hover:bg-white/20 [&_span]:text-white [&_svg]:text-white/70'
+                      className='border border-white/20 bg-white/10 px-2.5 py-1 text-white hover:bg-white/20 md:px-3 md:py-2 [&_span]:text-white [&_svg]:text-white/70'
                       name={tag}
                     />
                   </ViewAnimation>
