@@ -328,7 +328,7 @@ export const ContributionGraphFooter = ({
 }: ContributionGraphFooterProps) => (
   <div
     className={cn(
-      'flex flex-wrap gap-1 whitespace-nowrap sm:gap-x-4',
+      'flex flex-wrap items-center gap-x-1 gap-y-2 whitespace-nowrap sm:gap-x-4',
       className
     )}
     {...props}
