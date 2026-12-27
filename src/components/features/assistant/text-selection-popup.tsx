@@ -1,6 +1,7 @@
 'use client'
 
 import { Popover } from '@base-ui/react/popover'
+import { usePathname } from 'next/navigation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useMediaQuery } from 'usehooks-ts'
 import { Button } from '@/components/ui/button'
@@ -17,11 +18,13 @@ const CONTROL_SELECTOR =
 
 interface PopupState {
   anchor: { contextElement: Element; getBoundingClientRect: () => DOMRect }
+  pathname: string
   text: string
 }
 
 export function TextSelectionPopup() {
   const { setContext, setOpen } = useAssistantContext()
+  const pathname = usePathname()
   const [popup, setPopup] = useState<PopupState | null>(null)
   const startedOnControl = useRef(false)
   // Touch browsers draw their own Copy/Share callout above a selection, so
@@ -65,6 +68,7 @@ export function TextSelectionPopup() {
         contextElement: container,
         getBoundingClientRect: () => range.getBoundingClientRect(),
       },
+      pathname,
       text: text.slice(0, MAX_CONTEXT_LENGTH),
     })
   })
@@ -122,7 +126,8 @@ export function TextSelectionPopup() {
           setPopup(null)
         }
       }}
-      open={popup !== null}
+      // Changing page removes the selected text without a selectionchange event
+      open={popup?.pathname === pathname}
     >
       <Popover.Portal>
         <Popover.Positioner

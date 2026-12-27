@@ -3,7 +3,6 @@
 @import "fumadocs-ui/css/neutral.css";
 @import "@fuma-comment/react/preset.css";
 @import "./fumacomment.css";
-@import "./scroll-fade-effect.css";
 @import "./simba.css";
 @import "shadcn/tailwind.css";
 
@@ -18,11 +17,6 @@
     &:hover {
       @slot;
     }
-  }
-}
-@custom-variant supports-timeline-scroll {
-  @supports (animation-timeline: scroll()) {
-    @slot;
   }
 }
 /* `sm`, except inside a `data-narrow` surface like Simba's panel, which keeps

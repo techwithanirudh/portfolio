@@ -3,6 +3,8 @@
 import type { ReactNode } from 'react'
 import { Icons } from '@/components/icons/icons'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { ViewAnimation } from '@/components/view-animation'
+import { staggerDelay } from '@/lib/stagger'
 import type { GuestbookEntryItem } from '@/types/guestbook'
 import { GuestbookEntryCard } from './entry-card'
 
@@ -40,19 +42,30 @@ export const GuestbookEntries = ({
         viewportProps={{ 'aria-label': 'Guestbook entries', role: 'region' }}
       >
         <div className='dashed-stack'>
-          {entries.map((entry) => (
-            <GuestbookEntryCard
-              currentUserId={currentUserId}
-              entry={entry}
-              isAdmin={isAdmin}
-              key={entry.id}
-            />
+          {entries.map((entry, index) => (
+            <ViewAnimation delay={staggerDelay(index)} key={entry.id}>
+              <GuestbookEntryCard
+                currentUserId={currentUserId}
+                entry={entry}
+                isAdmin={isAdmin}
+              />
+            </ViewAnimation>
           ))}
         </div>
       </ScrollArea>
     </div>
   )
 }
+
+/** Blank at first, since the entries fade in. The text only shows on a slow load */
+export const GuestbookEntriesLoading = () => (
+  <p
+    className='flex flex-1 animate-delayed-show items-center justify-center text-muted-foreground text-sm [animation-delay:1s]'
+    role='status'
+  >
+    Loading entries…
+  </p>
+)
 
 export const GuestbookEntriesError = () => (
   <EntriesNotice>

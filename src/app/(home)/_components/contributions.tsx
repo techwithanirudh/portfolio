@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { contributionLevels } from '@/components/features/contribution-levels'
 import {
   type Activity,
@@ -9,15 +9,13 @@ import {
   ContributionGraphCalendar,
   ContributionGraphFooter,
   ContributionGraphLegend,
-  ContributionGraphTotalCount,
 } from '@/components/features/contributions'
-import { Icons } from '@/components/icons/icons'
 import { Section } from '@/components/layout/sections'
 import { Tooltip, TooltipContent } from '@/components/ui/tooltip'
 import { ViewAnimation } from '@/components/view-animation'
 import { baseOptions } from '@/constants/site'
 import { cn } from '@/lib/utils'
-import { useYearSong } from './use-year-song'
+import { YearPlayer } from './year-player'
 
 interface ContributionsProps {
   contributions: Activity[]
@@ -57,8 +55,6 @@ const useDayTooltip = () => {
 }
 
 interface GraphProps {
-  /** Sits in the footer, between the total and the legend */
-  action: ReactNode
   blockMargin: number
   blockSize: number
   className: string
@@ -68,7 +64,6 @@ interface GraphProps {
 }
 
 const Graph = ({
-  action,
   blockMargin,
   blockSize,
   className,
@@ -92,7 +87,7 @@ const Graph = ({
       {({ activity, dayIndex, weekIndex }) => (
         <ContributionGraphBlock
           activity={activity}
-          className='cursor-pointer'
+          className='cursor-pointer transition-opacity duration-300'
           data-week={weekIndex}
           dayIndex={dayIndex}
           weekIndex={weekIndex}
@@ -100,8 +95,7 @@ const Graph = ({
       )}
     </ContributionGraphCalendar>
     <ContributionGraphFooter>
-      <ContributionGraphTotalCount />
-      {action}
+      <YearPlayer contributions={data} />
       <ContributionGraphLegend>
         {({ level }) => (
           <div
@@ -133,31 +127,6 @@ const Graph = ({
 
 const Contributions = ({ contributions }: ContributionsProps) => {
   const tooltip = useDayTooltip()
-  const song = useYearSong(contributions)
-
-  const handlers = {
-    onPointerLeave: tooltip.handlers.onPointerLeave,
-    onPointerOver: (event: React.PointerEvent) => {
-      tooltip.handlers.onPointerOver(event)
-      song.onPointerOver(event)
-    },
-  }
-  const action = song.supported && (
-    <button
-      aria-pressed={song.on}
-      className='inline-flex cursor-pointer items-center gap-1.5 text-foreground underline decoration-primary/60 underline-offset-3 hover:decoration-primary'
-      data-sound='off'
-      onClick={song.toggle}
-      type='button'
-    >
-      {song.on ? (
-        <Icons.volumeOff className='size-3.5' />
-      ) : (
-        <Icons.play className='size-3.5' />
-      )}
-      {song.on ? 'Stop the music' : 'Hear my year'}
-    </button>
-  )
 
   if (contributions.length === 0) {
     return (
@@ -176,22 +145,20 @@ const Contributions = ({ contributions }: ContributionsProps) => {
   return (
     <Section className='relative w-full p-6'>
       <ViewAnimation className='relative w-full'>
-        <div ref={song.ref}>
+        <div>
           <Graph
-            action={action}
             blockMargin={3}
             blockSize={12}
             className='md:hidden'
             data={contributions}
-            {...handlers}
+            {...tooltip.handlers}
           />
           <Graph
-            action={action}
             blockMargin={2}
             blockSize={23.5}
             className='hidden md:flex'
             data={contributions}
-            {...handlers}
+            {...tooltip.handlers}
           />
         </div>
         <Tooltip open={tooltip.open}>

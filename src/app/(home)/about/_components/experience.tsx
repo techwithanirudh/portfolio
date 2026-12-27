@@ -12,7 +12,7 @@ export default function Experience(): React.ReactElement {
   return (
     <Section className='relative w-full pt-10' id={sectionIds.experience}>
       <div className='flex flex-col gap-12'>
-        <div className='flex flex-wrap items-end justify-between gap-6 px-6'>
+        <div className='flex flex-wrap items-center justify-between gap-6 px-6'>
           <SectionHeader title='Experience' />
           <ViewAnimation delay={0.15}>
             <Button

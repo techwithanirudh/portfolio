@@ -45,7 +45,7 @@ export const pages = {
     description: siteDescription,
     path: '/',
     summary:
-      'Intro, current role, recent experience, projects, writing and testimonials.',
+      'Intro, current role, recent experience, projects and testimonials.',
     title: 'Home',
   },
   projects: {

@@ -15,9 +15,12 @@ import { pages } from '@/constants/pages'
 import { createMetadata } from '@/lib/metadata'
 import { getSession } from '@/server/auth'
 import { getGuestbookEntries } from '@/server/db/queries/guestbook'
-import { GuestbookEntries, GuestbookEntriesError } from './_components/entries'
+import {
+  GuestbookEntries,
+  GuestbookEntriesError,
+  GuestbookEntriesLoading,
+} from './_components/entries'
 import { GuestbookForm } from './_components/form'
-import { GuestbookEntriesSkeleton } from './_components/skeleton'
 
 const loadEntries = async () => {
   const session = await getSession()
@@ -73,7 +76,7 @@ export default async function GuestbookPage() {
         </ViewAnimation>
       </Section>
       <Section fill='contain'>
-        <Suspense fallback={<GuestbookEntriesSkeleton />}>
+        <Suspense fallback={<GuestbookEntriesLoading />}>
           <GuestbookEntriesSection />
         </Suspense>
       </Section>

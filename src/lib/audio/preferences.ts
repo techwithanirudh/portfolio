@@ -80,17 +80,25 @@ const getSoundEnabled = () => {
   return enabled
 }
 
-const canPlaySound = () =>
-  unlocked && getSoundEnabled() && !prefersReducedMotion()
+const canPlaySound = ({ evenIfMuted = false } = {}) =>
+  unlocked && (evenIfMuted || getSoundEnabled()) && !prefersReducedMotion()
 
 export const useSoundEnabled = () =>
   useSyncExternalStore(subscribe, getSoundEnabled, () => true)
 
 export const useCanPlaySound = () =>
-  useSyncExternalStore(subscribe, canPlaySound, () => false)
+  useSyncExternalStore(
+    subscribe,
+    () => canPlaySound(),
+    () => false
+  )
 
-export const playSound = (definition: SoundDefinition, opts?: PlayOptions) => {
-  if (!canPlaySound()) {
+export const playSound = (
+  definition: SoundDefinition,
+  opts?: PlayOptions,
+  when?: { evenIfMuted?: boolean }
+) => {
+  if (!canPlaySound(when)) {
     return
   }
   let play = players.get(definition)

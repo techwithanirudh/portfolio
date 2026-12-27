@@ -8,12 +8,16 @@ import { formatLongDate } from '@/lib/format-date'
 import type { BlogPage } from '@/lib/source'
 import type { Adjacent } from '@/lib/source/adjacent'
 import { staggerDelay } from '@/lib/stagger'
+import { cn } from '@/lib/utils'
 
 interface HeaderProps {
   next?: Adjacent
   page: BlogPage
   previous?: Adjacent
 }
+
+/** Glass over the cover, the same in light and dark mode */
+const onCover = 'border-white/20 bg-white/10 text-white hover:bg-white/20'
 
 export const Header = ({ next, page, previous }: HeaderProps) => {
   const { image, tags } = page.data
@@ -42,6 +46,10 @@ export const Header = ({ next, page, previous }: HeaderProps) => {
           />
           <AdjacentNav
             // Inside the frame lines, on the same inset as the tags and title
+            buttonClassName={cn(
+              onCover,
+              'shadow-none ring-0 dark:bg-white/10 dark:hover:bg-white/20'
+            )}
             className='absolute top-8 right-8 z-10 md:top-16 md:right-16'
             next={next}
             noun='post'
@@ -53,7 +61,10 @@ export const Header = ({ next, page, previous }: HeaderProps) => {
                 {tags.map((tag, index) => (
                   <ViewAnimation delay={staggerDelay(index, 0.1)} key={tag}>
                     <TagCard
-                      className='border border-white/20 bg-white/10 px-2.5 py-1 text-white hover:bg-white/20 md:px-3 md:py-2 [&_span]:text-white [&_svg]:text-white/70'
+                      className={cn(
+                        onCover,
+                        'border px-2.5 py-1 md:px-3 md:py-2 [&_span]:text-white [&_svg]:text-white/70'
+                      )}
                       name={tag}
                     />
                   </ViewAnimation>
