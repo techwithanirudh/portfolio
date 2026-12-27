@@ -2,14 +2,13 @@ import { email } from '@/constants/site'
 
 export const faq = [
   {
-    answer:
-      'I focus on full-stack web development with Next.js, TypeScript, tRPC, Drizzle, and PostgreSQL.',
-    question: 'What technologies do you specialize in?',
+    answer: 'Mostly TypeScript and React. The About page has the full list.',
+    question: 'What do you build with?',
   },
   {
     answer:
-      "I'm shipping my own products, polishing this portfolio and learning how to build web apps that scale.",
-    question: 'What are you focusing on right now?',
+      'My internship at QuiverAI, my own projects, and fiddling with this website.',
+    question: 'What are you up to right now?',
   },
   {
     answer: `Use the contact form on this website or email me at ${email}. You can also connect with me on GitHub or LinkedIn.`,
@@ -17,7 +16,7 @@ export const faq = [
   },
   {
     answer:
-      'I keep code simple and easy to maintain, and I document the parts that need it. I care about the user experience and like shipping small improvements often.',
-    question: "What's your development approach?",
+      'Keep it simple, ship small improvements often, and fix the little things that bug people.',
+    question: 'How do you work?',
   },
 ]
