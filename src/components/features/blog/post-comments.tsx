@@ -60,9 +60,10 @@ export function PostComments({
             type: 'api',
           }}
           // The form's toolbar is 40px with the 32px sign in button but 36px with the send button
-          // shown while the widget checks the session; min-h-10 keeps 40px so nothing shifts
+          // shown while the widget checks the session; min-h-10 keeps 40px so nothing shifts.
+          // The full-width replies button gets an inset ring, since the widget clips an outer one
           className={cn(
-            'w-full [&>div:first-child>form>div>div:last-child]:min-h-10 [&>div:first-child>form>div>p]:mb-10',
+            'w-full [&>div:first-child>form>div>div:last-child]:min-h-10 [&>div:first-child>form>div>p]:mb-10 [&_button.w-full:focus-visible]:ring-1 [&_button.w-full:focus-visible]:ring-inset',
             className
           )}
           page={slug}
