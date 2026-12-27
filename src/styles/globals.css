@@ -438,23 +438,24 @@ html > body[data-scroll-locked] {
   paint-order: stroke fill;
 }
 
+/* Writing on paper. The paper stays light in the dark theme, so everything on
+   it keeps the light theme's colors */
+@utility on-paper {
+  --color-foreground: #23242a;
+  --color-muted-foreground: #54555c;
+  --color-primary: hsl(226 55% 45%);
+  --color-primary-foreground: hsl(0 0% 98%);
+  --color-accent: rgb(0 0 0 / 0.08);
+  --color-accent-foreground: var(--color-foreground);
+  --color-destructive: oklch(50.5% 0.213 27.518);
+  --color-ring: color-mix(in oklab, var(--color-primary) 55%, black);
+  color: var(--color-foreground);
+}
+
 /* Saved signatures are a hairline, so this fills them out to the weight of the writing */
 @utility ink {
   --ink: color-mix(in oklab, var(--color-foreground) 80%, transparent);
   filter: drop-shadow(0.5px 0 0 var(--ink)) drop-shadow(0 0.5px 0 var(--ink));
-}
-
-@utility paper-graph {
-  --rule: rgb(64 96 176 / 0.085);
-  background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-position: 6px 6px;
-  background-size: 14px 14px;
-
-  :where(.dark) & {
-    --rule: rgb(255 255 255 / 0.035);
-  }
 }
 
 /* The bottom right corner folded over. --fold is the color of the back */

@@ -20,7 +20,7 @@ import type { SessionUser } from '@/server/auth'
 import { createGuestbookEntry } from '../actions/guestbook'
 import { dropDraft, readDraft, saveDraft } from './draft'
 import { handwriting } from './handwriting'
-import { INK, Paper } from './paper'
+import { Paper } from './paper'
 import { tearOff } from './pin-up'
 
 const POST_FAILED =
@@ -126,10 +126,7 @@ export const GuestbookForm = ({
           <PadPaper depth={1} nextId={nextId} />
         </span>
         <div
-          className={cn(
-            'relative isolate grid -rotate-[1.2deg] gap-3 px-5 pt-9 pb-4 outline-1 outline-transparent transition-[rotate,outline-color] duration-300 ease-out-strong focus-within:rotate-0 hover:rotate-0 has-[textarea:focus-visible]:outline-ring/50',
-            INK
-          )}
+          className='on-paper relative isolate grid -rotate-[1.2deg] gap-3 px-5 pt-9 pb-4 outline-1 outline-transparent transition-[rotate,outline-color] duration-300 ease-out-strong focus-within:rotate-0 hover:rotate-0 has-[textarea:focus-visible]:outline-ring/50'
           ref={sheet}
         >
           <PadPaper depth={0} nextId={nextId} />
@@ -161,7 +158,7 @@ export const GuestbookForm = ({
               onClear={() => form.setValue('signature', undefined)}
             />
             {user ? (
-              <p className='wrap-anywhere font-medium text-[0.8125rem] leading-[1.125rem]'>
+              <p className='wrap-anywhere font-hand text-xl leading-6'>
                 {user.name}
               </p>
             ) : null}

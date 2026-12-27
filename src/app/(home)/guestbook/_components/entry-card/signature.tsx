@@ -7,8 +7,8 @@ import { Icons } from '@/components/icons/icons'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { type Point, traceStrokes } from '@/lib/trace-strokes'
 
-const WIDTH = 140
-const HEIGHT = 63
+const WIDTH = 120
+const HEIGHT = 54
 /** Wide enough to uncover the whole line, narrow enough to miss its neighbors */
 const NIB_PX = 9
 /** Signature pixels per second */
@@ -152,7 +152,6 @@ const Writing = ({
         })}
       </mask>
       <image
-        className='dark:invert'
         height={ink.height}
         href={src}
         mask={`url(#${maskId})`}
@@ -198,14 +197,14 @@ export const Signature = ({ name, src }: { name: string; src: string }) => {
 
   return (
     <m.div
-      className='ink relative -mt-3 -mb-1 h-[63px] w-[140px] shrink-0'
+      className='ink relative -mt-3 -mb-1 -ml-5 h-[54px] w-[120px] shrink-0'
       onViewportEnter={() => setIsSeen(true)}
       style={{ x: ink ? (ink.right * WIDTH) / ink.width : 0 }}
       viewport={{ amount: 0.8, once: true }}
     >
       <Image
         alt={`Signature by ${name}`}
-        className='h-[63px] w-[140px] object-contain data-blank:opacity-0 dark:invert'
+        className='h-[54px] w-[120px] object-contain data-blank:opacity-0'
         crossOrigin='anonymous'
         data-blank={isBlank ? '' : undefined}
         draggable={false}

@@ -129,7 +129,7 @@ export const GuestbookEntries = ({
   return (
     <div
       className={cn(
-        'grid flex-1 grid-cols-[repeat(var(--columns),minmax(0,1fr))] content-start items-start gap-x-7 gap-y-8 bg-dashed p-6 [--columns:1] data-packed:auto-rows-[1px] data-packed:gap-y-0 data-packed:pb-2 sm:p-10 sm:data-packed:pb-4 sm:[--columns:2] lg:[--columns:3]',
+        'grid flex-1 grid-cols-[repeat(var(--columns),minmax(0,1fr))] content-start items-start gap-x-7 gap-y-8 bg-dashed p-6 [--columns:1] data-packed:auto-rows-[1px] data-packed:gap-y-0 data-packed:pb-2 sm:p-10 sm:data-packed:pb-4 sm:[--columns:2] lg:[--columns:3] xl:[--columns:4]',
         fadeIn
       )}
       ref={wall}

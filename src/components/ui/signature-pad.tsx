@@ -1,6 +1,5 @@
 'use client'
 
-import { useTheme } from 'next-themes'
 import {
   type PointerEvent,
   useCallback,
@@ -30,15 +29,7 @@ interface SignaturePadProps {
 const OUTPUT_WIDTH = 560
 const OUTPUT_HEIGHT = 252
 const STROKE_WIDTH = 2
-
-function tint(ctx: CanvasRenderingContext2D, color: string) {
-  ctx.save()
-  ctx.setTransform(1, 0, 0, 1, 0, 0)
-  ctx.globalCompositeOperation = 'source-in'
-  ctx.fillStyle = color
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
-  ctx.restore()
-}
+const INK = '#000'
 
 function wipe(ctx: CanvasRenderingContext2D) {
   ctx.save()
@@ -63,7 +54,6 @@ function exportCanvas(source: HTMLCanvasElement): string {
   const w = source.width * scale
   const h = source.height * scale
   ctx.drawImage(source, (OUTPUT_WIDTH - w) / 2, (OUTPUT_HEIGHT - h) / 2, w, h)
-  tint(ctx, '#000')
 
   return output.toDataURL('image/png')
 }
@@ -75,8 +65,6 @@ export function SignaturePad({
   onClear,
   disabled = false,
 }: SignaturePadProps) {
-  const { resolvedTheme } = useTheme()
-
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null)
@@ -84,17 +72,7 @@ export function SignaturePad({
   const lastPoint = useRef<Point | null>(null)
   const strokes = useRef(0)
   const [isInked, setIsInked] = useState(!!defaultValue)
-  const strokeColor = useRef('')
   const history = useRefHistory<ImageData>()
-
-  useEffect(() => {
-    strokeColor.current = resolvedTheme === 'dark' ? '#fff' : '#000'
-
-    const ctx = ctxRef.current
-    if (ctx && strokes.current > 0) {
-      tint(ctx, strokeColor.current)
-    }
-  }, [resolvedTheme])
 
   const setupCanvas = useCallback(() => {
     const canvas = canvasRef.current
@@ -165,7 +143,6 @@ export function SignaturePad({
       }
       const { height, width } = canvas.getBoundingClientRect()
       ctx.drawImage(image, 0, 0, width, height)
-      tint(ctx, strokeColor.current)
       strokes.current = 1
       history.push(ctx.getImageData(0, 0, canvas.width, canvas.height))
     }
@@ -213,7 +190,7 @@ export function SignaturePad({
     setIsInked(true)
     lastPoint.current = point
 
-    ctx.fillStyle = strokeColor.current
+    ctx.fillStyle = INK
     ctx.beginPath()
     ctx.arc(point.x, point.y, STROKE_WIDTH / 2, 0, Math.PI * 2)
     ctx.fill()
@@ -232,7 +209,7 @@ export function SignaturePad({
       return
     }
 
-    ctx.strokeStyle = strokeColor.current
+    ctx.strokeStyle = INK
     ctx.lineWidth = STROKE_WIDTH
     ctx.beginPath()
     ctx.moveTo(prev.x, prev.y)
@@ -250,11 +227,10 @@ export function SignaturePad({
     commitStroke()
   }
 
-  // Snapshots keep the color and size the pad had when they were taken
+  // Snapshots keep the size the pad had when they were taken
   const restore = (ctx: CanvasRenderingContext2D, snapshot: ImageData) => {
     wipe(ctx)
     ctx.putImageData(snapshot, 0, 0)
-    tint(ctx, strokeColor.current)
     onChange?.(exportCanvas(ctx.canvas))
   }
 
