@@ -1,10 +1,10 @@
 'use client'
 
 import { useSound } from '@web-kits/audio/react'
-import Link from 'next/link'
 import { useOptimisticAction } from 'next-safe-action/hooks'
 import { useRef, useState } from 'react'
 import type { z } from 'zod'
+import { useSignInModal } from '@/components/features/auth/sign-in-modal'
 import { Icons } from '@/components/icons/icons'
 import {
   Popover,
@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/popover'
 import { pages } from '@/constants/pages'
 import { error, pop } from '@/lib/audio/minimal'
-import { getSignInUrl } from '@/lib/auth-url'
 import type { GuestbookReactionSchema } from '@/lib/validators/guestbook'
 import type { GuestbookReactionItem } from '@/types/guestbook'
 import { toggleGuestbookReaction } from '../actions/guestbook'
@@ -81,6 +80,7 @@ export const GuestbookReactions = ({
   reactions,
   canReact,
 }: GuestbookReactionsProps) => {
+  const { openSignIn } = useSignInModal()
   const [isOpen, setIsOpen] = useState(false)
   const peeled = useRef<PeeledSticker>(null)
   const playError = useSound(error)
@@ -134,14 +134,15 @@ export const GuestbookReactions = ({
           </PopoverContent>
         </Popover>
       ) : (
-        <Link
+        <button
           aria-label='Sign in to react'
           className={BLANK}
-          href={getSignInUrl(pages.guestbook.path)}
+          onClick={() => openSignIn(pages.guestbook.path)}
           title='Sign in to react'
+          type='button'
         >
           {plus}
-        </Link>
+        </button>
       )}
       {optimisticReactions.map(({ count, emoji, reacted }, index) => {
         const stickers = {
