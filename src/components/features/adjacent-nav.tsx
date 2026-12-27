@@ -27,11 +27,13 @@ const isTyping = (target: EventTarget | null) =>
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
 export function AdjacentNav({
+  buttonClassName,
   className,
   noun,
   previous,
   next,
 }: {
+  buttonClassName?: string
   className?: string
   /** What the arrows move between, for the labels */
   noun: 'post' | 'project'
@@ -70,6 +72,7 @@ export function AdjacentNav({
     >
       {previous && (
         <NavButton
+          className={buttonClassName}
           direction='previous'
           icon={<Icons.arrowLeft />}
           item={previous}
@@ -78,6 +81,7 @@ export function AdjacentNav({
       )}
       {next && (
         <NavButton
+          className={buttonClassName}
           direction='next'
           icon={<Icons.arrowRight />}
           item={next}
@@ -89,11 +93,13 @@ export function AdjacentNav({
 }
 
 function NavButton({
+  className,
   direction,
   icon,
   item,
   noun,
 }: {
+  className?: string
   direction: 'previous' | 'next'
   icon: React.ReactNode
   item: Adjacent
@@ -106,6 +112,7 @@ function NavButton({
       <TooltipTrigger
         render={
           <Button
+            className={className}
             nativeButton={false}
             render={
               <Link aria-label={`${label}: ${item.title}`} href={item.url} />
