@@ -11,8 +11,8 @@ export const heroIntroShort = `${tagline} Software engineering intern at [Quiver
 export const aboutMobileDetail = heroDetail
 
 export const aboutIntro = [
-  "I'm Anirudh. It started with Lego, then face swaps, then a lot of side projects.",
-  "[Depensa](/projects/depensa) puts your orders from every shop in one place. [Remotely](/projects/remotely) turns a TV remote into a mouse. [Coolify Tweaks](/projects/coolify_tweaks) makes Coolify's dashboard a lot prettier.",
+  "I'm Anirudh. I taught myself to code, starting with Python around 2020, and now I mostly build things I want to use myself.",
+  "I wanted to know how much of my money went on milk, so I made [Depensa](/projects/depensa), which pulls in my orders from different shops. I also wanted to binge-watch on my Mac using my monitor's remote and couldn't find a free app for it, so I made [Remotely](/projects/remotely).",
 ]
 
 export const contactIntro =

@@ -15,8 +15,7 @@ export const faq = [
     question: 'How can I get in touch with you?',
   },
   {
-    answer:
-      'Keep it simple, ship small improvements often, and fix the little things that bug people.',
+    answer: 'I keep the code simple and ship small changes often.',
     question: 'How do you work?',
   },
 ]
