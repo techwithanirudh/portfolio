@@ -1,7 +1,12 @@
 'use client'
 
-import { useTheme } from 'next-themes'
-import { type PointerEvent, useCallback, useEffect, useRef } from 'react'
+import {
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 
 import { Icons } from '@/components/icons/icons'
 import { Button } from '@/components/ui/button'
@@ -14,6 +19,8 @@ interface Point {
 }
 
 interface SignaturePadProps {
+  /** An earlier signature to carry on from, as `onChange` gave it */
+  defaultValue?: string
   disabled?: boolean
   onChange?: (dataUrl: string) => void
   onClear?: () => void
@@ -22,15 +29,7 @@ interface SignaturePadProps {
 const OUTPUT_WIDTH = 560
 const OUTPUT_HEIGHT = 252
 const STROKE_WIDTH = 2
-
-function tint(ctx: CanvasRenderingContext2D, color: string) {
-  ctx.save()
-  ctx.setTransform(1, 0, 0, 1, 0, 0)
-  ctx.globalCompositeOperation = 'source-in'
-  ctx.fillStyle = color
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
-  ctx.restore()
-}
+const INK = '#000'
 
 function wipe(ctx: CanvasRenderingContext2D) {
   ctx.save()
@@ -55,35 +54,25 @@ function exportCanvas(source: HTMLCanvasElement): string {
   const w = source.width * scale
   const h = source.height * scale
   ctx.drawImage(source, (OUTPUT_WIDTH - w) / 2, (OUTPUT_HEIGHT - h) / 2, w, h)
-  tint(ctx, '#000')
 
   return output.toDataURL('image/png')
 }
 
+/** A line to sign on. It has no background, so it sits on whatever is under it */
 export function SignaturePad({
+  defaultValue,
   onChange,
   onClear,
   disabled = false,
 }: SignaturePadProps) {
-  const { resolvedTheme } = useTheme()
-
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null)
   const isDrawing = useRef(false)
   const lastPoint = useRef<Point | null>(null)
   const strokes = useRef(0)
-  const strokeColor = useRef('')
+  const [isInked, setIsInked] = useState(!!defaultValue)
   const history = useRefHistory<ImageData>()
-
-  useEffect(() => {
-    strokeColor.current = resolvedTheme === 'dark' ? '#fff' : '#000'
-
-    const ctx = ctxRef.current
-    if (ctx && strokes.current > 0) {
-      tint(ctx, strokeColor.current)
-    }
-  }, [resolvedTheme])
 
   const setupCanvas = useCallback(() => {
     const canvas = canvasRef.current
@@ -138,6 +127,31 @@ export function SignaturePad({
     return () => observer.disconnect()
   }, [setupCanvas])
 
+  const [firstValue] = useState(defaultValue)
+
+  useEffect(() => {
+    if (!firstValue) {
+      return
+    }
+    const image = new Image()
+    image.onload = () => {
+      const canvas = canvasRef.current
+      const ctx = ctxRef.current
+      // Anything drawn while it loaded wins
+      if (!(canvas && ctx) || strokes.current > 0) {
+        return
+      }
+      const { height, width } = canvas.getBoundingClientRect()
+      ctx.drawImage(image, 0, 0, width, height)
+      strokes.current = 1
+      history.push(ctx.getImageData(0, 0, canvas.width, canvas.height))
+    }
+    image.src = firstValue
+    return () => {
+      image.onload = null
+    }
+  }, [firstValue, history])
+
   const getPoint = (e: PointerEvent): Point | null => {
     const rect = canvasRef.current?.getBoundingClientRect()
     if (!rect) {
@@ -173,9 +187,10 @@ export function SignaturePad({
     canvas.setPointerCapture(e.pointerId)
     isDrawing.current = true
     strokes.current += 1
+    setIsInked(true)
     lastPoint.current = point
 
-    ctx.fillStyle = strokeColor.current
+    ctx.fillStyle = INK
     ctx.beginPath()
     ctx.arc(point.x, point.y, STROKE_WIDTH / 2, 0, Math.PI * 2)
     ctx.fill()
@@ -194,7 +209,7 @@ export function SignaturePad({
       return
     }
 
-    ctx.strokeStyle = strokeColor.current
+    ctx.strokeStyle = INK
     ctx.lineWidth = STROKE_WIDTH
     ctx.beginPath()
     ctx.moveTo(prev.x, prev.y)
@@ -212,11 +227,10 @@ export function SignaturePad({
     commitStroke()
   }
 
-  // Snapshots keep the color and size the pad had when they were taken
+  // Snapshots keep the size the pad had when they were taken
   const restore = (ctx: CanvasRenderingContext2D, snapshot: ImageData) => {
     wipe(ctx)
     ctx.putImageData(snapshot, 0, 0)
-    tint(ctx, strokeColor.current)
     onChange?.(exportCanvas(ctx.canvas))
   }
 
@@ -228,6 +242,7 @@ export function SignaturePad({
 
     wipe(ctx)
     strokes.current = 0
+    setIsInked(false)
     history.clear()
     onClear?.()
   }
@@ -245,74 +260,63 @@ export function SignaturePad({
     } else {
       wipe(ctx)
       strokes.current = 0
+      setIsInked(false)
       onClear?.()
     }
   }
 
-  const redo = () => {
-    const ctx = ctxRef.current
-    const snapshot = ctx && history.redo()
-    if (!snapshot) {
-      return
-    }
-
-    strokes.current += 1
-    restore(ctx, snapshot)
-  }
-
   return (
-    <div
-      className='relative h-[200px] w-full'
-      ref={containerRef}
-    >
-      <canvas
-        // A <label> cannot name a canvas (it is not labelable)
-        aria-label='Signature'
-        className={cn(
-          'size-full rounded-md border border-input bg-background shadow-xs',
-          disabled ? 'cursor-not-allowed opacity-50' : 'cursor-crosshair'
-        )}
-        onPointerDown={onPointerDown}
-        onPointerLeave={onPointerUp}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        ref={canvasRef}
-        role='img'
-        style={{ touchAction: 'none' }}
-      />
-      <div className='absolute top-2 left-2 flex gap-1'>
-        <Button
-          aria-label='Undo stroke'
-          disabled={disabled}
-          onClick={undo}
-          size='icon'
-          type='button'
-          variant='ghost'
-        >
-          <Icons.undo className='size-4' />
-        </Button>
-        <Button
-          aria-label='Redo stroke'
-          disabled={disabled}
-          onClick={redo}
-          size='icon'
-          type='button'
-          variant='ghost'
-        >
-          <Icons.redo className='size-4' />
-        </Button>
-      </div>
-      <Button
-        aria-label='Clear signature'
-        className='absolute top-2 right-2'
-        disabled={disabled}
-        onClick={clear}
-        size='icon'
-        type='button'
-        variant='ghost'
+    <div className='flex items-end justify-between gap-2'>
+      <div
+        // The shape of the saved picture, so nothing is cropped or thinned
+        className="relative aspect-[20/9] w-60 max-w-full before:absolute before:inset-x-0 before:bottom-6 before:border-foreground/30 before:border-b before:border-dashed before:content-['']"
+        ref={containerRef}
       >
-        <Icons.eraser className='size-4' />
-      </Button>
+        {isInked ? null : (
+          <span className='pointer-events-none absolute bottom-6.5 left-0.5 font-hand text-muted-foreground text-xl'>
+            Sign here
+          </span>
+        )}
+        <canvas
+          // A <label> cannot name a canvas (it is not labelable)
+          aria-label='Signature'
+          className={cn(
+            'absolute inset-0 size-full',
+            disabled ? 'cursor-not-allowed opacity-50' : 'cursor-crosshair'
+          )}
+          onPointerDown={onPointerDown}
+          onPointerLeave={onPointerUp}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          ref={canvasRef}
+          role='img'
+          style={{ touchAction: 'none' }}
+        />
+      </div>
+      {isInked ? (
+        <div className='-mr-2.5 flex text-muted-foreground'>
+          <Button
+            aria-label='Undo stroke'
+            disabled={disabled}
+            onClick={undo}
+            size='icon'
+            type='button'
+            variant='ghost'
+          >
+            <Icons.undo className='size-4' />
+          </Button>
+          <Button
+            aria-label='Clear signature'
+            disabled={disabled}
+            onClick={clear}
+            size='icon'
+            type='button'
+            variant='ghost'
+          >
+            <Icons.eraser className='size-4' />
+          </Button>
+        </div>
+      ) : null}
     </div>
   )
 }

@@ -30,12 +30,14 @@ const loadEntries = async () => {
   return { currentUserId, entries, isAdmin }
 }
 
-async function GuestbookEntriesSection() {
-  const result = await loadEntries().catch((error: unknown) => {
-    unstable_rethrow(error)
-    console.error('Failed to load guestbook entries', error)
-    return null
-  })
+type LoadedEntries = Awaited<ReturnType<typeof loadEntries>> | null
+
+async function GuestbookEntriesSection({
+  loading,
+}: {
+  loading: Promise<LoadedEntries>
+}) {
+  const result = await loading
   return result ? <GuestbookEntries {...result} /> : <GuestbookEntriesError />
 }
 
@@ -44,6 +46,16 @@ export default async function GuestbookPage() {
     unstable_rethrow(error)
     return null
   })
+  const loading: Promise<LoadedEntries> = loadEntries().catch(
+    (error: unknown) => {
+      unstable_rethrow(error)
+      console.error('Failed to load guestbook entries', error)
+      return null
+    }
+  )
+  const nextId = loading.then(
+    (result) => Math.max(0, ...(result?.entries ?? []).map(({ id }) => id)) + 1
+  )
 
   return (
     <>
@@ -66,7 +78,10 @@ export default async function GuestbookPage() {
           inset
         >
           <ViewAnimation className='w-full' delay={0.1}>
-            <GuestbookForm initialUser={session?.user ?? null} />
+            <GuestbookForm
+              initialUser={session?.user ?? null}
+              nextId={nextId}
+            />
           </ViewAnimation>
         </SplitSectionContent>
       </SplitSection>
@@ -75,9 +90,9 @@ export default async function GuestbookPage() {
           <h2 className='font-medium text-xl'>Recent entries</h2>
         </ViewAnimation>
       </Section>
-      <Section fill='contain'>
+      <Section fill>
         <Suspense fallback={<GuestbookEntriesLoading />}>
-          <GuestbookEntriesSection />
+          <GuestbookEntriesSection loading={loading} />
         </Suspense>
       </Section>
       <WebPageJsonLd

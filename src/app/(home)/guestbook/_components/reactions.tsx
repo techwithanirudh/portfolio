@@ -2,30 +2,30 @@
 
 import { useSound } from '@web-kits/audio/react'
 import { useOptimisticAction } from 'next-safe-action/hooks'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { z } from 'zod'
+import { useSignInModal } from '@/components/features/auth/sign-in-modal'
 import { Icons } from '@/components/icons/icons'
-import { Button } from '@/components/ui/button'
-import {
-  EmojiPicker,
-  EmojiPickerContent,
-  EmojiPickerFooter,
-  EmojiPickerSearch,
-} from '@/components/ui/emoji-picker'
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover'
+import { pages } from '@/constants/pages'
 import { error, pop } from '@/lib/audio/minimal'
-import { cn } from '@/lib/utils'
+import { getActionErrorMessage } from '@/lib/safe-action/error-message'
+import { toast } from '@/lib/toast'
 import type { GuestbookReactionSchema } from '@/lib/validators/guestbook'
 import type { GuestbookReactionItem } from '@/types/guestbook'
 import { toggleGuestbookReaction } from '../actions/guestbook'
+import { type PeeledSticker, ReactionStickers } from './reaction-stickers'
+import { StickerSheet } from './sticker-sheet'
 
-const reactionCountFormat = new Intl.NumberFormat('en', {
-  notation: 'compact',
-})
+/** A blank sticker that turns up with the note's hover or focus. Touch always has it */
+const BLANK =
+  "relative grid size-7.5 place-items-center after:absolute after:-inset-[5px] before:absolute before:inset-[2.5px] before:rounded-full before:bg-white before:shadow-[0_1px_2px_rgb(0_0_0/0.35)] before:content-[''] text-[#666] transition-[color,opacity,scale,rotate] duration-200 ease-out-strong -rotate-8 rounded-full pointer-fine:-rotate-45 pointer-fine:scale-60 pointer-fine:opacity-0 pointer-fine:group-focus-within/note:-rotate-8 pointer-fine:group-focus-within/note:scale-100 pointer-fine:group-focus-within/note:opacity-100 pointer-fine:group-hover/note:-rotate-8 pointer-fine:group-hover/note:scale-100 pointer-fine:group-hover/note:opacity-100 pointer-fine:data-popup-open:rotate-45 pointer-fine:data-popup-open:scale-100 pointer-fine:data-popup-open:opacity-100 data-popup-open:rotate-45 hover:text-[#111]"
+
+const plus = <Icons.add className='relative size-3' strokeWidth={2.5} />
 
 interface GuestbookReactionsProps {
   canReact: boolean
@@ -82,7 +82,9 @@ export const GuestbookReactions = ({
   reactions,
   canReact,
 }: GuestbookReactionsProps) => {
+  const { openSignIn } = useSignInModal()
   const [isOpen, setIsOpen] = useState(false)
+  const peeled = useRef<PeeledSticker>(null)
   const playError = useSound(error)
   const playReaction = useSound(pop)
 
@@ -90,8 +92,14 @@ export const GuestbookReactions = ({
     toggleGuestbookReaction,
     {
       currentState: { reactions },
-      onError: () => {
+      onError: ({ error: failure }) => {
         playError()
+        toast.error(
+          getActionErrorMessage(
+            failure,
+            "Your reaction didn't stick. Try again."
+          )
+        )
       },
       updateFn: updateOptimisticReactions,
     }
@@ -99,71 +107,77 @@ export const GuestbookReactions = ({
 
   const optimisticReactions = optimisticState.reactions
 
-  const handleReaction = (emoji: string) => {
+  const handleReaction = (emoji: string, from?: DOMRect) => {
+    if (isExecuting) {
+      return
+    }
     playReaction()
+    peeled.current = { emoji, from }
     execute({ emoji, entryId })
     setIsOpen(false)
   }
 
   return (
-    <div className='space-y-2'>
-      <div className='flex flex-wrap gap-2'>
-        {optimisticReactions.map((reaction) => (
-          <Button
-            aria-pressed={reaction.reacted}
-            className={cn(
-              'gap-2 px-3 text-xs',
-              // A solid, doubled border as well as the color (1.4.1)
-              reaction.reacted &&
-                'border-primary border-solid text-primary shadow-[inset_0_0_0_1px_var(--color-primary)]'
-            )}
-            disabled={!canReact || isExecuting}
-            focusableWhenDisabled={canReact}
-            key={`${entryId}-${reaction.emoji}`}
-            onClick={() => handleReaction(reaction.emoji)}
-            shape='square'
-            size='sm'
-            type='button'
-            variant='dashed'
-          >
-            <span>{reaction.emoji}</span>
-            <span className='tabular-nums'>
-              {reactionCountFormat.format(reaction.count)}
-            </span>
-          </Button>
-        ))}
+    <div className='mt-0.5 -mr-1 -mb-[15px] flex flex-wrap items-center justify-end gap-x-2 gap-y-2.5'>
+      {canReact ? (
         <Popover onOpenChange={setIsOpen} open={isOpen}>
           <PopoverTrigger
-            render={
-              <Button
-                className='gap-2 px-3 text-xs'
-                disabled={!canReact || isExecuting}
-                focusableWhenDisabled={canReact}
-                shape='square'
-                size='sm'
-                type='button'
-                variant='dashed'
-              />
-            }
+            aria-disabled={isExecuting}
+            aria-label='Add a reaction'
+            className={BLANK}
           >
-            <Icons.add className='size-3' />
-            React
+            {plus}
           </PopoverTrigger>
-          <PopoverContent className='w-fit p-0'>
-            <EmojiPicker
-              className='h-[342px]'
-              onEmojiSelect={({ emoji }) => handleReaction(emoji)}
-            >
-              <EmojiPickerSearch />
-              <EmojiPickerContent />
-              <EmojiPickerFooter />
-            </EmojiPicker>
+          <PopoverContent
+            align='end'
+            className='w-fit gap-0 p-0'
+            sideOffset={8}
+          >
+            <StickerSheet
+              onPick={handleReaction}
+              used={optimisticReactions
+                .filter(({ reacted }) => reacted)
+                .map(({ emoji }) => emoji)}
+            />
           </PopoverContent>
         </Popover>
-      </div>
-      {canReact ? null : (
-        <p className='text-muted-foreground text-xs'>Sign in to react.</p>
+      ) : (
+        <button
+          aria-label='Sign in to react'
+          className={BLANK}
+          onClick={() => openSignIn(pages.guestbook.path)}
+          title='Sign in to react'
+          type='button'
+        >
+          {plus}
+        </button>
       )}
+      {optimisticReactions.map(({ count, emoji, reacted }, index) => {
+        const stickers = {
+          count,
+          emoji,
+          isMine: reacted,
+          peeled,
+          seed: entryId + index,
+        }
+        return canReact ? (
+          <button
+            aria-disabled={isExecuting}
+            aria-label={`${emoji} ${count}`}
+            aria-pressed={reacted}
+            className='relative rounded-md transition-[scale,rotate] duration-200 ease-out-strong after:absolute after:-inset-[5px] hover:-rotate-3 hover:scale-110 active:scale-95'
+            key={emoji}
+            onClick={() => handleReaction(emoji)}
+            type='button'
+          >
+            <ReactionStickers {...stickers} />
+          </button>
+        ) : (
+          <span aria-label={`${emoji} ${count}`} key={emoji} role='img'>
+            <ReactionStickers {...stickers} />
+          </span>
+        )
+      })}
     </div>
   )
 }

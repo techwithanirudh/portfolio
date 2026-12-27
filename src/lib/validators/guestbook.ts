@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const GUESTBOOK_MESSAGE_MAX_LENGTH = 500
+export const GUESTBOOK_MESSAGE_MAX_LENGTH = 500
 
 export const SIGNATURE_DATA_URL_PREFIX = 'data:image/png;base64,'
 
@@ -10,7 +10,7 @@ export const GuestbookEntrySchema = z.object({
   message: z
     .string()
     .trim()
-    .min(3, { message: 'Write a message with at least 3 characters.' })
+    .min(3, { message: 'Write at least 3 characters.' })
     .max(GUESTBOOK_MESSAGE_MAX_LENGTH, {
       message: `Shorten your message to ${GUESTBOOK_MESSAGE_MAX_LENGTH} characters or fewer.`,
     }),

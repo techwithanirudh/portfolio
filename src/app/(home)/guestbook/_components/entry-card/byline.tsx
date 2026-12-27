@@ -3,8 +3,8 @@ import { Icons } from '@/components/icons/icons'
 import type { GuestbookEntryItem } from '@/types/guestbook'
 
 export const EntryByline = ({ entry }: { entry: GuestbookEntryItem }) => (
-  <div className='min-w-0 space-y-1'>
-    <h3 className='wrap-anywhere font-medium text-sm'>
+  <div className='min-w-0'>
+    <h3 className='wrap-anywhere font-hand text-xl leading-6'>
       {entry.name}
       {entry.role === 'admin' ? (
         <Icons.verifiedAdmin
@@ -13,7 +13,7 @@ export const EntryByline = ({ entry }: { entry: GuestbookEntryItem }) => (
         />
       ) : null}
     </h3>
-    <p className='text-muted-foreground text-xs'>
+    <p className='whitespace-nowrap text-muted-foreground text-xs leading-4'>
       {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true })}
       {entry.editedAt ? ' • Edited' : ''}
     </p>

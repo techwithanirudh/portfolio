@@ -410,6 +410,109 @@ html > body[data-scroll-locked] {
   background-size: 0.25rem 0.25rem;
 }
 
+/* A die-cut sticker: a white edge that follows the shape, then its shadow */
+@utility sticker {
+  filter: drop-shadow(1.5px 0 0 white) drop-shadow(-1.5px 0 0 white)
+    drop-shadow(0 1.5px 0 white) drop-shadow(0 -1.5px 0 white)
+    drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+}
+
+/* A sticker you put there, with a line around the cut */
+@utility sticker-own {
+  --line: var(--color-primary);
+  filter: drop-shadow(1.5px 0 0 white) drop-shadow(-1.5px 0 0 white)
+    drop-shadow(0 1.5px 0 white) drop-shadow(0 -1.5px 0 white)
+    drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line))
+    drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line))
+    drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
+
+  :where(.dark) & {
+    --line: #6b7cf0;
+  }
+}
+
+/* Lettering cut out of the same white vinyl */
+@utility sticker-text {
+  -webkit-text-stroke: 4px white;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+  paint-order: stroke fill;
+}
+
+/* Writing on paper. The paper stays light in the dark theme, so everything on
+   it keeps the light theme's colors */
+@utility on-paper {
+  --color-foreground: #23242a;
+  --color-muted-foreground: #54555c;
+  --color-primary: hsl(226 55% 45%);
+  --color-primary-foreground: hsl(0 0% 98%);
+  --color-accent: rgb(0 0 0 / 0.08);
+  --color-accent-foreground: var(--color-foreground);
+  --color-destructive: oklch(50.5% 0.213 27.518);
+  --color-ring: color-mix(in oklab, var(--color-primary) 55%, black);
+  color: var(--color-foreground);
+}
+
+/* Saved signatures are a hairline, so this fills them out to the weight of the writing */
+@utility ink {
+  --ink: color-mix(in oklab, var(--color-foreground) 80%, transparent);
+  filter: drop-shadow(0.5px 0 0 var(--ink)) drop-shadow(0 0.5px 0 var(--ink));
+}
+
+/* A strip of striped paper tape in the site's color, torn off by hand at both ends */
+@utility tape {
+  background:
+    linear-gradient(
+      rgb(255 255 255 / 0.22),
+      transparent 12% 88%,
+      rgb(0 0 0 / 0.1)
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.26) 0 3.5px,
+      transparent 4px 10px
+    ),
+    rgb(128 141 222 / 0.9);
+  clip-path: polygon(
+    1.5% 0,
+    99% 0,
+    98% 14%,
+    99.6% 27%,
+    98.6% 41%,
+    100% 55%,
+    98.8% 70%,
+    99.5% 84%,
+    98.3% 100%,
+    0.8% 100%,
+    1.8% 86%,
+    0.2% 71%,
+    1.4% 58%,
+    0 43%,
+    1.2% 30%,
+    0.4% 15%
+  );
+}
+
+/* The bottom right corner folded over. --fold is the color of the back */
+@utility paper-turned {
+  --ear: 16px;
+  background-image: linear-gradient(
+    135deg,
+    rgb(0 0 0 / 0.12) 0 9%,
+    var(--fold) 9% 50%,
+    transparent 50%
+  );
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: var(--ear) var(--ear);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--ear)),
+    calc(100% - var(--ear)) 100%,
+    0 100%
+  );
+}
+
 @utility dashed-stack {
   @apply divide-y divide-dashed divide-border;
 }
@@ -531,11 +634,11 @@ html > body[data-scroll-locked] {
 }
 
 /* iOS zooms into any focused field under 16px. Gate on touch, not width, so
-   landscape phones and iPads are covered too */
+   landscape phones and iPads are covered too. Handwriting is always bigger */
 @media (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
-  textarea {
+  textarea:not(.font-hand) {
     font-size: max(16px, 1em);
   }
 }

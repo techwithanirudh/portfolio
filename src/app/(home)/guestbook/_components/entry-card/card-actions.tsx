@@ -68,7 +68,7 @@ export const EntryCardActions = ({
   }
 
   return (
-    <div className='flex items-center'>
+    <div className='absolute top-2 right-1.5 z-1 flex items-center'>
       {canEdit ? (
         <>
           <EntryActionButton

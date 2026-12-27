@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from '@/lib/toast'
 import { GuestbookEntrySchema } from '@/lib/validators/guestbook'
 import type { GuestbookEntryItem } from '@/types/guestbook'
+import { handwriting } from '../handwriting'
+import { GuestbookReactions } from '../reactions'
 import { EntryByline } from './byline'
 import { EntryCardActions } from './card-actions'
 import { ConfirmDialog } from './confirm-dialog'
 import { EntryEditForm } from './edit-form'
-import { EntryFooter } from './footer'
+import { Note } from './note'
+import { Signature } from './signature'
 import { useEntryActions } from './use-entry-actions'
 
 interface GuestbookEntryCardProps {
@@ -99,23 +102,7 @@ export const GuestbookEntryCard = ({
   }
 
   return (
-    <div
-      className='relative grid grid-cols-[minmax(0,1fr)] gap-4 bg-card/50 p-6 transition-colors hover:bg-card/80'
-      ref={cardRef}
-    >
-      <div className='flex flex-wrap items-start justify-between gap-3'>
-        <EntryByline entry={entry} />
-        <EntryCardActions
-          canBan={canBan}
-          canEdit={canEdit}
-          isBanned={entry.banned}
-          isBusy={isBusy}
-          isEditing={isEditing}
-          onBanModalOpen={() => setIsBanModalOpen(true)}
-          onDeleteModalOpen={() => setIsDeleteModalOpen(true)}
-          onEdit={startEditing}
-        />
-      </div>
+    <Note ref={cardRef} seed={entry.id}>
       {isEditing ? (
         <EntryEditForm
           draft={draftMessage}
@@ -126,13 +113,35 @@ export const GuestbookEntryCard = ({
           onSave={submitEdit}
         />
       ) : (
-        <p className='wrap-anywhere text-muted-foreground text-sm'>
-          {entry.message}
-        </p>
+        <p className={handwriting(entry.message)}>{entry.message}</p>
       )}
-      {isEditing ? null : (
-        <EntryFooter canReact={!!currentUserId} entry={entry} />
-      )}
+      <div>
+        <div className='flex items-end justify-between gap-2'>
+          <EntryByline entry={entry} />
+          {entry.signature ? (
+            <Signature name={entry.name} src={entry.signature} />
+          ) : null}
+        </div>
+        {isEditing ? (
+          <div className='h-4' />
+        ) : (
+          <GuestbookReactions
+            canReact={!!currentUserId}
+            entryId={entry.id}
+            reactions={entry.reactions}
+          />
+        )}
+      </div>
+      <EntryCardActions
+        canBan={canBan}
+        canEdit={canEdit}
+        isBanned={entry.banned}
+        isBusy={isBusy}
+        isEditing={isEditing}
+        onBanModalOpen={() => setIsBanModalOpen(true)}
+        onDeleteModalOpen={() => setIsDeleteModalOpen(true)}
+        onEdit={startEditing}
+      />
       <ConfirmDialog
         busyLabel={entry.banned ? 'Unbanning…' : 'Banning…'}
         confirmLabel={entry.banned ? 'Unban user' : 'Ban user'}
@@ -158,6 +167,6 @@ export const GuestbookEntryCard = ({
         onOpenChange={setIsDeleteModalOpen}
         title='Delete entry?'
       />
-    </div>
+    </Note>
   )
 }
