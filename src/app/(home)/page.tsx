@@ -4,14 +4,13 @@ import { SectionDivider } from '@/components/layout/sections/separator'
 import { pages } from '@/constants/pages'
 import { testimonials } from '@/constants/portfolio/testimonials'
 import { createMetadata } from '@/lib/metadata'
-import { getSortedByDatePosts, getSortedProjects } from '@/lib/source'
+import { getSortedProjects } from '@/lib/source'
 import About from './_components/about'
 import CTA from './_components/cta'
 import ExperiencePreview from './_components/experience'
 import Hero from './_components/hero'
 import ProjectsPreview from './_components/projects'
 import Testimonials from './_components/testimonials'
-import Writing from './_components/writing'
 
 export const metadata: Metadata = createMetadata({
   alternates: { canonical: pages.home.path },
@@ -23,7 +22,6 @@ export const metadata: Metadata = createMetadata({
 
 export default function Home() {
   const projects = getSortedProjects().slice(0, 4)
-  const posts = getSortedByDatePosts().slice(0, 3)
 
   return (
     <>
@@ -39,8 +37,6 @@ export default function Home() {
       <ExperiencePreview />
       <SectionDivider />
       <ProjectsPreview projects={projects} />
-      <SectionDivider />
-      <Writing posts={posts} />
       <SectionDivider />
       <Testimonials testimonials={testimonials} />
       <SectionDivider />
