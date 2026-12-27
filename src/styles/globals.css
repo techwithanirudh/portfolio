@@ -458,6 +458,40 @@ html > body[data-scroll-locked] {
   filter: drop-shadow(0.5px 0 0 var(--ink)) drop-shadow(0 0.5px 0 var(--ink));
 }
 
+/* A strip of striped paper tape in the site's color, torn off by hand at both ends */
+@utility tape {
+  background:
+    linear-gradient(
+      rgb(255 255 255 / 0.22),
+      transparent 12% 88%,
+      rgb(0 0 0 / 0.1)
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.26) 0 3.5px,
+      transparent 4px 10px
+    ),
+    rgb(128 141 222 / 0.9);
+  clip-path: polygon(
+    1.5% 0,
+    99% 0,
+    98% 14%,
+    99.6% 27%,
+    98.6% 41%,
+    100% 55%,
+    98.8% 70%,
+    99.5% 84%,
+    98.3% 100%,
+    0.8% 100%,
+    1.8% 86%,
+    0.2% 71%,
+    1.4% 58%,
+    0 43%,
+    1.2% 30%,
+    0.4% 15%
+  );
+}
+
 /* The bottom right corner folded over. --fold is the color of the back */
 @utility paper-turned {
   --ear: 16px;

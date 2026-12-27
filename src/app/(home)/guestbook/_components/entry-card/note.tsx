@@ -6,7 +6,7 @@ import { useHanging } from './use-hanging'
 
 const LEANS = [-1.6, 1.2, -0.7, 1.9, -1.1, 0.6, 1.5]
 
-/** A paper note hanging from a pin on the wall */
+/** A paper note taped to the wall */
 export const Note = ({
   children,
   ref,
@@ -29,13 +29,15 @@ export const Note = ({
     >
       <Paper seed={seed} />
       {children}
-      {/* Off center, so the note leans. 14px to look at and 44px to grab */}
+      {/* Off center, so the note leans. This is the point it swings from */}
       <span
         aria-hidden
-        className='absolute top-[9px] left-(--pin) size-3.5 -translate-x-1/2 touch-none rounded-full bg-[color-mix(in_oklab,var(--color-primary)_74%,black)] shadow-[0_1px_1px_rgb(0_0_0/0.3),2px_5px_4px_rgb(0_0_0/0.26)] after:absolute after:-inset-[15px]'
+        className='absolute top-[9px] left-(--pin) size-3.5 -translate-x-1/2 touch-none drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]'
         data-pin=''
       >
-        <span className='absolute top-px right-[3px] bottom-[3px] left-px rounded-full bg-[radial-gradient(circle_at_34%_30%,color-mix(in_oklab,var(--color-primary)_45%,white)_0_12%,var(--color-primary)_42%)] shadow-[1px_1px_1px_rgb(0_0_0/0.3)]' />
+        <span className='tape absolute -top-[18px] left-1/2 h-6 w-[calc(82px+var(--lean)*5px)] -translate-x-1/2 [rotate:calc(var(--lean)*-2.2deg)]' />
+        {/* A strip is too thin for a finger, so this is what it grabs */}
+        <span className='-translate-1/2 absolute top-1/2 left-1/2 h-11 w-20' />
       </span>
     </div>
   )

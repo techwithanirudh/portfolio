@@ -189,7 +189,7 @@ export const GuestbookForm = ({
             <Icons.spinner className='size-4 animate-spin' />
           ) : null}
           {user ? (
-            'Pin to wall'
+            'Stick on wall'
           ) : (
             <>
               <span>Sign in to post</span>
