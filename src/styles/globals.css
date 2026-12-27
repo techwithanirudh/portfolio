@@ -465,6 +465,17 @@ html > body[data-scroll-locked] {
   background-color: var(--color-accent);
 }
 
+/* The page itself never animates, so leave it live instead of showing a snapshot.
+   Browsers that draw the page under their toolbar place that snapshot too low */
+:root {
+  view-transition-name: none;
+}
+
+/* Closing the lightbox refocuses the image, and the ring would be captured and stretched with it */
+:root:active-view-transition [role="button"]:focus-visible img {
+  box-shadow: none;
+}
+
 /* The Ask Simba panel and dog are named only while open. Their groups sit above
    the shared project images and stay put instead of fading or morphing */
 ::view-transition-group(simba-panel) {
@@ -522,12 +533,6 @@ html > body[data-scroll-locked] {
   ::view-transition-group(.via-blur) {
     animation-duration: 250ms;
     animation-timing-function: var(--ease-out-strong);
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    mix-blend-mode: normal;
-    animation: none;
   }
 }
 
